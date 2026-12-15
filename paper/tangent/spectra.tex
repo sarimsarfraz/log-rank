@@ -1,0 +1,182 @@
+\section{Bounds at a cut of the output slots}\label{sec:spectra}
+
+Fix a positive score $\ell$ and abbreviate $A_\ell$ to $A$ in this
+section. We work over the reals. Move the distinguished input to a
+new output slot $V_0$, called the mark, by setting
+\[
+       Ta=d^{-1/2}\sum_i e_i\otimes A(e_i\otimes a),\qquad
+       \mathcal M=T\Gamma T^* .
+\]
+Thus $\|T\|\le P$ and $\mathcal M=\E_y P_{Ta_y}$.
+For any choice of $j$ output slots, $1\le j\le\min(m,2p)$,
+permute them to the front and use the cut
+\[
+                Z=V_0\otimes V^{\otimes j},\qquad
+                Y=V^{\otimes(m-j)}.
+\]
+When $j=m$ the second space is the scalar field. Write $|u|_{Z:Y}$
+for the largest singular value of the matrix obtained by viewing
+$u\in Z\otimes Y$ across the cut, also called the largest Schmidt
+coefficient. Subscripts on positive matrices indicate retained slots.
+In this notation
+\begin{equation}\label{eq:cut}
+ \begin{aligned}
+ \tr_{V_0}TT^*&=AA^*/d,& \tr_Z TT^*&\preceq P^2d^{j-1}I_Y,\\
+ \tr_{V_0}\mathcal M
+    &=A(I/d\otimes\Gamma)A^*
+        & &\preceq P^2(I/d\otimes\bar\Gamma).
+ \end{aligned}
+\end{equation}
+The last inequality uses commutation with the rounded anchor. All
+permutations of the slots in this formula are understood on both
+sides. The first row bounds the cost of summing over the entire
+first side of a cut, even when $Y$ is large.
+
+\subsection{Small eigenvalues on the marked side}
+
+Set $B=(2mP)^{(2+(j+2)(D+1)/e)^{C_5}}$ with $C_5$ a sufficiently
+large absolute constant. This is moderate in the convention of
+Section~\ref{sec:inverse}. For any projection $J_0$ on $Z$ such that
+$J_0\mathcal M_Z J_0\preceq I/(B d^{j-1})$, put
+$T_0=(J_0\otimes I_Y)T$. We claim
+\begin{equation}\label{eq:lowprog}
+         \Pr_y\{|T_0a_y|_{Z:Y}>\nu\}\le\exp(-k^{1/8}).
+\end{equation}
+
+Otherwise condition on the violation, at cost at most $k^{1/8}$,
+and choose real unit top Schmidt vectors $z_y\in Z$, $w_y\in Y$.
+Apply Lemma~\ref{l:reg} to $z_y$ with base $k$, rate $1/16$ and
+additional cost at most $k^{1/8}$. Write $\E'$ for the resulting
+expectation. Since $a_y$ had rate one in this base, stability with
+$\sigma=1/2$ gives
+$\|\E' P_a-\Gamma\|_*\le 2k^{-1/6}$ by trace duality. Pointwise
+$P_{z_y}\preceq\nu^{-2}\tr_Y P_{T_0a_y}$. Thus
+\[
+ \Xi'=\E' P_z\preceq\frac{\nu^{-2}}{B d^{j-1}}I_Z+\Delta,\qquad
+ \Delta\succeq0,\qquad \tr\Delta\le 2\nu^{-2}P^2 k^{-1/6}.
+\]
+Here one can take the positive part of the anchor difference
+before applying $T_0$ and tracing out $Y$.
+
+Use the pair $(z_y,a_y)$ in the two-state comparison. Apply $T_0/P$
+to the program $a_y$ and test the external $z_y$ and the resulting
+$Y$ slot with the effect $T_0T_0^*/P^2$, ignoring the internal $Z$
+slot. This describes an effect on the original pair by composition.
+On the joint state success is at least $(\nu/P)^4$. Indeed the
+internal $Y$ marginal dominates $(\nu/P)^2P_{w_y}$ and the effect
+on $z_y\otimes w_y$ has success at least $(\nu/P)^2$ by the same
+Schmidt coefficient. For independent inputs the internal $Y$ state
+has trace at most one. Since the first row of \eqref{eq:cut} also
+bounds $\tr_Z T_0T_0^*$, the success there is at most
+$\nu^{-2}/B+\tr\Delta$. This contradicts \eqref{eq:rare} with
+$\delta=(\nu/P)^4/2$, base $k$, rate $1/16$, dimension exponent
+$(j+2)D/e$ and program multiplier $m$. Indeed $C_5$ absorbs the
+power in that threshold, and the reciprocal threshold is moderate.
+This proves \eqref{eq:lowprog}.
+
+\subsection{One selected output}
+
+When $j=1$, the following estimate has an absolute constant:
+\begin{equation}\label{eq:oneslot}
+   \|\mathcal M_Z\|\le2,\qquad
+   \Pr_y\{|Ta_y|_{Z:Y}>3\}\le 2\exp(-k^{1/8}).
+\end{equation}
+For the first bound replace $\Gamma$ by $\bar\Gamma$ in $\mathcal M$,
+which can only increase it. Use the second factorization in
+\eqref{eq:level}, with
+\[
+   W=\sqrt{\bar R}\,L_\ell(I\otimes\bar\Gamma^{-1/2}),
+      \qquad \tr_1 W^*W\preceq I .
+\]
+The inequality uses $L_\ell\bar R L_\ell\preceq\bar R$ and
+$\tr_1\bar R=\Gamma$. Write $i$ for the mark, $a$ for the selected
+output, $h$ for the remaining outputs, $l$ for the anchor input,
+and $t$ for a full output index. On a unit test matrix $(z_{ia})$,
+the quadratic form of the enlarged marginal is the squared
+Frobenius norm of the product
+\[
+   \left(\sqrt d\,\sum_a z_{ia}(\sqrt{\bar R})_{ah,t}\right)_{h,(i,t)}
+                     \left(W_{t,il}\right)_{(i,t),l}.
+\]
+The right factor has norm at most one. The squared Frobenius norm
+of the left factor is $d\sum_i z_i^\top\Sigma z_i\le2$, by the
+marginal on the selected output.
+
+Split $\mathcal M_Z$ at $1/B$. The lower part is covered by
+\eqref{eq:lowprog}. The upper subspace has dimension at most
+$B P^2$ by trace. On a net of mesh $\nu/P$ of its unit sphere,
+the squared contractions of $Ta_y$ are tests on $a_y$ of norm at
+most $P^2$ and mean at most two. Their deviations are at most
+$\nu^2$ outside probability $\exp(-k^{1/2})$, since the logarithm
+of the net size is moderate. Interpolation adds at most $\nu$ to
+the norm. This gives \eqref{eq:oneslot}, also when the upper
+subspace is zero.
+
+\subsection{A projection with bounded partial trace}
+
+For general $j$, let $N_j=\tr_{V_0}\mathcal M_Z$. By
+\eqref{eq:cut} and \eqref{eq:roundanchor} we may bound it by
+$P^2$ times a sum of a uniform term $I/d^j$ and $\exp(1)$ times
+either $\rho_j$ or $I/d\otimes\rho_{j-1}$, up to permutation.
+Apply \eqref{eq:rho} to the indicated copies with accuracy
+$\nu^2/(100P^2)$ and dimension exponent $(j+1)D$. For zero copies
+use the scalar one. Since $\Sigma\preceq2I/d$, for some $b\ge1$,
+\[
+ N_j\preceq P^2 b I/(2d^j)+\Delta_j,\qquad
+  \Delta_j\succeq0,\quad \tr\Delta_j\le\nu^2/100,\qquad
+              \log b\le C(j+1)^2(D+1)/e .
+\]
+Crucially the dimension here involves only the selected slots.
+
+Put $H=\one_{[0,P^2 b/d^j]}(N_j)$, $H'=I_{V_0}\otimes H$ and
+\[
+             J=\one_{(1/(B d^{j-1}),\infty)}(H'\mathcal M_Z H').
+\]
+Tracing on $I-H$ gives $\tr((I-H)N_j)\le\nu^2/50$. This is the
+mean squared norm discarded by $I-H'$ on $Ta_y$. By concentration
+of the test of norm at most $P^2$ the discarded norm is at most
+$\nu$ except on probability $\exp(-k^{1/2})$. On $H'-J$ the
+largest Schmidt coefficient is at most $\nu$ with the exception
+in \eqref{eq:lowprog}. Furthermore,
+\begin{equation}\label{eq:cutmark}
+           \tr_{V_0}J\preceq B b P^2 I/d ,
+\end{equation}
+by applying the partial trace to $J\preceq B d^{j-1}H'\mathcal M_ZH'$.
+
+\subsection{A pencil on the selected outputs}
+
+The last step is to remove the large factor $P$ from the trace
+bound on the part we retain. With the mark placed first,
+\begin{equation}\label{eq:cutpencil}
+     \tr J\mathcal M_Z\le
+              \E_x\|\sqrt d\,J(v_x\otimes\,\cdot\,)\|^2 .
+\end{equation}
+To see this, replace $\Gamma$ by $\bar\Gamma$ as before. Expand
+the first factorization of \eqref{eq:level} using the pinching of
+$R$. With $\mu_x$ the original probabilities, the resulting
+matrix $T\sqrt{\bar\Gamma}$ has the expansion
+\[
+  \sqrt d\sum_{x,r}\mu_x
+    \big[v_x\otimes L_\ell(v_x\otimes P_r a_x)\big]\,
+                         (P_r a_x/\sqrt{h_r})^\top .
+\]
+The matrix with columns $\sqrt{\mu_x}P_r a_x/\sqrt{h_r}$ is a
+contraction since its product with its transpose is
+$\bar\Gamma^{-1/2}\Gamma\bar\Gamma^{-1/2}\preceq I$.
+Omit its transpose when bounding the squared Frobenius norm after
+applying $J\otimes I_Y$. For fixed $x$ the sum over $r$ of the
+squared norms of $L_\ell(v_x\otimes P_r a_x)$ is at most one.
+Tensoring an operator by $I_Y$ preserves its norm, which proves
+\eqref{eq:cutpencil}.
+
+Write $J_i h=J(e_i\otimes h)$. Apply Corollary~\ref{c:operator}
+to the adjoint pencil $\sqrt d\sum_i v_i J_i^*$ at accuracy $1/2$.
+Its coefficient norm is $\sqrt{d\|\sum_iJ_i^*J_i\|}\le\sqrt{B b}\,P$
+by \eqref{eq:cutmark}, and its mean Gram is bounded by
+$2\sum_i J_i J_i^*\preceq2 I$. The dimension exponent $(j+2)D$
+suffices. The squared norm is therefore at most
+$\exp(C(j+2)(D+1)/e)$ except on probability $\exp(-k^{1/2})$.
+There use the trivial bound $d$. By \eqref{eq:invrange} this gives
+\begin{equation}\label{eq:cuttrace}
+                         \tr J\mathcal M_Z\le S^{4j}.
+\end{equation}

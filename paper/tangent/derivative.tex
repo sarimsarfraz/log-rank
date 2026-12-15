@@ -1,0 +1,206 @@
+\section{A spectral tangent operator}\label{sec:derivative}
+
+A tangent is a linear map on functions of a label with an approximate
+product rule on specified fields. It appends one mark index. We want
+one operator to act on all the fields, with a detectable effect on
+the mark itself. The construction pairs disjoint spectral intervals
+of two Gram matrices. Their separation controls the norm, while the
+mass of the paired intervals controls the effect on the mark.
+
+\subsection{Programs and parameters}
+
+Work on the support of a finite law $\mu$ and extend the matrix on
+labels by zero outside the support. All spaces in the construction
+are real. A \emph{program} is a unit field $p_x$ in $\cP$. A field $h$
+is \emph{named} with bound $b$ if $h_x=J_h p_x$ on the support for
+a fixed linear map of norm at most $b$. Always include a map $J_0$
+naming the scalar constant one. For a list of $L$ unit-bounded fields,
+take their direct sum with this constant, divide by $\sqrt{L+1}$
+and add one scalar coordinate to reach unit norm. The naming bound
+is then $\sqrt{L+1}$.
+
+The mark $u$ is a named unit field in $\cU=\R^d$. Put
+\[
+     s_x=p_x^{\otimes m},\qquad t_x=p_x^{\otimes(m+2)},\qquad
+     M=m^{1.55},\qquad \log m\ge1000,\quad 1\le b\le m^{0.001}.
+\]
+Use $\Gamma_h=\E P_h$ for second moments and $\|\cdot\|_2$ for
+the $L^2(\mu)$ norm. Through Section~\ref{sec:dual} take $K\ge2$,
+$D\ge1$, $0<e,a\le1$, with individual dimensions bounded by $K^D$
+except for the label space and program powers. Fixed products of
+such spaces cost an absolute multiple of $D$. We require
+\begin{equation}\label{eq:tanhyp}
+ \begin{aligned}
+     &u,\ s,\ s\otimes s\text{ have scalar concentration at rate }e,\\
+     &d\ge K^e,\qquad
+         \Gamma_u\preceq 2I/d+\Delta,\qquad
+                 \Delta\succeq0,\quad\tr\Delta\le K^{-a}.
+ \end{aligned}
+\end{equation}
+For an error goal $0<\epsilon\le1$ and test bound $T\ge1$, set
+\[
+      \Lambda(T)=2+D+1/e+\log(2mT/\epsilon)+\log(2+\log K).
+\]
+It suffices that $\log K\ge(\Lambda(T)+1/a)^C$ for a sufficiently
+large absolute $C$. Factors with logarithm polynomial in these
+parameters will again be called moderate. Their fixed products
+are absorbed by $K^{\min(e,a)/100}$ on increasing the threshold.
+In particular, the rank estimate below uses only $\Lambda(1)$,
+independently of $a$ and $T$.
+
+\subsection{A law on transitions between two spectra}
+
+For a scalar field $h$ let $D_h$ be the diagonal matrix of its
+values. For vector fields put $D_h e_x=e_x\otimes h_x$, extending
+operators by identities on value coordinates. Set
+\[
+   A_j e_x=\sqrt{\mu_x}\,p_x^{\otimes j},\qquad
+   A=A_m,\qquad G=A^*A,\qquad R=A_{m+2}^* A_{m+2}.
+\]
+Write $P_\lambda,Q_\nu$ for the spectral projections of $R,G$ at
+positive eigenvalues $\lambda,\nu$ and $\widehat P_\lambda,
+\widehat Q_\nu$ for the corresponding projections on the physical
+spaces of $t,s$. For named $h$, applying $J_0,J_h$ to the last
+two slots gives a map $B_h$ satisfying
+\begin{equation}\label{eq:bmap}
+                A D_h=B_h A_{m+2},\qquad \|B_h\|\le b^2 .
+\end{equation}
+For a product of two named fields use the two naming maps in
+these slots. Let $A_{m+2}=V'\sqrt R$ and $A=V\sqrt G$ be polar
+decompositions. For each mark coordinate $u_i$, we have
+\begin{equation}\label{eq:polarh}
+ P_\lambda D_{u_i}Q_\nu=\sqrt{\lambda/\nu}\,
+           (V')^*\widehat P_\lambda B_{u_i}^*\widehat Q_\nu V .
+\end{equation}
+Indeed $A_{m+2}D_{u_i} A^*=A_{m+2}A_{m+2}^* B_{u_i}^*$ by
+\eqref{eq:bmap}. Project on both sides and cancel the positive
+square roots.
+
+Set $\Phi(B)=\sum_i D_{u_i} B D_{u_i}$. This map preserves trace
+since $\sum_i D_{u_i}^2=I$. Moreover $\Phi(G)\preceq b^4R$ by
+\eqref{eq:bmap} for the entire mark. In particular its support is
+contained in that of $R$, so the following weights sum to one:
+\[
+        \pi_{\lambda\nu}=\nu\sum_i\|P_\lambda D_{u_i}Q_\nu\|_F^2 .
+\]
+Under this law put $Z=\log(d\lambda/\nu)$. For every integer $n\ge1$,
+with $H_n^u=H(\E P_{u^{\otimes n}})$, we claim
+\begin{equation}\label{eq:selfentropy}
+       \E_\pi e^{-Z}\le b^4,\qquad
+       \E_\pi Z\le\log d-H_n^u/n+2m\log(\dim\cP)/n .
+\end{equation}
+For the first inequality insert \eqref{eq:polarh}. At fixed $i,\nu$
+the sum of the squared Frobenius norms of the projected blocks
+$(V')^*\widehat P_\lambda B_{u_i}^*\widehat Q_\nu V$ over $\lambda$
+is at most $b^4\rank Q_\nu$. Multiply by $\nu/d$ and sum.
+For the second inequality expand the expectation and use
+nonnegativity of divergence:
+\[
+ \E_\pi Z=\log d+H(G)+\tr\Phi(G)\log R
+       \le\log d+H(G)-H(\Phi(G)).
+\]
+The entropy difference is minus the conditional entropy of one
+$u$ slot given $s$, by the matching nonzero spectra of a Gram
+matrix and the corresponding state. By conditional subadditivity
+this conditional entropy is at least $H(u^{\otimes n}\mid s)/n$.
+The latter numerator is at least $H_n^u-2H(\Gamma_s)$ by
+subadditivity on a purification, and $H(\Gamma_s)\le m\log\dim\cP$.
+Equivalently, here one can condition also on the classical label
+to get $H(s\mid u^{\otimes n})\ge0$, saving one copy of $H(\Gamma_s)$.
+
+\subsection{Choosing disjoint spectral intervals}
+
+Assume for some $n\ge1$ that
+\begin{equation}\label{eq:selfpass}
+          \log d-H_n^u/n+2m\log(\dim\cP)/n\le1.34\log m .
+\end{equation}
+Write $L=\log m$. Since $Z_-\le4\log b+e^{-Z}/b^4$,
+$\E_\pi Z_-\le0.01 L$. Thus $\E_\pi Z_+\le1.35 L$. By Markov's
+inequality on the two parts,
+$\Pr_\pi\{-L\le Z\le1.46 L\}\ge1-0.01-1.35/1.46>0.06$.
+Group logarithms by $j(x)=\lfloor50x/L\rfloor$. On this event
+\[
+        j(\log(d\lambda)+L)-j(\log\nu)\in\{0,\ldots,124\}.
+\]
+Choose an offset $k$ in this set for which the equality to $k$
+has mass at least $10^{-4}$. For each occupied right index $r$,
+write $P_r'$ for the sum of $P_\lambda$ with
+$j(\log(d\lambda)+L)=r+k$, and $Q_r'$ for the sum of $Q_\nu$
+with $j(\log\nu)=r$. The two families consist of pairwise
+orthogonal projections on their respective sides. With
+$w_r=\exp(rL/50)$, every matched pair satisfies
+\[
+                     d\lambda\le M w_r,\qquad \nu\ge w_r .
+\]
+All sums are finite, regardless of the smallest positive eigenvalue.
+
+\subsection{The tangent and its raw norm}
+
+Define $H_i$ on labels and let $W_i$ act coordinatewise by
+\begin{equation}\label{eq:tangent}
+     H_i=\sum_r P'_r D_{u_i}Q'_r,\qquad
+     (W_i h)_x=1000\sqrt d\,(G D_h H_i)_{xx}/\mu_x
+                                      \quad(\mu_x>0).
+\end{equation}
+The mark coordinate $i$ is placed first. Every fixed linear
+operation on values commutes with $W$. Expanding the trace in
+the two eigenbases gives
+\begin{equation}\label{eq:self}
+  \E_\mu\langle I_d/\sqrt d,W u\rangle_F
+   =1000\sum_i\tr G D_{u_i}H_i
+   =1000\,\Pr_\pi\{\text{matched pair}\}\ge0.06 .
+\end{equation}
+The numerical slack permits the same constant throughout the search.
+
+For a row of operators $[B_{u_i}^*]_i$ the norm is at most $b^2$
+by \eqref{eq:bmap}. Restricting its output and each input to the
+corresponding matched physical projections preserves this bound:
+the restricted blocks have orthogonal inputs and orthogonal outputs
+as $r$ varies. Multiplying each $(\lambda,\nu)$ block by
+$(d\lambda/\nu)^\theta$, $\theta\ge0$, therefore costs at most
+$M^\theta$. Indeed factor the multiplier as
+$(d\lambda/w_r)^\theta(w_r/\nu)^\theta$ in block $r$. Applying
+this with $\theta=1/2$ in \eqref{eq:polarh} gives
+\begin{equation}\label{eq:fullgrowth}
+     \sqrt d\,\|[H_i]_i\|_{\rm row}\le b^2\sqrt M,\qquad
+     \|W h\|_2\le1000 b^2\sqrt M\|h\|_2
+                         \quad\text{for every field }h .
+\end{equation}
+For the second assertion use coordinates weighted by $\sqrt{\mu_x}$.
+The column of operators $W_i$ is then the column of
+$1000\sqrt d\,H_i^\top$ multiplied entrywise by the Gram matrix
+$(\langle s_x,s_y\rangle)_{xy}$. This multiplication is a
+compression after tensoring by the identity, via the isometry
+$e_x\mapsto e_x\otimes s_x$.
+
+\subsection{Two perpendicular slots}
+
+Set $T_{i,x}=\sqrt{d/\mu_x}\,A_{m+2}H_i e_x$ on the support.
+Orthogonality of the matched blocks gives
+\[
+   \|T\|_2^2=d\sum_i\tr H_i^* R H_i
+       \le M\sum_{\lambda,\nu,i}\nu\|P_\lambda D_{u_i}Q_\nu\|_F^2=M .
+\]
+For maps $J,K'$ on one program slot write
+$(J,K')_x T=(\langle s_x|\otimes J\otimes K')T_x$, leaving the
+mark untouched. For named fields $h,k$ of norm at most one,
+$W(h\otimes k)=1000(J_h,J_k)T$ by direct substitution.
+Put $L_h=J_h-h_xJ_0$ and $L_k=J_k-k_xJ_0$ at label $x$. Then
+\[
+ \begin{aligned}
+   W(h\otimes k)-W(h)\otimes k-h\otimes W(k)
+                      +W(1)\otimes h\otimes k=1000(L_h,L_k)T .
+ \end{aligned}
+\]
+Both centered maps kill $p_x$. The last two slots of $T_{i,x}$ must
+therefore be perpendicular to $p_x$, while the first $m$ are tested
+in its direction. Because $T_{i,x}$ is symmetric, all
+$\binom{m+2}2$ placements of this component are mutually orthogonal
+and have equal norm. Each has norm at most
+$\|T_{i,x}\|/\sqrt{\binom{m+2}2}$. As $\|L_h\|,\|L_k\|\le2b$,
+\begin{equation}\label{eq:productrule}
+ \|W(h\otimes k)-W(h)\otimes k-h\otimes W(k)\|_2
+              \le 8000 b^2 m^{-0.225}+\|W(1)\|_2 .
+\end{equation}
+The saving is $1-1.55/2$. We next control the constant term by
+showing that its approximating space has dimension zero.

@@ -1,0 +1,282 @@
+\section{A lower bound for one symmetrized square}\label{sec:algebra}
+
+We now work with real coefficient tensors. The underlying polynomial variables may be complex. The result of this section concerns one coefficient matrix and one law of vectors $s$ which will remain unchanged during all tangent steps. To state the estimate, let
+\begin{equation}\label{asq:1}
+ \begin{aligned}
+     &\Theta=\E P_s,\qquad\tr\Theta\le4,\qquad
+               \mathsf S_x=\sqrt{\mu_x}(s_x^{\otimes 2})^\top,\\
+     &\mathsf S^\top\mathsf S=\E P_{s^{\otimes2}}
+       \preceq M\Theta^{\otimes2}+\Delta,\qquad
+                     \Delta\succeq0,\quad\tr\Delta\le\eta^2 .
+ \end{aligned}
+\end{equation}
+The matrix $\mathsf S$ has the displayed rows, $M\ge1$ and $0\le\eta\le1$. The vectors lie in the support of $\Theta$ almost surely. We use the operator comparison \eqref{eq:rho} to arrange \eqref{asq:1} later.
+
+\begin{prop}\label{p:square}
+Let $X$ map the space of $s$ into $\Sym^a V$ for an integer $a\ge1$. If $\|X\sqrt\Theta\|_*\ge l>0$, then with $\Pi=\sym_{2a}$ the orthogonal symmetrization,
+\begin{equation}\label{asq:3}
+               \|\Pi(X\otimes X)\mathsf S^\top\|_*\ge b_a l^2
+        \quad\text{provided}\quad \eta\|X\|_F^2\le b_a l^2.
+\end{equation}
+Here $0<b_a\le1$ depends only on $a,M$ and
+$\log(2/b_a)\le C(a+1)^2\log(2M(a+1))$.
+\end{prop}
+
+For instance, if $s$ is uniform on an orthonormal basis of size $d$ and $X=I/\sqrt d$ in degree one, then $l=1$ but the left side of \eqref{asq:3} is $1/\sqrt d$. The relative estimate in \eqref{asq:1} is substantive.
+
+\begin{proof}[Proof of Proposition~\ref{p:square}]
+There are two difficulties. A permutation of the $2a$ slots can mix
+the two copies of $X$, and the relative comparison in \eqref{asq:1}
+has an additive error. We first choose weights simultaneously for all
+ways of cutting the slots. We then approximate each weighted map on
+the input side, keeping the error homogeneous in $X$.
+
+\hdr{Weights and normalization}
+Use the labelled set $A$ of $a$ output slots. Write $F=X\sqrt\Theta$,
+viewed as a map into the full tensor product. Choose
+\[
+ \begin{aligned}
+ \alpha&=(1+3^a)^{-1},&
+ \epsilon&=\min\{(10a)^{-4},\,\alpha\,4^{-2a}/(10^4 M^2 a^{4a})\},\\
+ \lambda_0&=1,& \lambda_i&=\epsilon^{i-1}\quad(i\ge1),\\
+ L^2&=4/(\alpha\lambda_a),&
+ P_0&=10^4\,4^a M L,\qquad b_a=P_0^{-8}.
+ \end{aligned}
+\]
+These constants satisfy the asserted logarithmic bound. We may assume
+$\dim V>0$, since $F\ne0$. For each nonempty $C\subseteq A$ let
+$D_C$ be the marginal on $V^{\otimes C}$ of a positive definite,
+permutation-invariant state on $V^{\otimes A}$, to be chosen below. Thus
+\begin{equation}\label{asq:4}
+ \tr D_C=1,\qquad
+       D_C=\tr_{C'\setminus C}D_{C'}
+                  \quad(\varnothing\ne C\subsetneq C').
+\end{equation}
+
+For $E\subseteq A$, write
+\[
+ R_E=\sum_{\mathcal P\text{ partition of }E} c_{\mathcal P} D_{\mathcal P},
+ \quad
+ c_{\mathcal P}=\prod_{C\in\mathcal P}\lambda_{|C|},\quad
+ D_{\mathcal P}=\bigotimes_{C\in\mathcal P}D_C.
+\]
+Use one on the empty set. In particular $R_E\succeq R_I\otimes R_{E\setminus I}$ for $I\subseteq E$, and $\tr R_E\le2$. For the latter, each partition with $|E|-k$ blocks is determined by some forest of $k$ edges, giving at most $a^{2k}$ choices, each with coefficient $\epsilon^k$.
+
+Set
+\[
+ z=\|R_A^{-1/2}F\|_F,\qquad G=R_A^{-1} F/z,\qquad Z=G G^\top .
+\]
+Then $F=z R_A G$ and $\tr R_A Z=1$. Besides \eqref{asq:4}, choose the weights so that for every ordered division $A=S\sqcup U_1\sqcup U_2$,
+\begin{equation}\label{asq:5}
+ \tr_{U_1 U_2}\big[
+    Z (I_S\otimes R_{U_1}\otimes R_{U_2})\big]
+       \preceq \frac{4}{\alpha\lambda_{|S|}}I_S.
+\end{equation}
+
+
+To construct the state, let $d_C=\dim V^{\otimes C}$, with $d_\varnothing=1$.
+On the compact convex set of permutation-invariant states
+$\rho\succeq\alpha I_A/d_A$, form $D_C,R_E,z,G,Z$ as above. For each
+ordered division with $S\ne\varnothing$, let $B$ be the left side of
+\eqref{asq:5}. It is positive, since the weights on the traced factors
+can be split into two square roots by cyclicity on those factors.
+With $d=d_S$ set
+\[
+                L_B=(I+B)^d/\tr (I+B)^d.
+\]
+The power mean inequality for the eigenvalues of $I+B$ gives
+\[
+  1+\tr B L_B=\frac{\tr(I+B)^{d+1}}{\tr(I+B)^d}
+     \ge\left(\frac{\tr(I+B)^{d+1}}d\right)^{1/(d+1)}
+     \ge \tfrac12\|I+B\|.
+\]
+Write $m$ for the number of such divisions. Update $\rho$ to
+\[
+    (1-\alpha m)I_A/d_A+
+       \alpha\sum_{S,U_1,U_2\,:\,S\ne\varnothing}
+                L_B\otimes I_{A\setminus S}/d_{A\setminus S}.
+\]
+The sum is equivariant since $F$ has symmetric rows. Also $m\le3^a$
+and every $R_E$ is positive definite because the singleton partition
+contributes a positive definite summand. Hence all operations are
+continuous and the update preserves the specified set. Brouwer's theorem
+gives a fixed point. For each division $D_S\succeq\alpha L_B$ there,
+so retaining just the corresponding partitions gives
+\[
+   R_A\succeq\alpha\lambda_{|S|}L_B\otimes R_{U_1}\otimes R_{U_2}.
+\]
+Pairing with $Z$ gives $\tr B L_B\le1/(\alpha\lambda_{|S|})$ and hence
+\eqref{asq:5}. If $S=\varnothing$, use
+$R_{U_1}\otimes R_{U_2}\preceq R_A$ directly. In particular,
+\begin{equation}\label{asq:6}
+           z\ge l/\sqrt2,\qquad \|G\|\le L .
+\end{equation}
+Indeed $\|F\|_*\le\sqrt{\tr R_A}\,\|\sqrt{R_A}G\|_F z\le\sqrt2 z$,
+and the second estimate is \eqref{asq:5} with $S=A$.
+
+\hdr{Approximating the labelled side}
+
+Put $D=\sqrt\Theta\otimes\sqrt\Theta$. There exists a matrix $\mathsf S_0$ such that
+\begin{equation}\label{asq:7}
+     \mathsf S_0=Y D,\qquad \|Y\|\le\sqrt M,\qquad
+                             \|\mathsf S_0-\mathsf S\|_F\le\eta .
+\end{equation}
+Indeed let $E_1$ be the vertical stack of $\sqrt M D$ and $\sqrt\Delta$, so $E_1^\top E_1\succeq \mathsf S^\top \mathsf S$. The map $E_1 v\mapsto \mathsf S v$ extends by zero to a contraction. Apply it to the two parts of the stack separately and keep the first part. Test $\Pi(X\otimes X)\mathsf S_0^\top=\Pi(F\otimes F)Y^\top$
+against $(G\otimes G)Y^\top$, whose operator norm is at most $L^2\sqrt M$.
+Divide the Frobenius pairing by $z^2$ to obtain
+\begin{equation}\label{asq:8}
+   \tr\!\left[Y(G^\top\otimes G^\top)
+                 \Pi(R_A G\otimes R_A G)Y^\top\right].
+\end{equation}
+Both $G$ and $R_A G$ have symmetric output. A permutation of $2a$
+slots transfers the same number of slots in either direction.
+After permuting within the two inputs and the two outputs it therefore
+just swaps a subset $A_2$ between the copies. Write
+$A=A_1\sqcup A_2$ and denote this swap by $\mathcal S$.
+
+Put $H=R_{A_1}\otimes R_{A_2}$ and $B=H^{1/2}G$. Consider first
+the term with $R_A$ replaced by $H$ in both copies. Since
+$H\otimes H$ commutes with the swap, this term is
+$\langle J,\mathcal S J\rangle_F$ with $J=(B\otimes B)Y^\top$.
+We have $\|B\|_F\le1$ and $B^\top B\preceq G^\top R_A G$.
+There is no uniform inverse bound on $\Theta$. Instead, put
+$k=P_0^2\|X\|_F>0$ and
+\[
+                 U=X^\top G/k,\qquad V_0=(k/z)\sqrt\Theta .
+\]
+Since $X\sqrt\Theta=zR_A G$,
+\[
+        B^\top B\preceq G^\top R_A G=U^\top V_0
+                     \preceq U^\top U+V_0^\top V_0 .
+\]
+The last order follows by completing a square, using symmetry of the
+middle matrix. Factoring $B$ through the stack of $V_0,U$ as in
+\eqref{asq:7} gives a matrix $T$ with
+\[
+      \|B-T\sqrt\Theta\|_F\le\|U\|_F\le L/P_0^2,\qquad
+      \|T\|\le k/z,\qquad \eta\|T\|^2\le2P_0^{-4}.
+\]
+The last bound uses the hypothesis of the proposition and \eqref{asq:6}.
+For $\widetilde J=(T\otimes T)\mathsf S^\top$ it follows that
+\begin{equation}\label{asq:9}
+       \|J-\widetilde J\|_F
+          \le 3\sqrt M\, L/P_0^2+2P_0^{-4}=:\xi .
+\end{equation}
+Indeed, first replace the two factors $B$ successively by $T\sqrt\Theta$
+and use $\|Y\|\le\sqrt M$. Then replace $\mathsf S_0$ by $\mathsf S$.
+As $\|J\|_F\le\sqrt M$, the error in the swap pairing is at most
+$(2\sqrt M+\xi)\xi\le 4^{-a}/10$.
+
+The pairing for $\widetilde J$ is nonnegative. At each label $x$,
+reshape $Ts_x$ across the cut as a matrix $W_x$. The swap pairing
+of its tensor square is $\tr[(W_x W_x^\top)^2]$. For the identity
+swap, $H=R_A$, so $\|B\|_F=1$ and the mean pairing is
+\[
+          \E\|Ts\|^4\ge(\E\|Ts\|^2)^2=\|T\sqrt\Theta\|_F^4
+                         \ge(1-L/P_0^2)^4\ge9/10 .
+\]
+
+\hdr{Terms crossing the cut}
+
+Write a partition of $A$ according to the union $S$ of its blocks meeting both parts of the cut, and the partition $\mathcal P$ of $S$ into these crossing blocks. Sum over all other choices first. Thus $R_A$ is a sum of terms
+\[
+   D'=c_{\mathcal P}D_{\mathcal P}\otimes W_1\otimes W_2,\qquad
+   S_i=S\cap A_i,\quad U_i=A_i\setminus S_i,\quad W_i=R_{U_i}.
+\]
+If $S$ is empty this is $H$. In the second copy use $T,\mathcal Q$, $T_i=T\cap A_i,\ V_i=R_{A_i\setminus T_i}$, and write
+\[
+              E'=c_{\mathcal Q}D_{\mathcal Q}\otimes V_1\otimes V_2.
+\]
+In particular $\tr D' Z,\tr E' Z\le1$.
+
+Suppose that at least one crossing block occurs. With $Y^\top Y$ bounded by $M I$, the absolute value of this term in the fixed swap pairing in \eqref{asq:8} is at most
+\begin{equation}\label{asq:10}
+ \begin{split}
+  &M\,\|(G^\top\otimes G^\top)\mathcal S
+                   (\sqrt{D'}\otimes\sqrt{E'})\|_F\,
+      \|(\sqrt{D'}\otimes\sqrt{E'})(G\otimes G)\|_F\\
+  &\hspace{20mm}\le M\sqrt{\,\tr (D'\otimes E')
+                          \mathcal S(Z\otimes Z)\mathcal S\,}.
+ \end{split}
+\end{equation}
+
+
+For the trace in \eqref{asq:10}, after the swap the first $Z$ acts on $A_1$ of the first copy and $A_2$ of the second. Integrate its $W_1,V_2$ positions, obtaining the positive operator of \eqref{asq:5} on $S_1,T_2$ with bound $4/(\alpha\lambda_{|S_1|+|T_2|})$. This replacement is valid in positive order since the other $Z$ acts on the complementary positions, and the remaining trace is against the positive matrix $D_{\mathcal P}\otimes D_{\mathcal Q}\otimes W_2\otimes V_1$. After using the bound on the first $Z$, apply \eqref{asq:4} to the remaining marginals,
+\[
+   \tr_{S_1}D_{\mathcal P}
+               \preceq D_{\mathcal P|2}\preceq R_{S_2}/c_{\mathcal P|2},
+ \qquad
+   \tr_{T_2}D_{\mathcal Q}
+               \preceq D_{\mathcal Q|1}\preceq R_{T_1}/c_{\mathcal Q|1},
+\]
+where $\mathcal P|2$ is the partition of $S_2$ into intersections with the original crossing blocks, and likewise for $\mathcal Q|1$. Empty sets use the scalar one. The second $Z$ is now tested against $R_{S_2}\otimes W_2\otimes R_{T_1}\otimes V_1$ on its appropriate positions. This product is at most $R_A$, so the trace is at most one. We have shown
+\begin{equation}\label{asq:11}
+    \tr (D'\otimes E')\mathcal S(Z\otimes Z)\mathcal S
+        \le \frac{4 c_{\mathcal P} c_{\mathcal Q}}
+                  {\alpha\lambda_{|S_1|+|T_2|} c_{\mathcal P|2} c_{\mathcal Q|1}}
+        =\frac{4\epsilon}{\alpha}.
+\end{equation}
+To see the equality, each crossing block contributes a nonempty block to either induced partition. Thus the two ratios $c_{\mathcal P}/c_{\mathcal P|2}$ and $c_{\mathcal Q}/c_{\mathcal Q|1}$ are respectively $\epsilon^{|S_1|}$ and $\epsilon^{|T_2|}$, and their exponents sum to a positive integer.
+
+
+There are at most $a^{2a}$ pairs of grouped terms because each full partition can be encoded by a map taking each slot to a representative of its block. With the chosen $\epsilon$, the total contribution in absolute value of all terms other than $H,H$ is at most $4^{-a}/10$ for each fixed swap. A fraction $\binom{2a}{a}^{-1}\ge4^{-a}$ of the permutations leave
+each copy invariant as a set. Thus \eqref{asq:8} is at least
+$(9/10-1/10-1/10)4^{-a}\ge4^{-a}/2$, allowing for both errors.
+By trace duality,
+\[
+        \|\Pi(X\otimes X)\mathsf S_0^\top\|_*
+              \ge \frac{4^{-a}z^2}{2\sqrt M L^2}
+              \ge \frac{4^{-a}l^2}{4\sqrt M L^2}\ge 2b_a l^2 .
+\]
+Returning to $\mathsf S$ costs at most $\|X\|_F^2\eta\le b_a l^2$ in
+nuclear norm by Schatten Cauchy--Schwarz. This proves \eqref{asq:3}.
+\end{proof}
+
+\subsection{Multiplication in the symmetric algebra}
+Write $\sym_i$ for orthogonal projection onto $\Sym^i W$, the symmetric subspace of $W^{\otimes i}$, with degree zero the scalars. On $\mathcal A(W)=\bigoplus_{i\ge0}\Sym^i W$, using just finite sums, set
+\begin{equation}\label{eq:proddef}
+   u\dia v=\sqrt{\binom{i+j}i}\,\sym_{i+j}(u\otimes v)
+        \quad (u\in\Sym^i W,\ v\in\Sym^j W).
+\end{equation}
+This product is associative by symmetrization and the factorial identity. For matrices $X,Y$ with outputs in this space write $X\dia Y$ for the map taking $u\otimes v$ to $(Xu)\dia(Yv)$. It is bounded in Frobenius norm by $C_d\|X\|_F\|Y\|_F$ for output degrees at most $d$, by the triangle inequality over finitely many degrees. Denote the direct sum up to degree $d$ by $\mathcal A_{\le d}(W)$.
+
+For the degrees from zero to $n$, the linear multiplication map $\mathcal M$ out of the tensor product has norm at most $c_n=(n+1)2^n$. Each block is bounded by $2^n$ and we use Cauchy--Schwarz over $(n+1)^2$ blocks. Put $Q(X)=X\dia X=\mathcal M(X\otimes X)$.
+
+We identify this algebra with the coefficients of holomorphic polynomials in standard circular Gaussian variables with real coefficients. A degree $i$ vector $w$ represents the polynomial $\langle w,g^{\otimes i}\rangle/\sqrt{i!}$. The normalized monomials $g^\alpha/\sqrt{\alpha!}$ are orthonormal by the Gaussian moments, so the coefficient vector has its ordinary Hilbert norm. In particular multiplication of polynomials corresponds to \eqref{eq:proddef}. Appending a fresh degree-one variable in a new coordinate preserves the norm of a coefficient vector on the old variables. Distinct monomials in fresh variables give orthogonal sectors.
+
+Adjoin an orthogonal unit coordinate $e_0$ to $W$. Map degrees through $d$ to degree $d$ by
+\[
+       J_d|_i\,w=\frac1{\sqrt{i!}}\sym_d(e_0^{\otimes(d-i)}\otimes w).
+\]
+The images of different degrees are orthogonal, with singular value $\sqrt{(d-i)!/d!}$ in degree $i$, by counting the placements of $w$. The coefficients in \eqref{eq:proddef} give
+$\sym_{2n}(J_n X\otimes J_n X)=J_{2n}Q(X)$.
+
+\begin{cor}\label{c:square}
+Suppose $n\ge1$, $\|X\|_F\le H$ and $\|X\sqrt\Theta\|_*\ge l>0$, $H\ge1$, where $X$ has output degrees through $n$. For a constant $b_0$ depending only on $n,M$ with
+\[
+             \log(2/b_0)\le C(n+1)^3\log(2M(n+1)),
+\]
+we have
+\begin{equation}\label{eq:qsquare}
+    \|Q(X)\mathsf S^\top\|_*\ge b_0 l^2
+                  \qquad\text{if }\eta H^2\le b_0 l^2.
+\end{equation}
+\end{cor}
+\begin{proof}
+For later use one may take
+\begin{equation}\label{eq:squarecost}
+       s_n=(n+1)^2+\lceil\log_2 M\rceil,\qquad
+       b_0=2^{-1000(n+1)s_n},\qquad \xi=b_0^{10}.
+\end{equation}
+Indeed, in the constants of Proposition~\ref{p:square} at $a=n$,
+$\log_2(1/\epsilon)\le26s_n$ and $\log_2 L\le14n s_n$
+by $\log_2 n\le n$ and $\alpha^{-1}\le 2^{2n+1}$.
+Hence $\log_2 P_0\le22(n+1)s_n$. In particular the homogeneous
+estimate holds with the smaller constant $2^{-200(n+1)s_n}$
+used in the formal proof, and even after division by $n!$ this
+constant is at least $b_0$.
+The least singular value of $J_n$ is
+$1/\sqrt{n!}$, so $\|(J_n X)\sqrt\Theta\|_*\ge l/\sqrt{n!}$ by
+a left inverse. Apply Proposition~\ref{p:square} to $J_n X$, using
+$\|J_n X\|_F\le H$, and use contractivity of $J_{2n}$.
+\end{proof}

@@ -1,0 +1,174 @@
+name: Verify Lean proofs
+
+# Manual verification only. No publishing step, repository writes or artifact uploads.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verification:
+    name: Linux · ${{ matrix.check }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - check: proof
+            image: ubuntu-24.04
+          - check: comparator
+            image: ubuntu-22.04
+    runs-on: ${{ matrix.image }}
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: "2"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the selected commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify the source snapshot
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e .lake
+          echo 'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  LICENSE' | sha256sum --check
+          echo "Clean checkout $GITHUB_SHA"
+          sha256sum --check --quiet SHA256SUMS
+          sha256sum --check --quiet docs/V39_PROOF.sha256
+          python3 scripts/check_sources.py
+          df -h .
+
+      - name: Check Linux namespace support for the stock Comparator
+        if: matrix.check == 'comparator'
+        run: |
+          if ! command -v bwrap > /dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends bubblewrap
+          fi
+          bwrap --version
+          bwrap --ro-bind / / --dev /dev --proc /proc --unshare-all \
+            --die-with-parent --new-session -- /usr/bin/true
+
+      - name: Install the pinned Lean toolchain
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum --check
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat "$GITHUB_WORKSPACE/lean-toolchain")"
+          cd "$GITHUB_WORKSPACE"
+          "$HOME/.elan/bin/lean" --version | grep -F '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9'
+          "$HOME/.elan/bin/lake" --version
+
+      - name: Obtain pinned dependencies and the required Mathlib cache
+        if: matrix.check == 'proof'
+        run: |
+          source scripts/env.sh
+          # The cache mode invokes lake exe cache get on the actual Mathlib import list.
+          python3 scripts/verify.py --cache
+          python3 scripts/check_sources.py --packages
+          git diff --exit-code -- lake-manifest.json lakefile.toml lean-toolchain
+          df -h .
+
+      - name: Build all proof roots, verify the declarations and replay Solution
+        if: matrix.check == 'proof'
+        run: |
+          source scripts/env.sh
+          lake build Solution SpecAudit SpecAudit.FiniteOutputs
+          python3 scripts/verify.py
+          lake env lean SpecAudit.lean
+          python3 scripts/check_paper.py --replay-exact
+
+      - name: Check the independent specifications and compiled terms
+        if: matrix.check == 'proof'
+        env:
+          LEAN_NUM_THREADS: "1"
+        run: |
+          source scripts/env.sh
+          lake env lean scripts/PrintStatements.lean
+          lake env lean scripts/ProtocolEquivalence.lean
+          lake env lean scripts/DeclarationInventory.lean
+
+      - name: Replay each root in a fresh process
+        if: matrix.check == 'proof'
+        env:
+          LEAN_NUM_THREADS: "1"
+        run: |
+          source scripts/env.sh
+          lake env leanchecker --fresh -v Solution
+          lake env leanchecker --fresh -v SpecAudit
+          lake env leanchecker --fresh -v SpecAudit.FiniteOutputs
+          python3 scripts/check_sources.py --packages
+
+      - name: Generate a separate statement tree and verify every Lean source
+        if: matrix.check == 'comparator'
+        run: |
+          python3 scripts/prepare_palomar.py "$RUNNER_TEMP/statement.zip"
+          python3 -m zipfile -e "$RUNNER_TEMP/statement.zip" "$RUNNER_TEMP/statement"
+          cd "$RUNNER_TEMP/statement"
+          test ! -e .lake
+          cmp FrozenDefinitions.lean "$GITHUB_WORKSPACE/Challenge.lean"
+          for p in comparator.json formalization.yaml lean-toolchain lake-manifest.json LICENSE; do
+            cmp "$p" "$GITHUB_WORKSPACE/$p"
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          from hashlib import sha256
+          files = sorted(p.as_posix() for p in Path('.').rglob('*.lean'))
+          assert len(files) == 3225
+          manifest = ''.join(sha256(Path(n).read_bytes()).hexdigest() + '  ' + n + '\n' for n in files)
+          digest = sha256(manifest.encode()).hexdigest()
+          print('Comparator source manifest', digest)
+          assert digest == '3ebde3550f19f6d797a31400b141768ed13c3319aff3a8cb4fc56fdaf6ea50b9'
+          PY
+
+      - name: Prepare the separate layout with its pinned Mathlib dependencies
+        if: matrix.check == 'comparator'
+        run: |
+          python3 -B -c 'import sys; sys.path.insert(0, "scripts"); from verify import graph; print(*graph()[1], sep="\n")' > "$RUNNER_TEMP/imports"
+          mapfile -t deps < "$RUNNER_TEMP/imports"
+          test "${#deps[@]}" -eq 165
+          cd "$RUNNER_TEMP/statement"
+          source "$GITHUB_WORKSPACE/scripts/env.sh"
+          lake exe cache get "${deps[@]}"
+          cmp lake-manifest.json "$GITHUB_WORKSPACE/lake-manifest.json"
+          python3 - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, os.environ["GITHUB_WORKSPACE"] + "/scripts")
+          import check_sources
+          check_sources.ROOT = Path.cwd()
+          check_sources.packages()
+          PY
+          df -h .
+
+      - name: Build and replay the exported solution
+        if: matrix.check == 'comparator'
+        run: |
+          cd "$RUNNER_TEMP/statement"
+          source "$GITHUB_WORKSPACE/scripts/env.sh"
+          lake build Challenge Solution SpecAudit SpecAudit.FiniteOutputs
+          LEAN_NUM_THREADS=1 lake env leanchecker --fresh -v Solution
+          df -h .
+
+      - name: Run the sandboxed stock Linux Comparator
+        if: matrix.check == 'comparator'
+        run: |
+          cd "$RUNNER_TEMP/statement"
+          source "$GITHUB_WORKSPACE/scripts/env.sh"
+          lake comparator --config=comparator.json 2>&1 | tee "$RUNNER_TEMP/comparison.log"
+          grep -F 'Lean default kernel accepts the solution' "$RUNNER_TEMP/comparison.log"
+          grep -F 'Your solution is okay!' "$RUNNER_TEMP/comparison.log"
+          cmp lake-manifest.json "$GITHUB_WORKSPACE/lake-manifest.json"
+
+      - name: Recheck the committed snapshot
+        run: |
+          sha256sum --check --quiet SHA256SUMS
+          git diff --exit-code
+          echo "Verified $GITHUB_SHA"

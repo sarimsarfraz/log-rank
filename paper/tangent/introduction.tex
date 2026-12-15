@@ -1,0 +1,129 @@
+\section{The communication bound}\label{sec:intro}
+
+Let $f:X\times Y\to\bits$ be a total function on finite sets. Alice receives
+$x$ and Bob receives $y$. At each internal node of a binary tree the speaker
+and the question are fixed. A question is a Boolean function of the speaker's
+input. At a leaf the two parties read the same label. Write $\DD(f)$ for
+the minimum depth of such a tree computing $f$. This convention charges for
+any bit needed to make the answer public.
+
+An injective map $g:\bits\to\R$ gives the matrix $M_{xy}=g(f(x,y))$.
+We write $\DD(M)=\DD(f)$ and take $r=\rank_{\R}M$ in that encoding.
+All logarithms are natural unless a base is displayed. Set
+\[
+                \rateB(r)=\exp\!\big(C(\log(2+r))^{1-c}\big).
+\]
+
+\begin{theorem}[General log-rank bound]\label{th:main}
+There are absolute constants $C>0$ and $0<c<1$ such that, simultaneously
+for all $X,Y,g,f$ as above,
+\[
+                              \DD(M)\le \rateB(r).
+\]
+One may choose a partition into monochromatic transcript rectangles before
+specifying a probability distribution. For every joint probability law
+$\mu$ on $X\times Y$, some member $S\times T$ of that partition satisfies
+\[
+                           \mu(S\times T)\ge 2^{-\rateB(r)} .
+\]
+\end{theorem}
+
+In particular the theorem applies both to zero-one and to sign matrices.
+The two ranks can differ. Any two encodings are related by scaling and
+adding a constant matrix, so their ranks differ by at most one.
+Repeated rows or columns are allowed. If an input set is empty, a single
+leaf suffices and there is no law of total mass one. Rank zero gives the
+zero matrix. At rank one there are at most two different rows, since
+one nonzero column distinguishes them. Alice can identify the row with
+one bit and Bob can send the answer with one more.
+
+\par\noindent\begin{minipage}{\linewidth}
+\renewcommand{\baselinestretch}{1.15}\selectfont\tableofcontents
+\end{minipage}\par\medskip
+\subsection{Context and consequences}
+
+Lov\'asz and Saks \cite{LS} asked whether $\DD(M)$ is polynomial in
+$\log(2+r)$. In the other direction, $r\le2^{\DD(M)}$ by summing the
+weighted rank-one indicators of the nonempty leaves. Raz and Spieker
+\cite{RS} and Nisan and Wigderson \cite{NW} gave families with
+$\DD(M)/\log r\to\infty$. Pabbaraju \cite[Corollary~4.2]{Pab} sharpened the nearly quadratic
+separation of G\"o\"os, Pitassi and Watson \cite{GPW} to
+$\Omega((\log r)^2)$. Hambardzumyan, Lovett and Shirley \cite{HLS}
+give equivalent formulations involving signed rectangle rank.
+
+For general matrices Lovett \cite{Lov} proved the upper bound
+$O(\sqrt r\log(2r))$. See also the direct proof by Rothvo\ss~\cite{Rot}.
+Sudakov and Tomon \cite{ST} obtained $O(\sqrt r)$. Recent manuscripts
+give bounds of $O(r^{1/2-5\cdot10^{-6}})$ by Cogentic \cite{Cog},
+$O(r^{1/3}\log^7(2r))$ by Song and Zhang \cite{SZ}, and
+$O(r^{1/3}\log^{13/3}(2r))$ by Wu and Peng \cite{WP}.
+These comparisons concern large $r$. For structured inputs, see
+McGuire and Green on AND-functions \cite{McG,GrA} and Green on
+finite Abelian sums and the XOR case \cite{GrX}.
+
+Since $\log\rateB(r)/\log r\to0$, Theorem~\ref{th:main} gives
+$\DD(M)=o(r^\varepsilon)$ for each fixed $\varepsilon>0$, uniformly
+in the dimensions. Yet $\log\rateB(r)/\log\log r\to\infty$, and the
+polylogarithmic conjecture remains open. Sections~\ref{sec:corollaries}
+and~\ref{sec:lean} give the applications and the precise Lean statements.
+
+\subsection{The obstruction}
+
+Following \cite{Cog,SZ}, we exploit a weighted factorization and
+the identity $S(x,y)^2=1$. If the sign matrix has no large constant
+rectangle for a given product law, a penalized nuclear norm yields
+\[
+                         S(x,y)=L\langle s_x,t_y\rangle
+\]
+with nearly matching second moments. For the resulting row law let
+$P$ project orthogonally onto the span of $s_x^{\otimes2}-\E s^{\otimes2}$.
+Pairing these centered squares with $t_y^{\otimes2}$ gives
+$L^{-2}-L^{-2}=0$. Thus $P t_y^{\otimes2}=0$ throughout the surviving
+column support, leaving room for a small error at each subsequent step.
+
+Replace $t_y$ by a vector polynomial in fresh Gaussian variables. Let
+$X_y$ be its coefficient matrix in the orthonormal monomial basis, with
+physical coordinates indexing the columns. For column law $\nu$ put
+$V=\operatorname{stack}_y\sqrt{\nu_y}X_y$ and $\Theta=\E s_xs_x^\top$.
+We track the nuclear norm $\|V\sqrt\Theta\|_*$. Initially it is at least
+$1/2$. If the polynomial square remains small after projection by $P$,
+a quantitative lower bound for symmetrized squares forces the centered
+stack to carry a definite fraction of this norm. The use of the stack
+is essential. The norm of the mean alone would lose the variation
+needed at the next step.
+
+\subsection{Why an iteration is possible}
+
+A field is a vector-valued function of the current random label. We
+construct a linear map $W$ on the label variable that adds a new vector
+index, called the mark. On a prescribed finite list of fields it satisfies
+an approximate product rule
+\[
+              W(f\otimes h)\simeq (Wf)\otimes h+f\otimes(Wh),
+\]
+with the mark moved to the first position. Section~\ref{sec:derivative}
+makes the error precise. At the same time $Wf$ can be approximated in
+a space of much smaller dimension than the value space allowed for $f$.
+These assertions are compatible with the absence of nonzero derivations
+on a finite set. The list is fixed before choosing the map, the identity
+has an error, and we allow controlled changes of law.
+
+A trial adds a small multiple of the compressed derivative times a fresh
+linear Gaussian polynomial. This raises the degree by one. The permissible
+dimension decreases geometrically with degree and eventually falls below
+one. Thus the coefficient norm grows at most polynomially in the total
+squared step size. The product estimate keeps the projected square small.
+To obtain a contradiction we will force the weighted nuclear norm to
+double in each block of trials.
+
+The difficulty is to fix one useful direction for a whole block.
+For a nearly isotropic unit field, either a spectral construction works
+or an extra tensor copy contributes too little entropy. In the latter
+case the inverse theorem gives correlation with a product of $q\ge2$
+vectors. Its loss depends on $q$, which may be much smaller than the
+dimension exponent. We fit such products successively. If they capture
+enough of the field, a logarithmic penalty reduces the problem to a
+smaller factor. The first-order condition transports a test back to
+the original field. Otherwise the residual supplies the derivative.
+Choosing the test before the auxiliary fields of the trials lets us
+measure all gains under one final law.

@@ -1,0 +1,273 @@
+\section{Finding a fixed test for repeated tangent choices}\label{sec:search}
+
+The test must be ready before the polynomial coefficients of a trial
+are specified. We will first find a mark in a space of controlled
+dimension. Along the way we retain the maps of
+Section~\ref{sec:optimize}. At the end we transport the normalized
+identity back through these maps. Each later trial then chooses its
+own program and tangent, using that same test.
+
+Fix $K\ge2$, $e=1/500$, $D\ge2$, $U=2+D/e$, $0<\delta\le1/4$ and write
+\[
+  A_0=D+\log(2+\log K)+\log(2/\delta),\qquad
+  J_0=10+\lceil\log_2(100U)\rceil .
+\]
+For $0<\sigma\le1/(10^4(J_0+1))$ take a positive integer $m_0$ satisfying
+\begin{equation}\label{eq:searchrange}
+    \log m_0\ge A_0^{C_0},\qquad
+                    \log K\ge(A_0+\log m_0+1/\sigma)^{C_1}.
+\end{equation}
+Here $C_0$ is sufficiently large absolute, then $C_1$ sufficiently large absolute. A \emph{small factor} in this section has log at most a fixed polynomial in $A_0$ independent of $C_0,C_1,\sigma$. A \emph{moderate factor} has log bounded by a fixed polynomial in $A_0+\log m_0$. Thus a moderate factor times $K^{-c\sigma}$ for an absolute $c>0$ is smaller than any of the requested inverse moderate tolerances by increasing $C_1$. The polynomial thresholds in previous sections allow any of these choices. In particular $1/\sigma$ can enter the thresholds for \eqref{eq:compress} and \eqref{eq:weak} without entering the leading factors of \eqref{eq:growth} or \eqref{eq:weak}.
+
+\begin{prop}\label{p:search}
+Suppose $y$ takes values in the unit ball of dimension at most $K^D$, with scalar and linear concentration at rate $\alpha\in[0.11,0.20]$, and variance $\E\|y-\E y\|^2\ge\delta^2$. With cost at most $K^{\alpha-\sigma}$ one can obtain all of the following data.
+\begin{enumerate}
+ \item A rate $a_*\in[\alpha-12J_0\sigma,\alpha]$, a unit mark $v$ of dimension $K^e\le d'\le K^D$, and an integer $m$ with $\log m_0\le\log m\le U^{C_2}\log m_0$.
+ \item A fixed field $Z^0$ of pointwise norm at most one in the value space of $Wy$, with scalar rate $a_*-14\sigma$ on the resulting law.
+ \item A list of unit-bounded fields including $y,v$, to be named in subsequent programs. Its size is polynomial in $D$ with absolute exponents. One may add up to $10^8(D+1)^2$ unit-bounded fields of dimensions at most $K^D$ in each trial.
+\end{enumerate}
+Write $\nu$ for the selected law. On \emph{each} later trial
+one may first change $\nu$ at cost at most $K^{a_*-17\sigma}$ and
+choose the additional fields, unit-bounded on that support. One may
+also prescribe $0<\epsilon\le1$ provided
+\[
+ \mathcal W^{C_4}\le\log K,\qquad
+       \mathcal W=A_0+\log m+1/\sigma+\log(2/\epsilon)
+\]
+for a sufficiently large absolute $C_4$. A further change of cost
+at most $K^{2e}$ gives a program naming the listed and additional
+fields with $b\le(2+D)^{C_2}$. There is a tangent satisfying the
+conclusions of Sections~\ref{sec:derivative}--\ref{sec:dual} at
+dimension exponent $5D$, rate $e$ and accuracy
+$\exp(-\mathcal W^{C_4})\le\epsilon'\le\epsilon$, with
+\begin{equation}\label{eq:seed}
+                 \E\langle Z^0,W y\rangle\ge g,\qquad
+                      g=\exp(-A_0^{C_2}).
+\end{equation}
+In particular the \emph{total} cost from $\nu$ through the trial
+is at most $K^{a_*-16\sigma}$. The constants $C_2,C_4$ are absolute.
+\end{prop}
+
+\subsection{A nearly flat input}
+
+We work by successive levels. At one level let the current target still be denoted by $y$ with dimension $N$, rate $a$ and current degree $m$. Initially $a=\alpha$, $m=m_0$. Each new level will lower $a$ by $12\sigma$, and its target will have variance at least $1/400$. Use $\delta_1=\delta$ at the first level and $\delta_1=1/20$ thereafter. Through the tentative $J_0$ levels we have $a\ge0.09$. We check all size and cost bounds below.
+
+Integrating the linear tails gives $\Cov(y)\preceq C K^{-a}I$.
+We select a large subspace on which the second moment can be made
+constant. Indeed discard the eigenvectors of $\Gamma_y$ with
+eigenvalue above $K^{-0.02}$. There are at most $K^{0.02}$ of
+these, so the variance lost is at most $C K^{0.02-a}<\delta_1^2/2$.
+The sum of the remaining eigenvalues is thus at least $\delta_1^2/2$.
+Ordering these eigenvalues decreasingly as $\lambda_i$, their sum
+is at most $(1+\log N)\max_i i\lambda_i$. There is an index $d$
+with $b=\lambda_d$ and
+\[
+          w_y^2=bd\ge\delta_1^2/(2+2D\log K),\qquad
+                                    d\ge K^{0.01}=K^{5e}.
+\]
+The last inequality uses $b\le K^{-0.02}$ and \eqref{eq:searchrange}.
+Project onto the first $d$ of the remaining eigenvectors and multiply
+coordinate $i$ by $\sqrt{b/\lambda_i}$. The contraction $D_y$ thus
+obtained has $\Gamma_{D_y y}=b I_d$.
+
+Restrict to $|\|D_y y\|^2/w_y^2-1|\le K^{-a/8}$ and set $u=D_y y/\|D_y y\|$. This removes probability at most $\exp(-K^{a/2})$. Immediately afterward $\Gamma_u$ lies between $(1\pm3K^{-a/8})I/d$, by first removing that exceptional set from the moment of $D_y y$ and then bounding the squared denominator. The normalized field has rate $a-\sigma$ by Section~\ref{sec:entropy}. We shall only make changes of total cost at most $K^{a-2\sigma}$ after this restriction within the level and at all later levels combined. On each such law we have
+\begin{equation}\label{eq:uflat}
+             \|\Gamma_u-I/d\|_*\le K^{-\sigma/4},
+             \qquad \|u-D_y y/w_y\|\le 2K^{-a/8}
+                                   \quad\text{pointwise in the second bound}.
+\end{equation}
+Use stability of every scalar mean followed by duality for the first bound.
+
+\subsection{Residual trials}
+
+Use the growth constant $G_0$ of Proposition~\ref{p:grow} at exponent $5D$ and rate $e$, and take
+\[
+                       s=(10^6 G_0)^{-4}.
+\]
+Build a sum $t$ of products, initially zero, with residual $r=u-t$ of norm at most one, so $\Psi(t)=\langle u,t\rangle-\|t\|^2/2\ge0$. If $\|t\|^2\ge8s$ has
+probability at least half, condition on this event. Use $t/2$ in
+the fit, since $\Psi(t/2)=\Psi(t)/2+\|t\|^2/8\ge s$. We may then
+go to the grouping step below. Otherwise condition on its complement,
+so in each new residual trial
+\begin{equation}\label{eq:rclose}
+                                \|r-u\|\le\sqrt{8s}
+\end{equation}
+pointwise on that support. The cost in either case is at most one.
+
+Regularize $r$ at rate $a-4\sigma$ with cost at most $K^{a-3\sigma}$. By \eqref{eq:uflat}--\eqref{eq:rclose},
+$\|\Gamma_r-I/d\|_*\le2\sqrt{8s}+K^{-\sigma/4}$.
+Keep the spectral space $J$ of $\Gamma_r$ with eigenvalues in $[1/(2d),2/d]$. Its dimension $d_1$ is at least $0.99d$, since each omitted eigenvalue contributes at least $1/(2d)$ to the trace distance. Set
+\[
+              D_r=(2d)^{-1/2}J\Gamma_r^{-1/2},\qquad
+                                         w_r^2=d_1/(2d).
+\]
+This is a contraction into the retained space with $\Gamma_{D_r r}=I_{d_1}/(2d)$.
+
+Restrict to $|\|D_r r\|^2/w_r^2-1|\le K^{-e}$ and put $v_0=D_r r/\|D_r r\|$. As above its rate is at least $a-5\sigma$, and its moment lies between $(1\pm3K^{-e})I/d_1$. Use
+\[
+                n=\lceil m^{1.02}\rceil,\qquad
+                              Q=\lceil n^{U^{p_0}}\rceil
+\]
+with a common exponent $p_0=p_3$ in Theorem~\ref{th:inverse}. Regularize all powers of $v_0$ through $2Q$ at rate $a-7\sigma$ with cost $K^{a-6\sigma}$. These dimensions $K^{2QD}$ are permitted since only $\log(2QD)$ enters the polynomial threshold in Lemma~\ref{l:reg}. Stability of $v_0$ gives
+$\|\Gamma_{v_0}-I/d_1\|_*\le K^{-\sigma/4}$ on this law.
+
+For the operator upper bound needed by Theorem~\ref{th:inverse}, put $\theta=K^{-\sigma/40}$ and project by $J'$ onto the eigenvalues in $[(1-\theta)/d_1,(1+\theta)/d_1]$. The lost fractions of dimensions and mass are at most $K^{-\sigma/4}/\theta$ and $2K^{-\sigma/4}/\theta$, respectively. Restrict to $\|J'v_0\|^2\ge1-\theta^2$, losing probability at most $\exp(-K^{a-8\sigma})$ by the scalar tail. With $L=J'D_r$, $d'=\rank J'$ set $v=J'v_0/\|J'v_0\|=L r/\|L r\|$. Then
+\begin{equation}\label{eq:vflat}
+ \begin{aligned}
+           (1-3\theta)I/d'&\preceq\Gamma_v\preceq(1+3\theta)I/d',\\
+       d'&\ge0.98d,\qquad
+                   |\|Lr\|/w_r-1|\le3\theta^2 .
+ \end{aligned}
+\end{equation}
+As before remove the exceptional set from the moment of the unnormalized projection first. Every power of $v$ through $2Q$ has rate at least $a-8\sigma$. Indeed apply the normalization rule to the corresponding projected power of $v_0$. Both its squared norm on the retained support and the old mean of that squared norm exceed $1/2$, since $Q\theta^2$ is negligible. This proves all hypotheses for the inverse theorem with $m_*=n$ and low rate $e$.
+
+\subsection{The terminal case}
+
+Use the \emph{average} deficit $E(n)/n$ of Section~\ref{sec:inverse}
+for $v$ on the law of \eqref{eq:vflat}. If $E(n)/n\le1.3\log n$,
+terminate the search with this mark and degree. Set $a_*=a$. Then
+\[
+          \log d'-H(\E P_{v^{\otimes n}})/n
+                            \le1.3\log n+\log(1+3\theta)
+\]
+using \eqref{eq:vflat} to bound the entropy of $\Gamma_v$ below by $\log d'-\log(1+3\theta)$. All later costs from this law, including preparing tests, will be at most $K^{a-9\sigma}$. Thus $\Gamma_v$ and $\E P_{v^{\otimes n}}$ remain within $2K^{-\sigma/3}$ in trace norm of their current values. In particular, the covariance bound in \eqref{eq:tanhyp}
+holds with error exponent $\sigma/10^5$. To obtain it, dominate
+the change by its positive part and use $1+3\theta\le2$.
+Scalar concentration of the mark will be imposed afresh in each
+trial, together with the program tests. The entropy per copy increases or decreases by at most $O(K^{-\sigma/3}D\log K+1/n)$ by Section~\ref{sec:entropy}.
+
+In each later trial the program has dimension at most $K^{5D}$ and polynomial naming bound in $D$, as checked below. We have $1.3\log n\le1.327\log m$ for sufficiently large $m$ and $2m\log(\dim\cP)/n\le0.01\log m$ by \eqref{eq:searchrange}. Thus \eqref{eq:selfpass} gives a fixed test $I_{d'}/\sqrt{d'}$ with pairing against $Wv$ at least $0.06$. Further, $v-Lu/w_r$ has pointwise norm at most $3\theta^2+2\sqrt{8s}$ by \eqref{eq:rclose} and \eqref{eq:vflat}. Name $v,u$ so the difference is named too with at most a constant multiple of the naming bound. Its derivative has norm less than $0.01$ by \eqref{eq:growth}. By \eqref{eq:uflat} and \eqref{eq:fullgrowth} we may use the fixed linear map $D_y/w_y$ in place of the normalization defining $u$, at negligible cost. Thus for the terminal target the fixed map $L D_y/(w_r w_y)$, used on the physical coordinates of $W y$ before the identity test, gives a pairing of at least $0.04$. In particular we do not differentiate any product removed during this terminal level.
+
+\subsection{A product update when the search continues}
+
+Otherwise $D_n\ge E(n)/n>1.3\log n$ by monotonicity of the
+increments. Use Theorem~\ref{th:inverse} with $m_*=n$. We obtain $2\le j\le J_*=\lceil U^{p_3}\rceil$, a real contraction $F$ from the space of $v$ to a product of $j$ spaces, and unit-bounded factors of correlation at least $w=n^{-j^{C_{\rm ar}}}$ on a restriction of cost $K^{e/5}$, changing the sign of a factor when necessary. On the law of \eqref{eq:vflat} we have
+\begin{equation}\label{eq:fout}
+                     \|\tr_{\ne i}F\Gamma_v F^*\|\le K^{-e/10^5}.
+\end{equation}
+
+We show how to select a small factor. First project each output to eigenvalues at least $(w/(8j))^2$ of $\tr_{\ne i} FF^*$. Each projected dimension is at most $d'(8j/w)^2\le K^{2D}$. Removing the other directions costs at most $w/(8j)$ per factor in the pairing, since contraction by a unit vector there has Frobenius norm at most $w/(8j)$ on the map. Call the projected contraction $F_0$, and project the factors as well. The bounds \eqref{eq:fout} are preserved by these projections. Retain correlation at least $3w/4$. Regularize the factors $b_i$ at rate $e$ and cost $K^{2e}$ and write $\Xi_i$ for their new second moments.
+
+The product space has dimension at most $K^{2jD}$. Use \eqref{eq:multi} with multiplier $M_1^j$, $M_1\le\exp(Cj(D+1)/e)$, and error $w/16$. Project by $Q_i$ onto eigenvalues of $\Xi_i$ at most
+\[
+                     \omega=\left(\frac{w}{16M_1^j\sqrt{d'}}\right)^{2/j}.
+\]
+The independent squared norm of $F_0^*(\bigotimes_i Q_i b_i)$ is at most $d'\omega^j$ by its squared Frobenius bound. The true root mean square is thus at most $w/8$. Subtract this term in the pairing, telescope the projections, and choose a term of mean correlation at least $w/(2j)$ with $I-Q_i$ in one slot and $Q_k$ or the identity elsewhere. Its distinguished space has dimension at most $1/\omega$. Condition on correlation at least $w/(4j)$, at cost at most $\log(4j/w)$ since pairings are at most one.
+
+Put this small space first, and group the other factors. Write the corresponding projection of $F_0$ as $F'$. Reduce the second space to the span of all its second-factor slices, of dimension at most $d'/\omega$, projecting the companion vector there without changing the pairing. Then $B=L^*(F')^*$ is a contraction with unit-bounded inputs $a',c'$ satisfying
+\[
+         \langle r,B(a',c')\rangle\ge w/(8j),\qquad
+                 \dim\cA'\le1/\omega,\quad\dim\mathcal C'\le d'/\omega ,
+\]
+since $\|Lr\|\ge1/2$. On any subsequent law satisfying \eqref{eq:uflat},
+\begin{equation}\label{eq:bexternal}
+            \|\tr_{\mathcal C'} B^*\Gamma_u B\|
+                          \le2K^{-e/10^5}+K^{-\sigma/4}.
+\end{equation}
+Indeed $L(I/d)L^*\preceq 2\Gamma_v$ for the moment at \eqref{eq:vflat} since $d'\le d$ and $L$ is a contraction. Apply \eqref{eq:fout} and pay the trace error in \eqref{eq:uflat} under contraction and partial trace. The covariances of the new factors themselves need not be preserved.
+
+Fix an absolute integer $A_1\ge C_{\rm ar}+10$, increasing it
+if necessary. Write
+\[
+                  M_j=m^{j^{A_1+4}},\qquad \eta_j=1/M_j .
+\]
+Then $\eta_j\le w/(8j)$ and $1/\omega\le d^{1/j}M_j$.
+Indeed $\log n\le1.03\log m$, $\log M_1\le\log m$ for the
+comparison factor above and $\log(16j)\le\log m$ by
+\eqref{eq:searchrange}. The fixed power of $j$ absorbs the
+absolute constants since $j\ge2$. The total cost of selecting
+the two factors is at most $K^{3e}$, since the costs
+$K^{e/5}$, $K^{2e}$ and $\log(4j/w)$ fit in this allowance.
+Update $t$ by adding $\eta_j B(a',c')$. The squared residual
+decreases by at least $2\eta_j(w/(8j))-\eta_j^2\ge\eta_j^2$
+pointwise. Repeat the residual trial on the new support.
+
+\subsection{Grouping the products and taking a smaller factor}
+
+There are at most $M_j^2$ updates at arity $j$ since the initial
+squared residual is at most one. A terminal mark or a fit must
+therefore be obtained. In the fit case form the two direct sums of
+inputs over the updates of each arity, dividing both by $M_j^2$.
+Their norms are at most one. On matching blocks let the grouped
+map $B_j$ equal $M_j^4/2$ times the corresponding update map
+$\eta_j B$, and put it equal to zero on nonmatching blocks.
+The resulting fit represents $t/2$, exactly as required above.
+The triangle inequality and the dimension bounds give
+\[
+ \|B_j\|\le M_j^6,\qquad
+     \dim\cA_j\le d^{1/j} M_j^3,\qquad
+               \dim\mathcal C_j\le d^{1+1/j} M_j^3 .
+\]
+The first marginal of $B_j^*\Gamma_u B_j$ is block diagonal
+because the companion blocks are orthogonal. By \eqref{eq:bexternal}
+its norm is at most $M_j^{12}(2K^{-e/10^5}+K^{-\sigma/4})$,
+also on the future laws used to select the next target.
+
+Take $L_j=M_j^6$ and use a common upper bound $L_*=\bar m$ on
+these coefficients, chosen below. Then \eqref{eq:external} follows
+from the last estimate and moderation. Apply Lemma~\ref{l:optimize}
+with $J=J_*$ and common precision $\beta=\bar m^{-100}$. Each
+regularization there uses rate $a-12\sigma$ and cost $K^{a-11\sigma}$.
+Keep the chosen $q$, fixed maps, centers and stationary fields for
+\eqref{eq:transport}. The new field $y'$ has variance at least
+$1/400$ and dimension $N'\le N^{1/q}M_q^3$. Begin the next level with
+\begin{equation}\label{eq:nextlevel}
+               m'=m^{q^{A_1+16}},\qquad a'=a-12\sigma .
+\end{equation}
+Only the surviving nonlinear maps enter the leading error in
+\eqref{eq:transport}. Their coefficient bound $L_q$ is at most
+$(m')^{0.005}$, since $6/q^{12}<0.005$. The linear terms from
+larger groups can have much larger norm.
+
+\subsection{Size bounds and termination}
+
+Through the first tentative $J_0$ levels put $x_t=\log_K N_t$ for the target dimensions, starting at $t=0$. At each realized level the spectral selection gives $N_t\ge d\ge K^{5e}$, hence $x_t\ge5e$. We claim
+\[
+           x_{t+1}\le x_t/q_t+e/100,\qquad
+                         x_t\le D/\prod_{i<t}q_i+e/50 .
+\]
+Indeed the latter follows from the former and $q_i\ge2$ by geometric summation. Hence the product through every realized level is at most $D/e$. To justify the first inequality inductively, the next proposed step multiplies the product by at most $J_*\le2U^{p_3}$. By \eqref{eq:nextlevel} we have $\log m'=q^{A_1+16}\log m$, so even at this next proposed step the log degree is at most
+\[
+                    (\log m_0)(2U^{p_3+1})^{A_1+16}.
+\]
+This makes $\log_K(M_q^3)\le e/100$ by \eqref{eq:searchrange}. It also gives the moderate bounds asserted at the current level. This proves the induction. In particular $x_t\le D$ and there cannot be $J_0$ successive levels. The search must reach the terminal case. Each grouped factor space has dimension at most $K^{3D}$.
+Including the sums over all companions and first arguments costs
+at most $K^{4D}$ for the whole variable space.
+
+Take $\bar m=m_0^{U^{C_3}}$, with an absolute $C_3$ large enough
+to bound all degrees, copy orders $Q$ and coefficients $L_j$.
+The choice $L_*=\bar m$ in \eqref{eq:fitparams} gives
+$1/\rho_q\le \bar m$ times a small factor. By the logarithm in \eqref{eq:fitparams}, $\log H$ is bounded by a fixed polynomial in $A_0+\log(2+\log m_0)$ and hence in $A_0$, since $\log m_0\le\log K$. This proves the assertion about
+$1/\rho_q$ without requiring it to be bounded by $\bar m$ itself. The score $s$, all $\lambda$, and all $w_y$ have inverse small bounds. Products of these bounds over the levels are still small. These estimates are independent of the exponent $C_0$ required as a lower threshold in \eqref{eq:searchrange}.
+
+\subsection{Tests and changes of law}
+
+The terminal test was specified above. Work back through all preceding levels. Given the test $z'$ for $W y'$ form $z_{\rm old}$ and $z$ by \eqref{eq:rotationtest}, without yet forming the tangent. Use $D_y^*z_{\rm old}/w_y$ on $W y$ at the previous target, by \eqref{eq:uflat}. All the exact tests have sup norms bounded by small factors by \eqref{eq:rotationcost}. The pointwise normalizations cost only the displayed reciprocal $w_y$ in this bound.
+
+Prepare the admissible approximations to the intermediate $z$'s by the last part of Section~\ref{sec:optimize}, regularizing their programs and the tensor squares of those programs at rate $a_*-11\sigma$ and cost $K^{a_*-10\sigma}$, then restricting at cost at most one. All fixed linear and inverse bounds in that construction are moderate by \eqref{eq:fitparams} and the degree bounds, including the coefficient norm of $F$ from the removed groups. The approximating program has ordinary dimension at most $K^{5D}$, and the exponents for its tensor powers are moderate. The logs of the constants $T$ in the partial trace estimates are polynomial in $A_0+\log m_0$, since the rate here is bounded away from zero. Thus the subsequent use of \eqref{eq:weak} meets its threshold. Divide the exact test at the initial target by a fixed small factor bounding its sup norm, at least one, obtaining $Z^0$. Impose scalar rate $a_*-14\sigma$ on $Z^0$ at cost at most $K^{a_*-13\sigma}$.
+
+The list of fields required by the terminal step and \eqref{eq:transport} at all earlier levels has size $O((J_0+1)(J_*+1))$, before the optional fields. These are the targets, normalized input fields, stationary variables divided by their bounds, stationary residuals, terminal mark and constant. They need only be named in their ordinary spaces, so even with the extra fields the program dimension is at most $K^{5D}$ and $b$ is polynomial in $D$. In particular $b\le m^{0.001}$ at the terminal degree by \eqref{eq:searchrange}. After the permitted change of cost $K^{a_*-17\sigma}$,
+take the direct sum program $p$ on the current support. Apply
+Lemma~\ref{l:reg} jointly to the terminal mark $v$, $p^{\otimes m}$
+and $p^{\otimes 2m}$ at rate $e$ and cost $K^{2e}$. Only the
+logarithm of the dimension exponent $10mD$ enters that threshold.
+The total cost since preparation of $Z^0$ is at most
+$K^{a_*-16\sigma}$.
+
+For a requested accuracy $\epsilon$ use $\epsilon'=\beta\epsilon$
+in the tangent construction. By the degree bounds,
+$\log(1/\epsilon')$, $\log(2T)$ and $10^5/\sigma$ are polynomial
+in $\mathcal W$. The condition of the proposition with $C_4$ large
+therefore implies $\epsilon'\ge\exp(-\mathcal W^{C_4})$ and all
+the thresholds of Sections~\ref{sec:derivative}--\ref{sec:dual}.
+On the resulting trial law, \eqref{eq:transport} has error at
+most $m^{-0.18}$ per level. In fact the first term is bounded by a small factor times $m^{0.005-0.225}$ and the second by a small factor times $\bar m^{-90}$. Use $\epsilon_0=\bar m^{-10}$, taking the approximation errors
+of the intermediate tests at most $\beta$. Indeed $1/w\le1/\rho_q$
+is bounded by $\bar m$ times a small factor, the nonlinear norms
+are bounded by $\bar m$, and the errors paid with the raw norm
+of $W$ have coefficient at most a small factor times $\bar m^4$
+by the calculation of \eqref{eq:transport}. The constant-field
+error is at most $\epsilon'\le\beta$. The loss in replacing $u$ by $D_y y/w_y$ at each pairing is negligible by \eqref{eq:uflat} and \eqref{eq:fullgrowth}. Increase $C_0$ once so these errors sum to less than $0.01$. The terminal bound of $0.04$ therefore gives \eqref{eq:seed} with $g$ at least $0.03$ divided by the small normalization factor. Enlarging $C_2$ gives the
+stated $g$ uniformly. In particular no comparison of two tangents formed on different laws is being made.
+
+For clarity, all claimed cost bounds hold at every prefix of the construction. At one level there are at most $1+J_*\eta_{J_*}^{-2}$ residual trials. Each costs at most $K^{a-3\sigma}+K^{a-6\sigma}+K^{3e}$ plus moderate logarithmic restriction costs. The number of attempts in Lemma~\ref{l:optimize} and its binning costs are moderate. These sums, the later levels at decreasing rates, the terminal test preparation and the total allowed subsequent budget are together below $K^{a-2\sigma}$ after the initial bin restriction of that level. All sums use \eqref{eq:searchrange}, in particular domination of moderate multiplicities by $K^{\sigma/2}$. The restriction for the initial bin itself costs at most one. After the successful \eqref{eq:vflat} the remaining costs are below $K^{a_*-9\sigma}$, as used for the entropy. This proves the cost claims and completes Proposition~\ref{p:search}.

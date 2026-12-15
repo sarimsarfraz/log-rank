@@ -1,0 +1,107 @@
+\subsection{Paper-to-Lean correspondence}\label{sec:map}
+
+Table~\ref{tab:lean} lists sections, source files and declarations. In the
+first part restore the path prefix \code{LogRank/} and the namespace
+prefix \code{LogRank.} In the last part both columns are written in
+full. The file extension \code{.lean} is omitted throughout.
+
+\newcommand{\maprow}[3]{\ref{#1} & \code{#2} & \code{#3}\\}
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{.95}
+\begin{longtable}{@{}rll@{}}
+\caption{Guide to the formal proof.}\label{tab:lean}\\
+\toprule
+\S & Source & Declaration\\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}c@{}}{\textsc{Table \thetable.} Guide to the formal proof (continued)}\\
+\toprule
+\S & Source & Declaration\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\maprow{sec:intro}{TangentRun/Complete}{tangent_bound}
+\maprow{sec:intro}{TangentRun/Complete}{tangent_literal}
+\maprow{sec:intro}{TangentRun/Complete}{tangent_zero_one}
+\maprow{sec:intro}{TangentAudit/Transcript}{TangentAudit.Transcripts.direct}
+\maprow{sec:intro}{TangentAudit/Equivalence}{TangentAudit.equivalence}
+\maprow{sec:intro}{TangentAudit/Equivalence}{TangentAudit.zero_one}
+\maprow{sec:bal}{ScaleBalance/Stable}{ScaleBalance.stable_factorization}
+\maprow{sec:bal}{ScaleBalance/Variation}{ScaleBalance.Optimal.variation}
+\maprow{sec:bal}{ScaleBalance/Prediction}{ScaleBalance.predict}
+\maprow{sec:bal}{ScaleBalance/Rectangle}{ScaleBalance.dichotomy}
+\maprow{sec:bal}{TangentBalance/Reduction}{TangentBalance.prepare}
+\maprow{sec:bal}{ScaleBridge/Peeling}{ScaleBridge.protocol}
+\maprow{sec:entropy}{PowersEntropy/DPI/Partial}{PowersEntropy.State.rel_dpi}
+\maprow{sec:entropy}{ScaleTransfer/Regularization}{ScaleTransfer.regularization}
+\maprow{sec:entropy}{ScaleTransfer/Comparison}{ScaleTransfer.Comparison.power_two_block}
+\maprow{sec:entropy}{CubePower/Balance}{CubePower.Signal.select}
+\maprow{sec:states}{TangentStates/Second}{TangentStates.Input.logarithmic}
+\maprow{sec:states}{TangentStates/Fractional}{TangentStates.Input.trace_bound}
+\maprow{sec:states}{TangentStates/Clip}{TangentStates.clip}
+\maprow{sec:states}{TangentStates/Run}{TangentStates.Plan.run}
+\maprow{sec:transfer}{ScaleTransfer/Selection}{ScaleTransfer.Coord.fixed}
+\maprow{sec:transfer}{ScaleTransfer/Transfer}{ScaleTransfer.transfer}
+\maprow{sec:transfer}{ScaleTransfer/Filter}{ScaleTransfer.prepare}
+\maprow{sec:division}{ScaleTransfer/Division}{ScaleTransfer.Coord.division}
+\maprow{sec:pencils}{ScaleCuts/Consequences}{ScaleCuts.pencils}
+\maprow{sec:pencils}{ScaleCuts/Fixed}{ScaleCuts.test}
+\maprow{sec:inverse}{TangentArity/Marginals}{TangentArity.inverse_matrix}
+\maprow{sec:inverse}{TangentArity/Bridge}{TangentArity.Scope.step}
+\maprow{sec:insertion}{TangentArity/Insertion}{TangentArity.insert_deriv}
+\maprow{sec:moments}{TangentArity/Gaussian}{TangentArity.Transport.symmetric_bound}
+\maprow{sec:moments}{TangentArity/PolynomialTest}{TangentArity.Transport.test}
+\maprow{sec:spectra}{TangentArity/OneCut}{TangentArity.Cut.one_cut}
+\maprow{sec:spectra}{TangentArity/SpectralCut}{TangentArity.Cut.combine}
+\maprow{sec:corrections}{TangentArity/Preparation}{TangentArity.Cut.prepare}
+\maprow{sec:recurrence}{TangentArity/Grouped}{TangentArity.Cut.grouping}
+\maprow{sec:recurrence}{TangentFinish/Right}{TangentArity.Cut.recurrence_step}
+\maprow{sec:recurrence}{TangentArity/Main}{TangentArity.inverse}
+\maprow{sec:derivative}{TangentQuantum/Bands}{TangentQuantum.Lift.select}
+\maprow{sec:derivative}{TangentQuantum/Self}{TangentQuantum.Bands.self_test}
+\maprow{sec:derivative}{TangentQuantum/Leibniz}{TangentQuantum.leibniz_rms}
+\maprow{sec:derivative}{TangentQuantum/Main}{TangentQuantum.quantum}
+\maprow{sec:rotation}{TangentQuantum/Compression}{TangentQuantum.Program.rank}
+\maprow{sec:rotation}{TangentQuantum/Rotations}{TangentQuantum.rotations}
+\maprow{sec:rotation}{TangentQuantum/Compression}{TangentQuantum.Program.marginal}
+\maprow{sec:growth}{TangentQuantum/Relative}{TangentQuantum.Bands.relative_growth}
+\maprow{sec:dual}{TangentQuantum/Dual}{TangentQuantum.dual_estimate}
+\maprow{sec:optimize}{TangentOptimize/Main}{TangentOptimize.optimize}
+\maprow{sec:optimize}{TangentOptimize/FirstVariation}{TangentOptimize.stationary}
+\maprow{sec:optimize}{TangentOptimize/Models}{TangentOptimize.Models.transport}
+\maprow{sec:search}{TangentCoarse/Main}{TangentCoarse.search}
+\maprow{sec:search}{TangentCoarse/Group}{TangentCoarse.History.dichotomy}
+\maprow{sec:search}{TangentCoarse/Flat}{TangentCoarse.Flat.test}
+\maprow{sec:algebra}{TangentAlgebra/Main}{TangentAlgebra.one_sided}
+\maprow{sec:algebra}{TangentAlgebra/Approximation}{TangentAlgebra.approximate_weight}
+\maprow{sec:metric}{TangentResidual/Main}{TangentResidual.projected}
+\maprow{sec:metric}{TangentSeed/Metric}{TangentSeed.metric}
+\maprow{sec:metric}{TangentSeed/Main}{TangentSeed.Metric.increment}
+\maprow{sec:metric}{TangentSeed/Prepare}{TangentSeed.prepare}
+\maprow{sec:blocks}{TangentArray/Main}{TangentArray.trial}
+\maprow{sec:blocks}{TangentClip/Main}{TangentClip.pairing}
+\maprow{sec:blocks}{TangentClip/Loss}{TangentClip.clipping}
+\maprow{sec:conclusion}{TangentBudget/Main}{TangentBudget.choices}
+\maprow{sec:conclusion}{TangentRun/Prepare}{TangentRun.prepare}
+\maprow{sec:conclusion}{TangentRun/Prefix}{TangentRun.Prefix.gain}
+\maprow{sec:conclusion}{TangentRun/Iterate}{TangentRun.impossible}
+\maprow{sec:conclusion}{TangentRun/Main}{TangentRun.rectangles}
+\maprow{sec:conclusion}{TangentBridge/Main}{TangentBridge.protocol_cost}
+\maprow{sec:conclusion}{ScaleBridge/Heavy}{Protocol.joint}
+\maprow{sec:corollaries}{TangentRun/Universal}{tangent_products}
+\maprow{sec:corollaries}{TangentRun/Universal}{tangent_groups}
+\midrule
+\multicolumn{3}{@{}l}{\textit{Paths from the repository root and complete declaration names}}\\*
+\maprow{sec:corollaries}{SpecAudit}{textbook_coloring}
+\maprow{sec:corollaries}{scripts/ExactCommunication}{ExactCommunication.rank_bound}
+\maprow{sec:corollaries}{scripts/ExactCommunication}{ExactCommunication.deterministic}
+\maprow{sec:corollaries}{SpecAudit/FiniteOutputs}{LogRank.tangent_finite_outputs}
+\maprow{sec:lean}{Challenge}{LogRank.TangentBound}
+\maprow{sec:lean}{Solution}{LogRank.challenge}
+\maprow{sec:lean}{SpecAudit}{TextbookProtocol}
+\maprow{sec:lean}{SpecAudit}{textbook_stretched_exp_log_rank}
+\end{longtable}
+\endgroup

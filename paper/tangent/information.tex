@@ -1,0 +1,189 @@
+\section{Scalar regularization and entropy}\label{sec:entropy}
+
+The input in this section is a finite law on the labels of several
+fields. We want a single restriction of that law on which every
+quadratic observation of every field has a small tail. To do so we
+store all the fields in one vector and minimize a scalar functional of
+its second moment. The same entropy identities will let us compare
+two blocks of tensor copies with different lengths.
+
+\subsection{Entropy facts}
+
+A state is a positive semidefinite matrix of trace one. A register refers to a specified tensor factor. Partial trace $\tr_1$ over the first register is given by $\tr(B\tr_1 T)=\tr((I\otimes B)T)$. For states put
+\[
+ H(\rho)=-\tr\rho\log\rho,\qquad
+ \Dq(\rho\Vert\sigma)=\tr\rho(\log\rho-\log\sigma),
+\]
+with $0\log 0=0$ and infinite divergence unless the range of $\rho$ is contained in that of $\sigma$. These include ordinary entropy and divergence for diagonal matrices. Expansion in the two eigenbases and
+$x\log(x/y)-x+y\ge(\sqrt x-\sqrt y)^2$ give
+$\Dq(\rho\Vert\sigma)\ge\|\sqrt\rho-\sqrt\sigma\|_F^2$. Hence entropy is between zero and log dimension and is concave, by summing divergences to the mean. For an effect $B$,
+\begin{equation}\label{eq:deffect}
+            \tr B\rho\le2\tr B\sigma+2\Dq(\rho\Vert\sigma)
+\end{equation}
+by the triangle inequality after multiplication by $\sqrt B$.
+
+\hdr{Monotonicity under partial trace}
+Here is a finite-dimensional proof that also handles singular states.
+Write $a_i,b_j$ for the eigenvalues of $\rho,\sigma$, with corresponding
+orthonormal bases $u_i,v_j$, and put $w_{ij}=|\langle u_i,v_j\rangle|^2$.
+Suppose $\im\rho\subseteq\im\sigma$, so $a_iw_{ij}>0$ implies $b_j>0$.
+For $0\le t\le1$ define
+\[
+ F(t)=\sum_{a_iw_{ij}>0}a_iw_{ij}
+               \log\frac{(1-t)a_i+tb_j}{a_i}.
+\]
+Then $F(0)=0$ and $F(1)=-\Dq(\rho\Vert\sigma)$. On the open interval,
+\[
+\begin{aligned}
+ 1-tF'(t)
+ &=\sum_{a_iw_{ij}>0}\frac{a_i^2w_{ij}}{(1-t)a_i+tb_j}\\
+ &=\max_X \left\{2\real\tr X\rho
+       -(1-t)\tr X^*X\rho-t\tr XX^*\sigma\right\}.
+\end{aligned}
+\]
+The last equality follows by completing the square separately in the
+matrix entries $\langle v_j,Xu_i\rangle$. Terms with both eigenvalues
+zero contribute zero. For states on $A\otimes B$, restricting $X$ to
+$X_A\otimes I_B$ gives the maximum for the two marginals on $A$.
+Their supports are nested since $\rho\preceq C\sigma$ for some finite
+$C$. Thus $F'(t)\le F_A'(t)$. Comparison at the endpoints proves
+\[
+             \Dq(\rho_A\Vert\sigma_A)\le\Dq(\rho\Vert\sigma).
+\]
+If the original divergence is infinite this is automatic.
+
+Isometries preserve divergence. To measure orthogonal projections
+$(P_i)$ summing to the identity, apply the isometry
+$u\mapsto\sum_i e_i\otimes P_i u$ and discard the second factor.
+The output is diagonal since $P_iP_j=0$ for $i\ne j$.
+Hence measurement cannot increase divergence either.
+
+For a positive reference of trace $s>0$, normalizing it subtracts
+$\log s$ from the divergence formula when we return to the original
+reference. Trace-preserving comparisons therefore still apply.
+
+For a joint state define mutual information
+$I(A;B)=H(A)+H(B)-H(AB)$.
+It is divergence from the product of the marginals, by expanding the logarithm. Support inclusion follows since a marginal kernel tensored with the other register has zero mass. Thus $I$ is nonnegative and cannot increase upon discarding registers on either side. In particular $H(AB)\le H(A)+H(B)$, and with $H(A\mid B)=H(AB)-H(B)$ one has $H(A\mid BC)\le H(A\mid B)$. By the chain rule,
+$H(A_1\cdots A_j\mid B)\le\sum_i H(A_i\mid B)$.
+
+The same monotonicity applies to a binary effect $G$, by using $u\mapsto(\sqrt G u,\sqrt{I-G}u)$ and projecting to the first summand or its complement. Appending prescribed pure states to classical labels and discarding the labels is also allowed. Use the isometry $e_x\mapsto e_x\otimes\psi_x$, then trace the first factor.
+
+If $E$ is an orthogonal projection, measuring $E,I-E$ gives
+\begin{equation}\label{eq:binary}
+   \Dq(\rho\Vert\sigma)\ge
+       (\tr\rho E)\log(1/\tr\sigma E)-\log 2 ,
+\end{equation}
+by the formula for binary divergence, for states, with $0\log(1/0)=0$.
+\subsection{Two signals with different multiplicities}
+
+\begin{lemma}\label{l:block}
+Let $K\ge2$ and let $U,V$ be unit vectors depending on a common label, with the product of their dimensions at most $K^{100(D+1)}$, $D\ge1$. Let $0<f<1$, and let $a\ge1$ be a power of two. There is a dyadic integer $K^{f/32}\le m\le2K^{f/16}$ such that for
+\[
+ R_m=\E(P_U^{\otimes am}\otimes P_V^{\otimes m}),\qquad
+ S_m=(\E P_U^{\otimes am})\otimes(\E P_V^{\otimes m})
+\]
+one has
+\begin{equation}\label{eq:block}
+        \Dq(R_m\Vert S_m)\le A_0 m,\qquad
+                A_0=10^6(2+\log_2 a)(D+1)/f.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $Z=U\otimes V$, $H_j=H(\E P_Z^{\otimes j})$ with $H_0=0$, and $q_j=H_j/j$ for $j\ge1$. Discarding one copy from the second register gives
+$H_1+H_j-H_{j+1}\ge H_1+H_{j-1}-H_j$. Thus $H_j$ is concave and $q_j$ is decreasing, between zero and $100(D+1)\log K$. By discarding $V$ in the first $am$ copies and $U$ in the last $m$ copies we get
+\[
+ \begin{aligned}
+ \Dq(R_m\Vert S_m)&\le H_{am}+H_m-H_{(a+1)m}\\
+ &\le H_m-(H_{2am}-H_{am})/a
+     =m(q_m-q_{2am}+q_{am}-q_{2am}).
+ \end{aligned}
+\]
+The second inequality compares the first $m$ increments after $am$
+with the average of all $am$ increments there. Since $q_{am}\le q_m$,
+this bounds $\Dq(R_m\Vert S_m)/m$ by $2(q_m-q_{2am})$.
+Start with the smallest power of two $n\ge K^{f/32}$. Take
+$m_j=n(2a)^j$ for $0\le j\le\lfloor f\log K/(32\log(2a))\rfloor$.
+Each $m_j$ is dyadic and at most $2K^{f/16}$. On summing the bounds,
+the differences telescope to at most $2q_n\le200(D+1)\log K$.
+Thus some ratio is at most $6400(D+1)\log(2a)/f\le A_0$.
+\end{proof}
+
+\subsection{Scalar tests}
+
+A scalar test of a field $v$ is $v_x^*Bv_x$ for a self-adjoint contraction $B$. It has concentration at rate $a$ if
+\begin{equation}\label{eq:regular}
+   \PP\{|v_x^*Bv_x-\E v^* Bv|>u\}\le 2\exp(-K^a u^2),\qquad u>0 .
+\end{equation}
+Real tests suffice on real fields. We also ask for this estimate on pairs of fields for real parts of $u_x^*Bv_x$. They are scalar tests on the direct sum, by using the two off-diagonal blocks $B/2,B^*/2$. Include the constant field to test linear forms.
+
+\begin{lemma}\label{l:reg}
+Let $K\ge2$. Consider $H\ge1$ fields, each of norm at most two in dimension at most $K^d$, $d\ge1$. For $0<a<a'\le1$, after conditioning on an event of cost at most $K^{a'}$,
+all scalar, mixed and linear tests have rate $a$, provided $\log K$ exceeds a polynomial in
+$\log(2H)+\log(2d)+1/(a'-a)$.
+For a further change of cost at most $K^{a-\sigma}$, $0<\sigma<a$, every such mean changes by at most $2K^{-\sigma/3}$ provided $\log K$ exceeds a polynomial in $1/\sigma$. This holds uniformly over the contractions.
+\end{lemma}
+
+\begin{proof}
+Put $L=4(H+2)$. At each label concatenate the fields, a coordinate
+equal to one and a nonnegative coordinate making the squared norm
+exactly $L$. Divide by $\sqrt L$ to obtain a unit vector $z_x$ in
+dimension $n\le HK^d+2$. Every required test has the form
+$Y_x=L z_x^*Fz_x$ with $F$ a self-adjoint contraction. This includes
+linear tests by pairing a block with the constant coordinate.
+
+Put $T=16 K^a L^2$. Among positive-probability events $A$ minimize
+\[
+       -\log\mu(A)+T H(\E[P_z\mid A]).
+\]
+The set of events is finite. Comparing with the whole space shows that
+$\nu=\mu(\,\cdot\mid A)$ costs at most $T\log n$. This is at most
+$K^{a'}$ under the stated threshold, since
+$\log(16L^2\log n)=O(1+\log(2H)+\log(2d)+\log\log K)$ for $K\ge e$.
+
+Write $\rho=\E_\nu P_z$. For an event $B$ of $\nu$-probability $p>0$,
+let $\rho_B$ denote the conditional state. Minimality gives
+$T(H(\rho)-H(\rho_B))\le-\log p$. Apply the same comparison to its
+complement and add with weights $p,1-p$. The entropy gain on mixing
+equals the mean divergence to $\rho$. Dropping the nonnegative second
+divergence and using $-(1-p)\log(1-p)\le p$ gives
+\[
+                  T\Dq(\rho_B\Vert\rho)\le 1-\log p .
+\]
+This holds also for $p=1$. Factoring a difference of positive matrices
+as a sum of two products involving their difference of square roots,
+we have
+$\|\rho_B-\rho\|_*\le 2\|\sqrt{\rho_B}-\sqrt\rho\|_F$.
+Consequently
+\[
+        4K^a\big(\E_\nu[Y\mid B]-\E_\nu Y\big)^2\le 1-\log p.
+\]
+Take $B$ to be either one-sided tail at distance $u$. For
+$K^au^2\ge1/2$ this gives $p\le\exp(-K^au^2)$. For smaller $u$ the
+two-sided bound in \eqref{eq:regular} exceeds one.
+
+Finally, under a further change of cost at most $K^{a-\sigma}$ the
+probability of a deviation larger than $K^{-\sigma/3}$ from the
+$\nu$-mean is at most
+$2\exp(K^{a-\sigma}-K^{a-2\sigma/3})$. The deviation is bounded by
+eight. Splitting its expectation at the indicated threshold proves
+the last assertion, since $K^{a-\sigma}\ge1$.
+\end{proof}
+
+The last assertion applies also to mixed means in nuclear norm by duality. When a test has norm or range enlarged by a known factor, apply the assertion after rescaling.
+
+\hdr{Normalizing fields}
+We spell out a useful convention. Suppose $f$ has scalar concentration including linear tests at rate $a$ and norm at most one. We allow a fixed linear map $T$ and write $w^2=\E\|T f\|^2>0$. Suppose $\|T\|$, the reciprocal of $w$, and the test rescalings below are each at most $K^{\sigma/100}$, where $0<\sigma<a$. The event $\|Tf\|\ge w/2$ has probability at least $1/2$ by
+\eqref{eq:regular} applied to $\|Tf\|^2/\|T\|^2$. On any restriction
+of probability at least $1/2$ contained in this event, the normalized field $Tf/\|Tf\|$ has rate $a-\sigma$, for $\sigma\log K$ sufficiently large. Indeed the difference of a quadratic test from the ratio of the old means is bounded by $4/w^2$ times the sum of the deviations of numerator and denominator. Use that the absolute numerator mean is at most $w^2$. For a linear test compare first the numerators at fixed denominator and use the bound $w$ on the absolute numerator mean. The resulting tails about fixed centers are bounded by $C\exp(-K^{a-\sigma/2}u^2)$, by a union bound and rescaling. Integration bounds the shift to the new mean by
+$C' K^{-(a-\sigma/2)/2}$. For
+$u\ge\sqrt{\log 2}\,K^{-(a-\sigma)/2}$ this is at most $u/2$ and
+the exponent margin absorbs both the factor four in the variance
+and the prefactor. For smaller $u$ use the bound one. The same argument without division applies to a bounded linear image and a restriction of probability at least $1/2$.
+
+We also use the following elementary continuity estimate. For states in dimension $N$ with $\|\rho-\sigma\|_*=2p$,
+\[
+                |H(\rho)-H(\sigma)|\le p\log N+(1+p)\log 2 .
+\]
+Add the positive and negative parts of the difference to the appropriate states, obtaining a common positive matrix of trace $1+p$. Use concavity and the upper bound on the entropy of a binary mixture by the mean entropy plus $\log 2$. For the latter, the entropy gain is the mean divergence from the mixture $\omega$. For a component $\rho$ of weight $t>0$, $\omega\succeq t\rho$ implies $\Dq(\rho\Vert\omega)\le-\log t$ by the integral formula for the logarithm, first regularizing both sides by the same positive scalar identity.

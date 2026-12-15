@@ -1,0 +1,29 @@
+% Make large Latin Modern delimiters and operators searchable in PDF text.
+% These declarations affect the ToUnicode map only.
+\ifdefined\pdfglyphtounicode
+\begingroup
+\newcommand{\bigglyph}[2]{%
+  \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+  \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+\bigglyph{parenleft}{0028}\bigglyph{parenright}{0029}
+\bigglyph{bracketleft}{005B}\bigglyph{bracketright}{005D}
+\bigglyph{braceleft}{007B}\bigglyph{braceright}{007D}
+\bigglyph{angbracketleft}{27E8}\bigglyph{angbracketright}{27E9}
+\bigglyph{floorleft}{230A}\bigglyph{floorright}{230B}
+\bigglyph{ceilingleft}{2308}\bigglyph{ceilingright}{2309}
+\bigglyph{slash}{002F}\bigglyph{backslash}{005C}\bigglyph{radical}{221A}
+\pdfglyphtounicode{vextendsingle}{2223}\pdfglyphtounicode{vextenddouble}{2225}
+\newcommand{\opglyph}[2]{%
+  \pdfglyphtounicode{#1text}{#2}\pdfglyphtounicode{#1display}{#2}}
+\opglyph{summation}{2211}\opglyph{product}{220F}\opglyph{coproduct}{2210}
+\opglyph{integral}{222B}\opglyph{contintegral}{222E}
+\opglyph{union}{22C3}\opglyph{intersection}{22C2}\opglyph{unionmulti}{2A04}
+\opglyph{logicaland}{22C0}\opglyph{logicalor}{22C1}
+\opglyph{circledot}{2A00}\opglyph{circleplus}{2A01}\opglyph{circlemultiply}{2A02}
+\opglyph{unionsq}{2A06}
+\pdfglyphtounicode{hatwide}{005E}\pdfglyphtounicode{hatwider}{005E}
+\pdfglyphtounicode{hatwidest}{005E}
+\pdfglyphtounicode{tildewide}{007E}\pdfglyphtounicode{tildewider}{007E}
+\pdfglyphtounicode{tildewidest}{007E}
+\endgroup
+\fi

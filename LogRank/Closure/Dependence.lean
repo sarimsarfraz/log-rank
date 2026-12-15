@@ -1,0 +1,70 @@
+module
+public import LogRank.Closure.Domain
+
+/-!
+# Essential coordinates
+
+A label is essential in a coordinate if no function omitting that coordinate
+can reproduce it even after restricting to a positive subevent. To extract a
+description, minimize over the finite set of possible coordinate sets. The
+product agreement estimate makes every remaining coordinate essential.
+-/
+@[expose] public section
+noncomputable section
+open scoped Classical
+open Filter Finset
+
+namespace LogRank.Closure
+variable {X : Model} {I : Type} [Fintype I] [DecidableEq I]
+variable {E F H : Event X I} {g h : Label X I} {J K : Finset I}
+
+/-- Two descriptions agree on the intersection of their input sets after
+a further restriction of positive mass. -/
+lemma intersect (he : Large E) (hg : OnCoords g J) (hh : OnCoords h K)
+    (heq : Agrees E g h) :
+    ∃ (F : Event X I) (r : Label X I),
+      Large F ∧ Refines F E ∧ OnCoords r (J ∩ K) ∧ Agrees F g r := by
+  obtain ⟨c,hc,_,hE⟩ := he
+  have ht : ∀ᶠ i in U, ∃ r : Input X I i → X.A i, Uses (J ∩ K) r ∧
+      c^2 ≤ mass (X.p i) (fun x => E i x ∧ g i x = r x) := by
+    filter_upwards [hE,hg,hh,heq] with i hE hg hh heq
+    obtain ⟨r, hr, ht⟩ := agreement_theorem _ _ _ _ _ _ _ _ (X.atIndex i).law hg hh heq
+    exact ⟨r, hr, (pow_le_pow_left₀ hc.le hE 2).trans ht⟩
+  obtain ⟨r, hr⟩ := late_choice ht
+  refine ⟨fun i x => E i x ∧ g i x = r i x, r, ?_, ?_, ?_, ?_⟩
+  · exact large_of_bound (sq_pos_of_pos hc) (hr.mono fun _ hi => hi.2)
+  · exact Eventually.of_forall fun _ _ hx => hx.1
+  · exact hr.mono fun _ hi => hi.1
+  · exact Eventually.of_forall fun _ _ hx => hx.2
+
+def Essential (E : Event X I) (g : Label X I) (j : I) : Prop :=
+  ∀ (F : Event X I) (h : Label X I),
+    Large F → Refines F E → OnCoords h (univ.erase j) → Agrees F g h → False
+
+lemma Essential.shrink {j : I} (h : Essential E g j) (hf : Refines F E) :
+    Essential F g j := fun H z hH hsub => h H z hH (hsub.trans hf)
+
+def Described (E : Event X I) (g : Label X I) (J : Finset I) : Prop :=
+  ∃ (F : Event X I) (h : Label X I), Large F ∧ Refines F E ∧ OnCoords h J ∧ Agrees F g h
+
+lemma minimal (he : Large E) (g : Label X I) :
+    ∃ (F : Event X I) (r : Label X I) (J : Finset I),
+      Large F ∧ Refines F E ∧ OnCoords r J ∧ Agrees F g r ∧ ∀ j ∈ J, Essential F r j := by
+  let T := univ.filter (Described E g)
+  have ht : (univ : Finset I) ∈ T :=
+    mem_filter.mpr ⟨mem_univ _, E, g, he, .refl E, .univ g, .refl _ _⟩
+  obtain ⟨J, hJ, hmin⟩ := T.exists_min_image card ⟨_, ht⟩
+  obtain ⟨F, r, hF, hf, hr, heq⟩ := (mem_filter.mp hJ).2
+  refine ⟨F, r, J, hF, hf, hr, heq, ?_⟩
+  intro j hj H h hH hsub hh hagree
+  obtain ⟨S, t, hS, hs, ht, he'⟩ := intersect hH hr hh hagree
+  have hm : J ∩ univ.erase j ∈ T :=
+    mem_filter.mpr ⟨mem_univ _, S, t, hS, hs.trans (hsub.trans hf), ht,
+      (heq.shrink (hs.trans hsub)).trans he'⟩
+  have hlt : J ∩ univ.erase j ⊂ J := by
+    refine ⟨inter_subset_left, ?_⟩
+    intro h
+    exact (mem_erase.mp (mem_inter.mp (h hj)).2).1 rfl
+  exact (card_lt_card hlt).not_ge (hmin _ hm)
+
+end LogRank.Closure

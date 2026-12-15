@@ -1,0 +1,55 @@
+# Lean, build outputs and editor state
+.lake/
+build/
+*.olean
+*.olean.*
+*.ilean
+*.ir
+*.trace
+*.c.o
+.lean/
+.vscode/
+.idea/
+*.swp
+*~
+
+# Reproducible release archives are generated separately
+*.zip
+*.tar
+*.tar.*
+*.tgz
+*.bak
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+._*
+Thumbs.db
+
+# Paper intermediates. Only the final typeset article belongs here.
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex*
+*.toc
+*.xdv
+*.dvi
+*.pdf
+!/paper/tangent-log-rank.pdf
+
+# Local credentials and settings
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+.netrc
+.aws/
+*.local

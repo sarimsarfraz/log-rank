@@ -1,0 +1,78 @@
+\section{Consequences for matrix pencils and tensor products}\label{sec:pencils}
+
+A useful feature of Theorem~\ref{th:transfer} is that a short
+list of fixed second inputs can detect all large operator norms. For $A:U\otimes V\to Z$, write $A_u v=A(u\otimes v)$ and call $u\mapsto A_u$ a matrix pencil. Unless specified otherwise these operators are real and are complexified when evaluating a gauge. All dimensions in this section are at most $K^D$ with $D\ge1$, and $\|A\|\le R$, $R\ge4$. Let $K\ge2$, $0<a\le1$ and, when used, $0<\eps\le1$. For each assertion below it suffices that $\log K$ exceed a polynomial in $D+1/a+\log(2R)$, including $\log(2/\eps)$ for estimates involving $\eps$. Take
+\[
+                         M_a=\exp(C(D+1)/a)
+\]
+with a sufficiently large absolute constant. The value can be enlarged a bounded number of times.
+
+\subsection{A short list determining an upper bound}
+
+\begin{lemma}\label{l:cover}
+For a real pencil there is a list of at most $\exp(K^a)$ real unit vectors $v_i$ such that
+\begin{equation}\label{eq:cover}
+         \|u\|\le1,\quad\|A_u v_i\|\le4\ \text{for every }i
+                \quad\Longrightarrow\quad \|A_u\|\le M_a
+\end{equation}
+for all complex $u$.
+\end{lemma}
+
+\begin{proof}
+On the real unit ball take a net of mesh $1/(10R)$ in the set of points with $\|A_u\|>M_a/2$, centered in that set. If the set is empty there is nothing to cover. Use a net at the same mesh on the real unit sphere of $V$. For every law on the first net choose pointwise a unit vector attaining the operator norm. Apply \eqref{eq:linear} with $e=a$ to $A/R$ and $\tau=M_a/(2R)$, which is less than one since the set is nonempty. Use $4$ as the coefficient bound for the rescaled map, and take
+$C$ in $M_a$ large enough compared with $C_*$.
+This gives a real vector of norm at most one with $\|A_u v\|>20$ on probability greater than $\exp(-K^{a/3})$. Normalizing and approximating on the net shows that some net vector gives $\|A_u v\|>6$ on probability at least $p=\exp(-K^{a/3})/2$.
+
+Use the uniform law on the uncovered points of the first net.
+The preceding argument supplies a test covering a fraction at least
+$p$ of them. Iterate until all points are covered. Taking $\lfloor\exp(K^a)\rfloor$ tests suffices. Indeed its cardinality is at most $(1+20 R)^{K^D}$ by volume, and the remaining fraction is at most $\exp(-p\lfloor\exp(K^a)\rfloor)$. Their product is less than one under the assumed polynomial threshold.
+The mesh changes a tested norm by at most $1/10$, so the real
+conclusion holds at $M_a/2$. For complex $u$, real and imaginary parts pass all the real tests, so the triangle inequality gives \eqref{eq:cover}.
+\end{proof}
+
+We use scalar concentration and stability in the sense of Lemma~\ref{l:reg}. A norm-bounded field can be used directly. There is no need to have a concentration estimate for a unit extension in the next results.
+
+\begin{cor}\label{c:operator}
+Suppose $u$ is a real field of norm at most one with scalar concentration at rate $a$, and put $J=\E A_u^\top A_u$. Then outside probability $\exp(-K^{a/2})$,
+\begin{equation}\label{eq:operator}
+       A_u^\top A_u\preceq M_{a/4}^2(J+\eps^2 I).
+\end{equation}
+\end{cor}
+
+\begin{proof}
+Apply Lemma~\ref{l:cover} at $a/4$ to the pencil $A'_u=A_u(J+\eps^2 I)^{-1/2}$ of coefficient norm at most $R/\eps$. For a fixed real unit $v$, $\E\|A'_u v\|^2\le1$. The squared norm is a quadratic form of norm at most $(R/\eps)^2$ in $u$. Hence the probability that any squared test exceeds $16$ is at most
+$2\exp(K^{a/4}-K^a(\eps/R)^4)$ by a union bound. This is at most
+$\exp(-K^{a/2})$ under the threshold assumption. Conjugating the order inequality gives \eqref{eq:operator}.
+\end{proof}
+
+\subsection{Relative comparison with independent inputs}
+
+\begin{prop}\label{p:relative}
+Let $u,v$ be real fields of norm at most one on a common label. Assume that $u$ has scalar concentration at rate $a$. No condition on the dependence of $v$ on $u$ is needed. Write $\Sigma=\E P_u,\ \Xi=\E P_v$ and $\rho=\Sigma\otimes\Xi$. For every fixed $A$ as above,
+\begin{equation}\label{eq:relative}
+ \left(\E\|A(u\otimes v)\|^2\right)^{1/2}
+               \le M_{a/4}\|A\sqrt\rho\|_F+\eps .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Apply Corollary~\ref{c:operator} at $\eps'=\eps/(4M_{a/4})$. Insert $v$ into the resulting pointwise inequality and take expectations, paying $R^2\exp(-K^{a/2})$ on the exceptional set. Since $\E v^\top Jv=\|A\sqrt\rho\|_F^2$ and the two additive
+contributions sum to at most $\eps^2$, taking square roots gives \eqref{eq:relative}. This proof uses only concentration of $u$.
+\end{proof}
+
+In particular, for $p$ fields $u_i$ each with this concentration and norm bound, write $\Sigma_i=\E P_{u_i}$. In dimensions bounded by $K^D$ including the product space,
+\begin{equation}\label{eq:multi}
+  \left(\E\|A(\otimes_i u_i)\|^2\right)^{1/2}
+        \le M_{a/4}^{p}\|A(\otimes_i\sqrt{\Sigma_i})\|_F+\eps .
+\end{equation}
+Apply \eqref{eq:relative} with the first field and the product of the rest. For the next application use $(\E A_{u_1}^\top A_{u_1})^{1/2}$, still of norm at most $R$. Repeat with errors $\eps/(2p M_{a/4}^p)$ and evaluate the independent norm by successive traces. Adding $p$ to the polynomial threshold suffices. Orthogonal projections or fixed contractions applied separately to the fields can always be used, by composing them into the tests.
+
+We record the resulting estimate in positive order. For $\rho'=\E P_{\bigotimes_i u_i}$ one has
+\begin{equation}\label{eq:rho}
+         \rho'\preceq 2M_{a/4}^{2p}\bigotimes_i\Sigma_i+\Delta,
+                \qquad \Delta\succeq0,\quad\tr\Delta\le 2\eps^2 .
+\end{equation}
+Use the orthogonal projection onto the positive spectral subspace of the difference as $A$ in \eqref{eq:multi} and take the positive part of that difference as $\Delta$.
+
+\hdr{Comparison with tests of high norm}
+The use of $\eps$ in \eqref{eq:operator} precedes the insertion of the second input. This is important if the second input itself depends on the matrix. Similarly \eqref{eq:rho} is applied before the coefficient of a product, which may have large operator norm. The small additive errors will be chosen after bounding the coefficient norms. The factor $M_{a/4}$ is independent of those choices.

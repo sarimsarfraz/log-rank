@@ -1,0 +1,187 @@
+\section{Product witnesses and the entropy recurrence}\label{sec:recurrence}
+
+We finish the proof of Theorem~\ref{th:inverse}, still assuming
+failure of the real product conclusion \eqref{eq:invout}. Work at
+one stage of Section~\ref{sec:inverse}, with a good anchor from
+Section~\ref{sec:corrections} and one positive level. Keep the
+notation $F=A_\ell(G\,\cdot\,\otimes a_y)$ and write $w=Fv$,
+where $v$ has the original independent law.
+
+\subsection{A stopped multilinear expansion}
+
+Let $E_+$ be the span of the eigenspaces above $k^{-1/5000}$ in
+\emph{all} one-slot marginals of $F\Sigma F^*$, identified with
+the common output space. Its dimension is at most
+$m P^2 k^{1/5000}$ by trace. Use a net of mesh $P^{-2000}$ on
+the complex unit sphere of $E_+$ if nonzero. Its log cardinality
+is at most $k^{1/100}$. Interpolating any product of at most $m$
+unit vectors from this net in a test on $Fv$ costs at most
+$mP^{1-2000}$. Interpolate only on the original map.
+
+Test $\chi_l(w)$ by a unit tensor on the $l$ free slots and by a
+repeated unit vector $x$ on the others. If $l\ge p$, the bound
+$\|w\|\le P=S^p$ suffices. Otherwise write
+\[
+    x=\alpha z+\beta u,\qquad z\in E_+,\quad u\in E_+^\perp,
+    \qquad \alpha,\beta\ge0,\quad \alpha^2+\beta^2=1
+\]
+with unit directions, omitting zero terms. Expand the contracted
+slots in order, stopping a branch as soon as $p$ occurrences of
+$u$ have appeared. Subsequent slots on that branch retain $x$.
+There are at most $m^q$ terms with exactly $q$ occurrences of $u$
+for $0\le q\le p$, since the indicated positions determine the
+entire preceding expansion. This argument requires no permutation
+symmetry.
+
+When $q<p$, contract the $z$ slots first, at a fixed net point.
+For $j=q+l\ge1$ we can apply \eqref{eq:cutapprox} with the
+remaining $j\le2p$ slots free. Include the empty contraction when
+$j=m$, even if $E_+=0$. At a fixed choice, the mean squared norm of
+$(B_z-F_z)v$ is at most $18\nu^2$ by $\Sigma\preceq2I/d$.
+Here and below a subscript $z$ permits the requisite tensor power.
+Scalar concentration applied to the squared norm bounds the
+error by $10\nu$ outside probability $\exp(-k^{1/2})$, since the
+test norm is moderate. Complex tests on real $v$ use the real part
+of their Hermitian matrix. The same argument gives, at each net
+point and for any choice of the single free slot,
+\begin{equation}\label{eq:constantlinear}
+          |\langle z^{\otimes m},Fv\rangle|\le10\nu,\qquad
+          \|F_{z^{\otimes(m-1)}}v\|\le5 .
+\end{equation}
+The two mean squares are bounded by $2P^2/d$ and $18$, respectively,
+using Section~\ref{sec:corrections}. Note that $2P^2/d\le\nu^2$.
+
+For $l=0$, the terms with $q=0,1$ therefore cost at most
+$10\nu+5m\beta\alpha^{m-1}$ before interpolation. The second term
+is at most $5\sqrt m$ by maximizing in $\beta$. For $l\ge1$ and
+$q<\max(2,l)$, we have $j\le2l$. The sum of these terms is bounded
+by $S^{24l}$ using \eqref{eq:cutapprox}, the count $m^q$ and
+interpolation. It remains to treat $q\ge\max(2,l)$.
+
+\subsection{Grouping the diffuse slots}
+
+Fix the positions and a net point for $z$ when needed. For $q<p$
+project each of the $q$ designated slots of $F_z$ and $B_z$ to
+$E_+^\perp$, and group the $l$ free slots with the first designated
+slot. Call the resulting maps $F'$ and $B'$. For $q=p$ take
+$F'=B'$ equal to the original $F$ projected to $E_+^\perp$ in the
+$p$ designated positions. Put all other positions in the first
+group, including those still tested by $x$. In either case the
+test is a product of $q$ unit vectors $b_i$, each the product of
+$u$ with a unit tensor on the rest of its group. The latter tensor
+may depend on the sample. We have
+\[
+       \|B'\|\le S^{20q},\qquad
+                \|(B'-F')\sqrt\Sigma\|_F\le 5\nu .
+\]
+For $q<p$ use $j\le2q$ and for $q=p$ use $\|F\|\le S^p$.
+
+Let $M_i$ be the $i$th marginal of $B'\Sigma(B')^*$. Then
+\begin{equation}\label{eq:groupbound}
+         \langle b_i,M_i b_i\rangle^{1/2}
+                                  \le k^{-1/10000}+5\nu .
+\end{equation}
+Indeed on $F'$ retain only the test on its designated slot against
+$u$, dropping every other contraction in positive order. The
+definition of $E_+$ bounds the squared mean by $k^{-1/5000}$.
+For $B'$ use the Frobenius error. This bounds the particular
+directions that occur in the expansion. To use the assumed failure
+of \eqref{eq:invout} we also need a bound in every direction.
+
+For this purpose project onto the eigenspaces of $M_i$ above
+$k^{-1/10^5}$, calling the projection $Q_i$. Its rank is at most
+$S^{40p} k^{1/10^5}$. Except on probability $\exp(-k^{1/2})$ in
+$v$, simultaneously for every unit $b$ of that group,
+\[
+  \|(\langle Q_i b|\otimes I)B'v\|^2
+      \le \langle Q_i b,M_i Q_i b\rangle+\nu^2
+      \le \langle b,M_i b\rangle+\nu^2 .
+\]
+Indeed the unit ball of the range of $Q_i$ has a net of mesh
+$\nu^2/(100(1+\|B'\|)^2)$ and log size at most $k^{1/100}$.
+Concentrate at error $\nu^2/2$ and interpolate both squared norms.
+By \eqref{eq:groupbound} and telescoping, projecting $B'$ to
+$I-Q_i$ in all groups costs at most $q(k^{-1/10000}+6\nu)$ in
+the tested product. The preceding replacement of $F'$ by $B'$
+costs at most $10\nu$ for $q<p$.
+
+After division by $S^{20q}$ the projected map is a contraction
+with all marginal norms at most $k^{-1/10^5}$. Projections on other
+groups can only decrease a marginal. Each group has dimension at
+most $d^m\le d^Q$. The real and imaginary parts of the map each
+satisfy the same bounds on real spaces. In fact their real marginal
+matrices sum to the real part of the complex marginal. Choose
+$p_3$ so that $p\le U^{p_3}$. By failure of \eqref{eq:invout},
+outside probability $2\exp(-k^{1/5})$ all real product pairings
+of both parts are bounded by $m_*^{-q^{1200}}$. Expanding the
+directions into real and imaginary parts costs at most $2^{q+1}$
+in the complex pairing.
+
+Restoring the norm, the errors and the count $m^q$ now bounds
+the total contribution at a fixed such $q$ by
+\begin{equation}\label{eq:lowterms}
+                       S^{100q}m_*^{-q^{1200}}+S^{-100p}.
+\end{equation}
+Indeed the additive errors are at most
+$m^q(10\nu+q(k^{-1/10000}+6\nu)+mP^{1-2000})$.
+All choices of slots, net points and levels are legitimate in the
+union bound. Their logarithmic count is at most $k^{1/50}$ by
+moderation and the net estimates. The discarded anchor set has
+probability at most $\exp(-k^{1/10})$. Averaging the conditional
+bounds over the anchor therefore costs at most $\exp(-k^{1/100})$
+in the independent pair altogether.
+
+\subsection{Payment and amplification}
+
+Put $Z_0=S^{s/10000}$. The first term of \eqref{eq:lowterms} is
+at most $Z_0$. This is immediate if $10^6 q\le s$. Otherwise
+$i\le s^{50}<(10^6 q)^{50}$ and $\log M\le 2\log m_*$, so the
+claim follows from $200q(10^6q)^{50}\le q^{1200}$ for $q\ge2$.
+This is the point at which the actual number of groups enters the
+overlap threshold.
+
+Return to the vector $w_t$ in \eqref{eq:strip}. The phase factors
+on the right edge have modulus one. For the attenuated branches
+and level zero use the norm bound one from
+Section~\ref{sec:insertion}. Adding the preceding estimates,
+using $p,L_*+1\le S^{1/10^6}\le Z_0$, gives, uniformly in $t$,
+\begin{equation}\label{eq:chifinal}
+       \chi_l(w_t)\le C\sqrt S\, Z_0^3 (S^{1000})^l
+                         \qquad(0\le l\le m)
+\end{equation}
+off the same exceptional set. Since $n\ge S^{20000}$ we have
+$n\ge(5000m S^{1000})^{10}$. Lemma~\ref{l:gaussian} and the
+trivial $\|w_t\|\le P$ on the exceptional set give
+\[
+    \sup_t\|F_n(w_t)\|_{2n}
+       \le C'\sqrt S\, Z_0^3+P\exp(-k^{1/100}/(2n))
+       \le C'\sqrt S\, Z_0^3+1 .
+\]
+The last inequality uses moderation of $n$ and $P$.
+In \eqref{eq:strip} the logarithmic cost is thus at most
+$(1+6s/10000)\log S+O(1)$. By \eqref{eq:derivativecost} there
+is the additional cost $2\log(2(L+1))+14$. As $L\le R_0\log S+11$,
+these remaining terms fit within $(4s/10000)\log S$ on increasing
+$p_1$. This proves \eqref{eq:drec}.
+
+Finally put $b(i)=E(M^i)/(M^i\log M)-i$. Summing
+\eqref{eq:drec} over $1\le m\le S$ and telescoping gives
+\[
+          b((a+1)i)\ge b(ai)+2b(i)-si/1000
+                   \qquad(A\le a<J).
+\]
+At the initial stage $b(1)\ge1/32$, since
+$E(M)\ge(M-m_*)1.3\log m_*$ and $\log m_*\ge1000$.
+If $b(i)\ge si/32$, every step gains at least $si/17$.
+Starting with $b(Ai)\ge-Ai$ yields
+\[
+        b(Ji)\ge -Ai+(J-A)si/17\ge (3/2)s Ji/32 .
+\]
+At stage $N$ this contradicts $b(i)<R_0 i$ from the upper bound
+on the increments. To summarize the choices, fix the exponents
+in the two-state estimate and the score first. These determine
+$p$ and an admissible $p_3$. The stopping index determines the
+required polynomial degree $p_0$. Increase $p_1$ for all size
+comparisons with $\log S$ and then $p_2$ for moderation. Larger
+common exponents can be taken for $p_0,p_3$ and for $p_1,p_2$.
+This completes the proof of Theorem~\ref{th:inverse}.

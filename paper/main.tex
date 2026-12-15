@@ -1,0 +1,118 @@
+% Release 1.  Run pdfLaTeX on this file until the references stabilize.
+\documentclass[11pt,letterpaper,reqno]{amsart}
+
+% Editorial fields. Empty fields are omitted from the printed article.
+\newcommand{\AuthorName}{Sarim Sarfraz}
+\newcommand{\AISystem}{GPT-6.3 Astra}
+\newcommand*{\AuthorAffiliation}{}
+\newcommand*{\AuthorEmail}{}
+\newcommand*{\Acknowledgments}{}
+\newcommand{\ArticleTitle}{Breaking the Polynomial Barrier for the Log-Rank Conjecture}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools}
+\usepackage[letterpaper,textwidth=6.40in,textheight=8.74in,centering,
+  headheight=14pt,headsep=19pt,footskip=27pt]{geometry}
+\usepackage{microtype,booktabs,tabularx,longtable,xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{183D50}
+\definecolor{link}{HTML}{134B60}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+  bookmarksnumbered,pdfdisplaydoctitle,hypertexnames=true,
+  pdftitle={\ArticleTitle},pdfauthor={\AuthorName\space and \AISystem},
+  pdfsubject={A stretched-exponential upper bound for deterministic communication},
+  pdfkeywords={log-rank conjecture, deterministic communication complexity, Lean 4}]{hyperref}
+\usepackage{bookmark}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\setlength{\parindent}{1.3em}
+\emergencystretch=1.25em
+\allowdisplaybreaks[2]
+\widowpenalty=9000
+\clubpenalty=9000
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\input{tangent/glyphs}
+\input{tangent/notation}
+
+\newcommand{\tocgroup}[1]{\par\addvspace{\baselineskip}%
+  \noindent\hspace*{1pc}\textsc{#1}\par\nobreak\smallskip}
+\newcommand{\readinggroup}[1]{\addtocontents{toc}{\protect\tocgroup{#1}}}
+\renewcommand{\tocsection}[3]{%
+  \indentlabel{\makebox[2.35em][l]{\if\relax\detokenize{#2}\relax\else#2.\fi}}#3}
+\title[\ArticleTitle]{\Large Breaking the Polynomial Barrier\\[.12em]for the Log-Rank Conjecture}
+\author[\AuthorName]{\AuthorName}
+\ifx\AuthorAffiliation\empty\else\address{\AuthorAffiliation}\fi
+\ifx\AuthorEmail\empty\else\email{\AuthorEmail}\fi
+\author[\AISystem]{\AISystem}
+\subjclass[2020]{Primary 68Q11; Secondary 05C50, 15A03, 68V20}
+\keywords{Log-rank conjecture, deterministic communication complexity,
+  monochromatic rectangles, entropy, tensor powers, formal verification}
+
+\begin{document}
+\begin{abstract}
+We prove that every finite Boolean matrix of real rank $r$ admits a deterministic
+communication protocol of cost at most $B(r)=\exp(C(\log(2+r))^{1-c})$ bits, for
+absolute constants $C>0$ and $0<c<1$. Thus $B(r)=o(r^\varepsilon)$ for every
+fixed $\varepsilon>0$. The polylogarithmic conjecture remains open.
+The bound holds uniformly over every
+injective encoding of the two outputs by real numbers. For every joint law
+of the inputs, some monochromatic transcript rectangle of the protocol
+has mass at least $2^{-B(r)}$. Our argument constructs linear operators that approximately
+obey the product rule on a prescribed list of fields. An entropy increment
+either yields a useful derivative or detects correlation with a product of
+lower-dimensional vectors. A logarithmic penalty allows a single test for the
+derivative to survive this reduction. Iterating the operators then forces a
+weighted nuclear norm to double while compression bounds its growth by a
+polynomial. The general communication bound and rectangle statement have
+been formalized in Lean~4.
+\end{abstract}
+\maketitle
+
+\readinggroup{The theorem and the reduction}
+\input{tangent/introduction}
+\input{tangent/guide}
+\input{tangent/balance}
+\readinggroup{Regularization and comparison}
+\input{tangent/information}
+\input{tangent/states}
+\input{tangent/selection}
+\input{tangent/division}
+\input{tangent/pencils}
+\readinggroup{Entropy increments and product witnesses}
+\input{tangent/inverse}
+\input{tangent/insertion}
+\input{tangent/moments}
+\input{tangent/spectra}
+\input{tangent/corrections}
+\input{tangent/recurrence}
+\readinggroup{Tangent operators and optimization}
+\input{tangent/derivative}
+\input{tangent/rotation}
+\input{tangent/growth}
+\input{tangent/dual}
+\input{tangent/optimize}
+\input{tangent/search}
+\readinggroup{Iteration and the protocol bound}
+\input{tangent/algebra}
+\input{tangent/metric}
+\input{tangent/blocks}
+\input{tangent/conclusion}
+\readinggroup{Consequences and verification}
+\input{tangent/consequences}
+\input{tangent/verification}
+\input{tangent/outlook}
+\input{tangent/references}
+\end{document}

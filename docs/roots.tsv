@@ -1,0 +1,11 @@
+declaration	all_constants	project_constants	project_modules	axioms
+LogRank.TangentAudit.Transcripts.direct	63090	10106	899	[Quot.sound, Classical.choice, propext]
+LogRank.challenge	77036	14794	1221	[Quot.sound, Classical.choice, propext]
+LogRank.tangent_bound	63024	10042	895	[Quot.sound, Classical.choice, propext]
+LogRank.tangent_finite_outputs	63222	10074	903	[Quot.sound, Classical.choice, propext]
+LogRank.tangent_groups	63027	10045	898	[Quot.sound, Classical.choice, propext]
+LogRank.tangent_literal	63060	10077	898	[Quot.sound, Classical.choice, propext]
+LogRank.tangent_products	63026	10044	897	[Quot.sound, Classical.choice, propext]
+LogRank.tangent_zero_one	63064	10081	898	[Quot.sound, Classical.choice, propext]
+textbook_coloring	63048	10065	896	[Quot.sound, Classical.choice, propext]
+textbook_stretched_exp_log_rank	63041	10059	896	[Quot.sound, Classical.choice, propext]

@@ -1,0 +1,205 @@
+\section{From communication to matched second moments}\label{sec:bal}
+
+\subsection{Rectangles and rank reduction}
+
+A rectangle is a set $U\times W$ with $U\subseteq X$, $W\subseteq Y$.
+It is monochromatic if the entry is constant on it. We initially seek
+lower bounds on the two marginal masses under \emph{product} laws.
+The passage to arbitrary joint laws comes at the end.
+
+\begin{lemma}[Rank reduction]\label{l:peel}
+Let $R_1\ge1$ be an integer and $A\ge0$. Suppose every sign matrix
+of rank at most $R_1+1$, under every pair of laws on its margins, has
+a monochromatic rectangle of mass at least $e^{-A}$ on each margin.
+Then every two-valued matrix of rank at most $R_1$ has a protocol of cost
+at most
+\[
+                    100(1+A+\log(2R_1))(1+\log(2R_1)).
+\]
+\end{lemma}
+
+\begin{proof}
+We use the rank reduction of Nisan and Wigderson \cite{NW}.
+On a nonempty submatrix, recoding by signs increases rank by at most
+one and preserves the constant rectangles. Applying the hypothesis
+to the two uniform laws gives a rectangle occupying at least $e^{-A}$
+of each margin. Only this local property is needed in what follows.
+In a full-rank factorization of a current matrix of rank $s$,
+let $U_0,W_0$ be the spans of the row and column factors indexed
+by the rectangle. Their pairing has rank at most one, including
+when the constant is zero. The kernel on $U_0$ is contained in
+$W_0^\perp$, so $\dim U_0+\dim W_0\le s+1$. These two dimensions
+are precisely the ranks of the corresponding full strips.
+
+Assume $s\le 2^{j+1}$ and aim for rank at most $2^j$. Merge duplicate
+rows and columns at the start of the phase. Restricting to a basis
+of the opposite margin distinguishes the rows or the columns, so
+at most $2^{R_1}$ of each remain. As long as both margins are
+nonempty and the rank exceeds $2^j$, one of the two strip ranks
+is at most $2^j$, by integrality. Delete its margin, recording the
+time on that side. The computation of the deletion order uses the
+public matrix alone. Each deletion leaves at most $1-e^{-A}$ of
+the remaining area. Thus at most
+$N=\lceil(2R_1+1)e^A\rceil$ deletions suffice, since
+$2^{2R_1}\exp(-Ne^{-A})<1$.
+
+The parties exchange the two deletion times, using $N+1$ for survivors.
+At the earlier deletion the opposite index was present. The resulting
+subproblem lies in the recorded strip. If both indices survive, the
+remaining rank is already small enough. Thus each phase costs at most
+$2\lceil\log_2(N+1)\rceil$ bits. At rank at most one the two-bit
+protocol in Section~\ref{sec:intro} suffices. Since $N+1\le8R_1e^A$
+and $\lceil\log_2 u\rceil\le2\log u+1$ for $u\ge1$, the cost of
+$\lceil\log_2 R_1\rceil$ phases and the last two bits has the asserted
+bound.
+\end{proof}
+
+\subsection{Conventions}
+
+Write $P_v=vv^*$ even when $v$ is not unit, and $v^j=v^{\otimes j}$
+when no other multiplication is indicated. All spaces are finite
+dimensional. Inner products on matrices are $\langle U,V\rangle=\tr U^*V$.
+The transpose $U^\top$ omits conjugation, in the indicated orthonormal
+bases. A positive contraction is an effect. We order Hermitian matrices
+by positive semidefiniteness. Spectral powers (including imaginary powers)
+and logarithms act on the positive support and are zero on the kernel.
+Thus a zeroth spectral power is a support projection. Real spaces may
+be complexified.
+
+\begin{definition}[Cost of a change of law]\label{def:cost}
+On a common finite label set, a change from $\mu$ to $\nu$ costs at
+most $B$ if $\nu_x\le e^B\mu_x$ at every label. This permits deletion
+of labels. Costs add as upper bounds under composition. We use
+\[
+       \KL(\nu\Vert\mu)=\sum_{\nu_x>0}\nu_x\log(\nu_x/\mu_x)
+\]
+with value $+\infty$ unless $\nu$ is supported on $\supp\mu$.
+A change of cost at most $B$ has divergence at most $B$.
+\end{definition}
+
+For positive semidefinite matrices we will use
+\begin{equation}\label{eq:sqrt}
+                \|\sqrt B-\sqrt C\|_F^2\le \|B-C\|_* .
+\end{equation}
+Indeed set $U=\sqrt B$, $V=\sqrt C$ and let $T$ be the spectral
+sign of $U-V$, zero on its kernel. By duality and cyclicity,
+\[
+ \|B-C\|_*\ge\tr T\big((U-V)U+V(U-V)\big)
+             =\tr |U-V|(U+V).
+\]
+In an eigenbasis of $U-V$ each diagonal entry of $U+V$ is at least
+the absolute value of the corresponding eigenvalue. This proves
+\eqref{eq:sqrt}, including the singular case.
+
+\subsection{A stable sign factorization}
+
+\begin{lemma}[Balance dichotomy]\label{l:balance}
+Let $S$ be a sign matrix of rank at most $R$, and let $p_0,q_0$ be
+laws on its two margins. Put $b=K^{1/4}$ and suppose $K\ge2$ and
+$Re^{-b}\le1/2$. At least one of the following conclusions holds.
+\begin{enumerate}
+\item There is a constant rectangle with each marginal mass at least
+$\exp(-A)$, where $A=K\log R+K/2+5$.
+\item On the supports of new laws $p',q'$ there are real fields $s,t$
+in dimension at most $R$, of norm at most two, satisfying
+\[
+            S(x,y)=L\langle s_x,t_y\rangle,\qquad
+                    L\ge1,\qquad b<64L^2 .
+\]
+There is one positive matrix $\Theta_0$ of trace one such that for all
+changes from $p',q'$ to $\mu,\nu$ of cost at most $b$ each,
+\begin{equation}\label{eq:match}
+  \|\E_\mu P_s-\Theta_0\|_*\le8/b,\qquad
+  \|\E_\nu P_t-\Theta_0\|_*\le8/b .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Discard null indices of $p_0,q_0$. For laws $p,q$ set
+\[
+  L(p,q)=\|\diag(\sqrt p) S\diag(\sqrt q)\|_* .
+\]
+The matrix inside the norm has Frobenius norm one, so
+$1\le L(p,q)\le\sqrt R$. Minimize the continuous function
+\[
+         \KL(p\Vert p_0)+\KL(q\Vert q_0)+K\log L(p,q)
+\]
+on the product of the two simplices. At a minimizer the sum of
+the divergences is at most $(K/2)\log R$. Restrict to its positive
+supports and take a reduced singular value decomposition, with
+singular vectors $U,V$ and positive singular values $L\theta_i$,
+where $L=L(p,q)$ and $\sum_i\theta_i=1$. Define
+\[
+  \Theta_0=\diag(\theta_i),\qquad s_{x,i}=\sqrt{\theta_i}U_{x,i}/\sqrt{p_x},
+  \qquad t_{y,i}=\sqrt{\theta_i}V_{y,i}/\sqrt{q_y}.
+\]
+Then $S(x,y)=L s_x^\top t_y$ and
+$\E_p P_s=\E_q P_t=\Theta_0$.
+
+\hdr{Variation on the minimizing face}
+Keep $q$ fixed and take any law $\rho$ on $\supp p$.
+With $A_\rho=\E_\rho P_s$, taking the column Gram matrix in the
+basis $V$ gives
+\[
+ F_\rho:=L(\rho,q)/L(p,q)
+   =\tr\sqrt{\Theta_0^{1/2}A_\rho\Theta_0^{1/2}}
+   =\|\sqrt{A_\rho}\sqrt{\Theta_0}\|_* .
+\]
+Schatten Cauchy--Schwarz and the arithmetic-geometric mean inequality
+give $F_\rho\le(1+\tr A_\rho)/2$, with equality at $\rho=p$.
+Using $\log F_\rho\le F_\rho-1$ in the minimizing inequality yields
+\[
+ \KL(\rho\Vert p_0)-\KL(p\Vert p_0)
+        \ge K(1-F_\rho)\ge (K/2)(1-\tr A_\rho).
+\]
+Consequently $p$ minimizes
+$\KL(\rho\Vert p_0)+(K/2)\E_\rho\|s\|^2$ on this face. Its unique
+minimizer has weights proportional to $(p_0)_x e^{-K\|s_x\|^2/2}$,
+as is seen by subtracting the divergence to these normalized weights.
+Averaging the logarithm determines the normalizer and gives
+\[
+    \log(p_x/(p_0)_x)=\KL(p\Vert p_0)+(K/2)(1-\|s_x\|^2).
+\]
+Subtract this equality averaged against $\rho$ from the first inequality
+above to get
+\[
+             \KL(\rho\Vert p)\ge(K/2)(1+\tr A_\rho-2F_\rho).
+\]
+This argument also covers a minimizer on a proper face.
+
+By singular value decomposition the last parenthesis equals
+$\min_O\|\sqrt{A_\rho}-\sqrt{\Theta_0}O\|_F^2$ over orthogonal $O$.
+Setting $\eta=\sqrt{2\KL(\rho\Vert p)/K}$ we obtain
+\begin{equation}\label{eq:procrustes}
+               \|A_\rho-\Theta_0\|_*\le (2+\eta)\eta .
+\end{equation}
+Indeed $\|\sqrt{A_\rho}\|_F\le1+\eta$. Subtract the two products
+of the aligned factors and use Schatten Cauchy--Schwarz on each term.
+All the same estimates hold on the column side.
+
+\hdr{Trimming and prediction}
+Condition $p,q$ on the respective events $\|s\|\le2$, $\|t\|\le2$,
+obtaining $p',q'$. Each event has probability at least $3/4$ by its
+second moment. Thus each change from the original law costs at most
+$K\log R+K/2+1$. A further change of cost $b$ has divergence at most
+$b+1$ from the minimizer. In \eqref{eq:procrustes} this gives
+$\eta\le2/b$ since $K=b^4$ and $b\ge1$. This proves \eqref{eq:match}.
+
+It remains to handle $64L^2\le b$. Fix a supported column $z$. For
+each supported column $y$, conditioning $p'$ on any event of mass
+at least $e^{-b}$ changes the expected value of $S(x,z)S(x,y)$
+from the reference $L^2 t_z^\top\Theta_0 t_y$ by at most
+$32L^2/b\le1/2$, by \eqref{eq:match}. Thus the events on which the
+product is $1$ and $-1$ cannot both have mass at least $e^{-b}$.
+The product can be predicted, for each $y$, with error at most $e^{-b}$.
+
+Take a basis of the supported columns of $S$, restricted to the
+supported rows. There are at most $R$ basis columns. All the predictions
+on them hold simultaneously on a set of $p'$-mass at least
+$1-Re^{-b}\ge1/2$. Restrict to the more frequent sign in column $z$.
+The remaining rows, of mass at least $1/4$, agree on the basis and hence
+everywhere on the supported columns. The majority sign of this common
+row gives a column set of $q'$-mass at least $1/2$. Returning to $p_0,q_0$
+costs at most $K\log R+K/2+1$ on either side, proving the first conclusion.
+\end{proof}

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LogRank.challenge",
+    "LogRank.tangent_bound",
+    "LogRank.tangent_literal",
+    "LogRank.tangent_zero_one",
+    "LogRank.PaperAudit.attainable"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

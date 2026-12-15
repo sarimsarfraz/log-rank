@@ -1,0 +1,153 @@
+\section{Symmetric powers via partial contractions}\label{sec:moments}
+
+The symmetrization in \eqref{eq:strip} mixes slots from different
+copies. Its input need not be symmetric, even within one copy.
+For $w\in(\CC^d)^{\otimes m}$ let $\chi_j(w)$ be the maximum, over
+all choices of $j$ free slots and all unit vectors $x\in\CC^d$, of
+the norm after contracting every other slot against the \emph{same}
+$x$. Thus $\chi_0$ is the maximum absolute pairing with a pure power
+and $\chi_m=\|w\|$. The following estimate uses a power of $mB$
+independent of the degree to which we need the contraction bounds.
+
+\begin{lemma}\label{l:gaussian}
+Let $m,d\ge1$, $B\ge1$ and $\chi_j(w)\le H B^j$ for $0\le j\le m$.
+If $n\ge(5000mB)^{10}$, then
+\begin{equation}\label{gauss:1}
+                 F_n(w)\le 1024 H.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take $H>0$, since otherwise $w=0$. We give a finite version of a
+Gaussian moment argument. We need both a high moment formula and a
+distance estimate with leading constant close to one.
+
+\hdr{A finite moment formula}
+Put $L=\lceil16mB^2\rceil$ and $q=mL$. Take the uniform law on the
+roots of unity of order a multiple of four larger than $mn+2mq$.
+Independently for each coordinate of $g\in\CC^d$, sum $N$ independent
+samples and divide by $\sqrt N$. For any tensor $u$ of order
+$r\le\max(mn,mq)$ we have, for $N\ge 2r^2$,
+\begin{equation}\label{gauss:2}
+ (1-r^2/N)r!\|\Pi_{\Sym^r}u\|^2
+  \le \E|\langle g^{\otimes r},u\rangle|^2
+  \le r!\|\Pi_{\Sym^r}u\|^2.
+\end{equation}
+Indeed monomials with different occupation counts are orthogonal
+by independent rotations. In one coordinate with count $a$,
+a term in the expansion survives precisely when the two lists of
+$a$ summand indices agree as multisets. There are at most $N^a a!$
+such pairs and at least $N(N-1)\cdots(N-a+1)a!$. Divide by $N^a$
+and multiply over coordinates. For each occupation vector $(a_i)$
+there are $r!/\prod_i a_i!$ words, whose coefficients are averaged
+by symmetrization. This gives \eqref{gauss:2}, using
+$\prod_i\prod_{l<a_i}(1-l/N)\ge1-r^2/N$.
+
+\hdr{Smoothing a maximizing vector}
+Fix a set of $j\ge1$ slots. For each $g$ choose a unit $x=x(g)$
+maximizing the absolute pairing of $w$ with $g$ in these slots and
+$x$ in the others. To control the cost of this choice we randomize
+each of the $m-j$ other slots independently. For $|z|\le1$ use the
+following probabilities on $0,\pm4,\pm4\mathrm i$, respectively:
+\[
+ \frac12-\frac{|z|^2}{16},\qquad
+ \frac18\pm\frac{\real z}{8}+\frac{|z|^2}{64},\qquad
+ \frac18\pm\frac{\operatorname{Im}z}{8}+\frac{|z|^2}{64}.
+\]
+They give mean $z$ and variance eight. If $p_z$ denotes this law,
+\[
+       \sum_a p_z(a)^2/p_0(a)
+        =1+|z|^2/4+|z|^4/64\le \exp(|z|^2).
+\]
+In each randomized slot use a vector whose $i$th coordinate is an
+average of $L$ independent samples from $p_{x_i}$, independently
+over $i$. Let $T$ be the tensor on the $j$ selected slots after
+contraction against these vectors. Its conditional mean is the
+contraction against copies of $x$. Expand each vector as $x$ plus
+centered noise. Distinct sets of noise slots give orthogonal random
+tensors in mean square. On a set of size $a$ the covariance
+$(8/L)I$ in each slot multiplies the squared norm of a partial
+contraction with $j+a$ free slots by $(8/L)^a$. Hence
+\[
+   \E(\|T\|^2\mid g)\le H^2B^{2j}(1+8B^2/L)^{m-j}
+                      \le 2 H^2 B^{2j}.
+\]
+
+Write $\E_0$ for expectation when all the auxiliary samples have law
+$p_0$, independent of $g$. The likelihood ratio $h$ of the actual
+experiment has $\E_0 h=1$ and $\E_0 h^2\le\exp(q)$ by multiplication,
+since $\sum_i |x_i|^2=1$. Interpolation gives
+$\|h\|_{q/(q-1)}\le\exp(1)$. Put $t=T/\|T\|$, or zero when $T=0$.
+In the reference experiment $t$ is independent of $g$. Apply
+\eqref{gauss:2} to $t^{\otimes q}$ and then H\"older's inequality:
+\[
+ \E|\langle g^{\otimes j},t\rangle|^2
+ \le \exp(1)\big(\E_0|\langle g^{\otimes j},t\rangle|^{2q}\big)^{1/q}
+ \le \exp(1)(jq)^j .
+\]
+By conditional averaging and Cauchy--Schwarz, the expected maximum
+pairing in question is at most $\sqrt{2\exp(1)}H B^j(jq)^{j/2}$.
+Since $q\le17m^2 B^2$, Markov's inequality, summed over the at most
+$m^j$ choices at each $j$, gives a set $\mathcal G$ of $g$ of
+probability at least $1/2$ on which all these maxima are bounded by
+$H R_1^j$, with
+\[
+                       R_1=256m^{5/2}B^2 .
+\]
+
+\hdr{Distance to the good set}
+Write $D(g)=\operatorname{dist}(g,\mathcal G)$. Condition the
+independent roots on any event of probability $\exp(-u)>0$.
+Couple the conditioned sequence to an unconditioned one, one site
+at a time. Given the past, match the common part of the two
+one-site laws and couple the remaining masses arbitrarily. The
+second law is always uniform. If $u_i$ is the divergence of the
+first conditional law from uniform at site $i$, the chain rule
+gives $\sum_i\E u_i=u$. The conditional mismatch probability is
+at most $\sqrt{u_i}$, by Cauchy--Schwarz applied to the sum and
+difference of the square roots of the two densities and
+$-2\log t\ge2(1-t)$.
+
+The conditional mean difference $b_i$ satisfies $|b_i|^2\le u_i$.
+Indeed for a uniform root $\zeta$,
+$\E\exp(2\real(\bar z\zeta))\le\exp(|z|^2)$.
+Averaging over four quarter turns gives
+$\cosh(a+b)\cosh(a-b)$, with $a+\mathrm ib=\bar z\zeta$, and
+$\cosh t\le\exp(t^2/2)$. Comparing the conditional law to the
+exponential tilt gives $2\real(\bar z b_i)-|z|^2\le u_i$.
+Choose $z=b_i$.
+
+Sum the differences within each coordinate and scale by $1/\sqrt N$.
+The mean terms have expected Euclidean norm at most $\sqrt u$ by
+Cauchy--Schwarz within each coordinate. The centered terms are
+martingale differences. Their sum after scaling has expected squared
+norm at most
+\[
+        (4/N)\sum_i\E\sqrt{u_i}\le 4\sqrt{d/N}\sqrt u .
+\]
+Thus conditioning changes the expectation of any $1$-Lipschitz
+function by at most
+$\sqrt u+2(d/N)^{1/4}u^{1/4}\le(1+\eps)\sqrt u+1$
+when $N\ge d/\eps^2$. Take $\eps=1/(2m)$.
+Condition first on $\mathcal G$ to get $\E D\le3$, then on the
+upper tail of $D$ to obtain
+\[
+                \Pr\{D>4+(1+\eps)\sqrt u\}\le\exp(-u).
+\]
+
+\hdr{Symmetrization}
+Set $a=((mn)!)^{1/(2mn)}\ge\sqrt{mn/\exp(1)}$.
+Integrating the tail gives $\|D\|_{2mn}\le4+(1+\eps)a$.
+Expand $g$ as a nearest good point plus the difference. For each
+set of $j$ good slots use the maximum pairing above, with the
+difference normalized in the other slots. For $j=0$ use $\chi_0$.
+This gives $|\langle g^{\otimes m},w\rangle|\le H(D+R_1)^m$.
+Taking the $2n$-norm and using \eqref{gauss:2} at order $mn$ yields
+\[
+ F_n(w)\le (1-(mn)^2/N)^{-1/(2n)} H
+              \big(1+\eps+(4+R_1)/a\big)^m .
+\]
+Take $N$ large enough for all preceding uses and $N\ge2(mn)^2$.
+The hypothesis on $n$ gives $(4+R_1)/a\le1/(2m)$, so even
+$2\exp(1)H$ suffices.
+\end{proof}

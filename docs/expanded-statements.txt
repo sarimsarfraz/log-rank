@@ -1,0 +1,234 @@
+@[expose] def Matrix.rank.{um, un, uR} : {m : Type um} →
+  {n : Type un} → {R : Type uR} → [Fintype n] → [CommSemiring R] → Matrix m n R → ℕ :=
+fun {m : Type um} {n : Type un} {R : Type uR} [Fintype n] [CommSemiring R] (A : Matrix m n R) =>
+  Module.finrank R ↥A.mulVecLin.range
+inductive LogRank.Protocol : {X Y : Type} → (X → Y → Bool) → ℕ → Prop
+number of parameters: 2
+constructors:
+LogRank.Protocol.leaf : ∀ {X Y : Type} (b : Bool) (n : ℕ), LogRank.Protocol (fun (x : X) (x_1 : Y) => b) n
+LogRank.Protocol.alice : ∀ {X Y : Type} (q : X → Bool) (F : Bool → X → Y → Bool) (n : ℕ),
+  (∀ (b : Bool), LogRank.Protocol (F b) n) → LogRank.Protocol (fun (x : X) (y : Y) => F (q x) x y) (n + 1)
+LogRank.Protocol.bob : ∀ {X Y : Type} (q : Y → Bool) (F : Bool → X → Y → Bool) (n : ℕ),
+  (∀ (b : Bool), LogRank.Protocol (F b) n) → LogRank.Protocol (fun (x : X) (y : Y) => F (q y) x y) (n + 1)
+@[expose] def LogRank.JointRectangle : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → Bool) → ℝ → Prop :=
+fun {X Y : Type} [Fintype X] [Fintype Y] (f : X → Y → Bool) (B : ℝ) =>
+  ∀ (μ : X × Y → ℝ),
+    (∀ (z : X × Y), 0 ≤ μ z) →
+      ∑ z : X × Y, μ z = 1 →
+        ∃ (S : Finset X) (T : Finset Y) (b : Bool), (∀ x ∈ S, ∀ y ∈ T, f x y = b) ∧ 2 ^ (-B) ≤ ∑ z ∈ S ×ˢ T, μ z
+@[expose] def LogRank.tangentRate : ℝ → ℝ → ℝ → ℝ :=
+fun (C c r : ℝ) => Real.exp (C * Real.log (2 + r) ^ (1 - c))
+@[expose] def LogRank.TangentBound : Prop :=
+∃ (C : ℝ) (c : ℝ),
+  0 < C ∧
+    0 < c ∧
+      c < 1 ∧
+        ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] (g : Bool → ℝ),
+          Function.Injective g →
+            ∀ (f : X → Y → Bool),
+              have r := (Matrix.of fun (x : X) (y : Y) => g (f x y)).rank;
+              (∃ (n : ℕ), LogRank.Protocol f n ∧ ↑n ≤ LogRank.tangentRate C c ↑r) ∧
+                LogRank.JointRectangle f (LogRank.tangentRate C c ↑r)
+LogRank.tangent_bound : LogRank.TangentBound
+'LogRank.tangent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+inductive LogRank.PaperAudit.Tree : Type → Type → Type
+number of parameters: 2
+constructors:
+LogRank.PaperAudit.Tree.stop : {X Y : Type} → Bool → LogRank.PaperAudit.Tree X Y
+LogRank.PaperAudit.Tree.row : {X Y : Type} →
+  (X → Bool) → (Bool → LogRank.PaperAudit.Tree X Y) → LogRank.PaperAudit.Tree X Y
+LogRank.PaperAudit.Tree.col : {X Y : Type} →
+  (Y → Bool) → (Bool → LogRank.PaperAudit.Tree X Y) → LogRank.PaperAudit.Tree X Y
+@[expose] def LogRank.PaperAudit.Tree.height : {X Y : Type} → LogRank.PaperAudit.Tree X Y → ℕ :=
+fun {X Y : Type} (x : LogRank.PaperAudit.Tree X Y) => LogRank.PaperAudit.Tree.brecOn x LogRank.PaperAudit.Tree.height._f
+@[expose] def LogRank.PaperAudit.Tree.run : {X Y : Type} → LogRank.PaperAudit.Tree X Y → X → Y → Bool :=
+fun {X Y : Type} (x : LogRank.PaperAudit.Tree X Y) (x_1 : X) (x_2 : Y) =>
+  LogRank.PaperAudit.Tree.brecOn (motive := fun (x : LogRank.PaperAudit.Tree X Y) => X → Y → Bool) x
+    LogRank.PaperAudit.Tree.run._f x_1 x_2
+@LogRank.PaperAudit.attainable : ∀ {X Y : Type} [Fintype X] [Fintype Y] (f : X → Y → Bool),
+  ∃ (n : ℕ) (t : LogRank.PaperAudit.Tree X Y), t.run = f ∧ t.height ≤ n
+@[expose] def LogRank.PaperAudit.D : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → Bool) → ℕ :=
+fun {X Y : Type} [Fintype X] [Fintype Y] (f : X → Y → Bool) => Nat.find (LogRank.PaperAudit.attainable f)
+@[expose] def LogRank.PaperAudit.readBit : {X Y : Type} → Matrix X Y ℝ → X → Y → Bool :=
+fun {X Y : Type} (M : Matrix X Y ℝ) (x : X) (y : Y) => decide (M x y = 1)
+@[expose] def LogRank.ScaleAsymptotic.MatrixRectangle : {X Y : Type} →
+  [Fintype X] → [Fintype Y] → Matrix X Y ℝ → ℝ → Prop :=
+fun {X Y : Type} [Fintype X] [Fintype Y] (M : Matrix X Y ℝ) (B : ℝ) =>
+  ∀ (μ : X × Y → ℝ),
+    (∀ (z : X × Y), 0 ≤ μ z) →
+      ∑ z : X × Y, μ z = 1 →
+        ∃ (S : Finset X) (T : Finset Y) (d : ℝ),
+          S.Nonempty ∧ T.Nonempty ∧ (∀ x ∈ S, ∀ y ∈ T, M x y = d) ∧ 2 ^ (-B) ≤ ∑ z ∈ S ×ˢ T, μ z
+@[expose] def LogRank.TangentAudit.Literal : Prop :=
+∃ (C : ℝ) (c : ℝ),
+  0 < C ∧
+    0 < c ∧
+      c < 1 ∧
+        ∀ (a b : ℝ),
+          a ≠ b →
+            ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] (M : Matrix X Y ℝ),
+              (∀ (x : X) (y : Y), M x y = a ∨ M x y = b) →
+                have B := Real.exp (C * Real.log (2 + ↑M.rank) ^ (1 - c));
+                ↑(LogRank.PaperAudit.D fun (x : X) (y : Y) => decide (M x y = b)) ≤ B ∧
+                  LogRank.ScaleAsymptotic.MatrixRectangle M B
+LogRank.tangent_literal : LogRank.TangentAudit.Literal
+'LogRank.tangent_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[expose] def LogRank.TangentAudit.ZeroOne : Prop :=
+∃ (C : ℝ) (c : ℝ),
+  0 < C ∧
+    0 < c ∧
+      c < 1 ∧
+        ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] [Nonempty X] [Nonempty Y] (M : Matrix X Y ℝ),
+          (∀ (x : X) (y : Y), M x y = 0 ∨ M x y = 1) →
+            ↑(LogRank.PaperAudit.D (LogRank.PaperAudit.readBit M)) ≤ Real.exp (C * Real.log (2 + ↑M.rank) ^ (1 - c))
+LogRank.tangent_zero_one : LogRank.TangentAudit.ZeroOne
+'LogRank.tangent_zero_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible, expose] def LogRank.TangentAudit.Transcripts.Message.{u, v} : Type u → Type v → Type (max u v) :=
+fun (X : Type u) (Y : Type v) => (X → Bool) ⊕ (Y → Bool)
+@[reducible, expose] def LogRank.TangentAudit.Transcripts.Transcript : ℕ → Type :=
+fun (n : ℕ) => Fin n → Bool
+@[reducible, expose] def LogRank.TangentAudit.Transcripts.Plan.{u, v} : Type u → Type v → Type (max v u) :=
+fun (X : Type u) (Y : Type v) =>
+  (n : ℕ) → LogRank.TangentAudit.Transcripts.Transcript n → LogRank.TangentAudit.Transcripts.Message X Y
+@[expose] def LogRank.TangentAudit.Transcripts.emit.{u, v} : {X : Type u} →
+  {Y : Type v} → LogRank.TangentAudit.Transcripts.Message X Y → X → Y → Bool :=
+fun {X : Type u} {Y : Type v} (q : LogRank.TangentAudit.Transcripts.Message X Y) (x : X) (y : Y) =>
+  Sum.elim (fun (f : X → Bool) => f x) (fun (g : Y → Bool) => g y) q
+@[expose] def LogRank.TangentAudit.Transcripts.head.{u, v} : {X : Type u} →
+  {Y : Type v} → LogRank.TangentAudit.Transcripts.Plan X Y → LogRank.TangentAudit.Transcripts.Message X Y :=
+fun {X : Type u} {Y : Type v} (p : LogRank.TangentAudit.Transcripts.Plan X Y) => p 0 Fin.elim0
+@[expose] def LogRank.TangentAudit.Transcripts.after.{u, v} : {X : Type u} →
+  {Y : Type v} → LogRank.TangentAudit.Transcripts.Plan X Y → Bool → LogRank.TangentAudit.Transcripts.Plan X Y :=
+fun {X : Type u} {Y : Type v} (p : LogRank.TangentAudit.Transcripts.Plan X Y) (b : Bool) (n : ℕ)
+    (w : LogRank.TangentAudit.Transcripts.Transcript n) =>
+  p (n + 1) (Fin.cons b w)
+@[expose] def LogRank.TangentAudit.Transcripts.play.{u, v} : {X : Type u} →
+  {Y : Type v} →
+    (n : ℕ) → LogRank.TangentAudit.Transcripts.Plan X Y → X → Y → LogRank.TangentAudit.Transcripts.Transcript n :=
+fun {X : Type u} {Y : Type v} (x : ℕ) (x_1 : LogRank.TangentAudit.Transcripts.Plan X Y) (x_2 : X) (x_3 : Y) =>
+  Nat.brecOn (motive := fun (x : ℕ) =>
+    LogRank.TangentAudit.Transcripts.Plan X Y → X → Y → LogRank.TangentAudit.Transcripts.Transcript x) x
+    LogRank.TangentAudit.Transcripts.play._f x_1 x_2 x_3
+@LogRank.TangentAudit.Transcripts.play.eq_1 : ∀ {X : Type u_1} {Y : Type u_2}
+  (x : LogRank.TangentAudit.Transcripts.Plan X Y) (x_1 : X) (x_2 : Y),
+  LogRank.TangentAudit.Transcripts.play 0 x x_1 x_2 = Fin.elim0
+@LogRank.TangentAudit.Transcripts.play.eq_2 : ∀ {X : Type u_1} {Y : Type u_2}
+  (x : LogRank.TangentAudit.Transcripts.Plan X Y) (x_1 : X) (x_2 : Y) (n : ℕ),
+  LogRank.TangentAudit.Transcripts.play n.succ x x_1 x_2 =
+    Fin.cons (LogRank.TangentAudit.Transcripts.emit (LogRank.TangentAudit.Transcripts.head x) x_1 x_2)
+      (LogRank.TangentAudit.Transcripts.play n
+        (LogRank.TangentAudit.Transcripts.after x
+          (LogRank.TangentAudit.Transcripts.emit (LogRank.TangentAudit.Transcripts.head x) x_1 x_2))
+        x_1 x_2)
+@[expose] def LogRank.TangentAudit.Transcripts.Statement.{u, v} : Prop :=
+∃ (C : ℝ) (c : ℝ),
+  0 < C ∧
+    0 < c ∧
+      c < 1 ∧
+        ∀ (a b : ℝ),
+          a ≠ b →
+            ∀ {X : Type u} {Y : Type v} [inst : Fintype X] [inst_1 : Fintype Y] (M : Matrix X Y ℝ),
+              (∀ (x : X) (y : Y), M x y = a ∨ M x y = b) →
+                have B := Real.exp (C * Real.log (2 + ↑M.rank) ^ (1 - c));
+                ∃ (n : ℕ) (p : LogRank.TangentAudit.Transcripts.Plan X Y) (d :
+                  LogRank.TangentAudit.Transcripts.Transcript n → ℝ) (S :
+                  LogRank.TangentAudit.Transcripts.Transcript n → Finset X) (T :
+                  LogRank.TangentAudit.Transcripts.Transcript n → Finset Y),
+                  ↑n ≤ B ∧
+                    (∀ (x : X) (y : Y), d (LogRank.TangentAudit.Transcripts.play n p x y) = M x y) ∧
+                      (∀ (w : LogRank.TangentAudit.Transcripts.Transcript n) (x : X) (y : Y),
+                          (x, y) ∈ S w ×ˢ T w ↔ LogRank.TangentAudit.Transcripts.play n p x y = w) ∧
+                        (∀ (w : LogRank.TangentAudit.Transcripts.Transcript n), ∀ x ∈ S w, ∀ y ∈ T w, M x y = d w) ∧
+                          ∀ (μ : X × Y → ℝ),
+                            (∀ (z : X × Y), 0 ≤ μ z) →
+                              ∑ z : X × Y, μ z = 1 →
+                                ∃ (w : LogRank.TangentAudit.Transcripts.Transcript n),
+                                  (S w).Nonempty ∧ (T w).Nonempty ∧ 2 ^ (-B) ≤ ∑ z ∈ S w ×ˢ T w, μ z
+LogRank.TangentAudit.Transcripts.direct : LogRank.TangentAudit.Transcripts.Statement
+'LogRank.TangentAudit.Transcripts.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogRank.challenge : LogRank.RankIdentity ∧
+  LogRank.XorSubpower ∧
+    LogRank.AbelianSubpower ∧ LogRank.XorLifting ∧ LogRank.TangentBound ∧ LogRank.GeneralSubpower ∧ LogRank.ScaleBound
+'LogRank.challenge' depends on axioms: [propext, Classical.choice, Quot.sound]
+inductive TextbookProtocol : Type → Type → Type
+number of parameters: 2
+constructors:
+TextbookProtocol.output : {X Y : Type} → Bool → TextbookProtocol X Y
+TextbookProtocol.alice : {X Y : Type} → (X → Bool) → TextbookProtocol X Y → TextbookProtocol X Y → TextbookProtocol X Y
+TextbookProtocol.bob : {X Y : Type} → (Y → Bool) → TextbookProtocol X Y → TextbookProtocol X Y → TextbookProtocol X Y
+@[expose] def TextbookProtocol.depth : {X Y : Type} → TextbookProtocol X Y → ℕ :=
+fun {X Y : Type} (x : TextbookProtocol X Y) => TextbookProtocol.brecOn x TextbookProtocol.depth._f
+@[expose] def TextbookProtocol.eval : {X Y : Type} → TextbookProtocol X Y → X → Y → Bool :=
+fun {X Y : Type} (x : TextbookProtocol X Y) (x_1 : X) (x_2 : Y) =>
+  TextbookProtocol.brecOn (motive := fun (x : TextbookProtocol X Y) => X → Y → Bool) x TextbookProtocol.eval._f x_1 x_2
+@TextbookProtocol.depth.eq_1 : ∀ {X Y : Type} (b : Bool), (TextbookProtocol.output b).depth = 0
+@TextbookProtocol.depth.eq_2 : ∀ {X Y : Type} (q : X → Bool) (l r : TextbookProtocol X Y),
+  (TextbookProtocol.alice q l r).depth = max l.depth r.depth + 1
+@TextbookProtocol.depth.eq_3 : ∀ {X Y : Type} (q : Y → Bool) (l r : TextbookProtocol X Y),
+  (TextbookProtocol.bob q l r).depth = max l.depth r.depth + 1
+@TextbookProtocol.eval.eq_1 : ∀ {X Y : Type} (x : X) (x_1 : Y) (b : Bool), (TextbookProtocol.output b).eval x x_1 = b
+@TextbookProtocol.eval.eq_2 : ∀ {X Y : Type} (x : X) (x_1 : Y) (q : X → Bool) (l r : TextbookProtocol X Y),
+  (TextbookProtocol.alice q l r).eval x x_1 = if q x = true then r.eval x x_1 else l.eval x x_1
+@TextbookProtocol.eval.eq_3 : ∀ {X Y : Type} (x : X) (x_1 : Y) (q : Y → Bool) (l r : TextbookProtocol X Y),
+  (TextbookProtocol.bob q l r).eval x x_1 = if q x_1 = true then r.eval x x_1 else l.eval x x_1
+textbook_stretched_exp_log_rank : ∃ (C : ℝ) (c : ℝ),
+  0 < C ∧
+    0 < c ∧
+      c < 1 ∧
+        ∀ {X Y : Type} [Fintype X] [inst : Fintype Y] (M : Matrix X Y ℝ),
+          (∀ (x : X) (y : Y), M x y = 0 ∨ M x y = 1) →
+            ∃ (t : TextbookProtocol X Y),
+              (∀ (x : X) (y : Y), (if t.eval x y = true then 1 else 0) = M x y) ∧
+                ↑t.depth ≤ Real.exp (C * Real.log (2 + ↑M.rank) ^ (1 - c))
+'textbook_stretched_exp_log_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+textbook_coloring : ∃ (C : ℝ) (c : ℝ),
+  0 < C ∧
+    0 < c ∧
+      c < 1 ∧
+        ∀ {V : Type} [inst : Fintype V] (A : Matrix V V ℝ),
+          (∀ (x y : V), A x y = 0 ∨ A x y = 1) →
+            (∀ (x : V), A x x = 0) →
+              ∃ (n : ℕ),
+                ↑n ≤ Real.exp (C * Real.log (2 + ↑A.rank) ^ (1 - c)) ∧
+                  ∃ (color : V → Fin (2 ^ n)), ∀ (x y : V), A x y = 1 → color x ≠ color y
+'textbook_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[expose] def LogRank.sign : Bool → ℝ :=
+fun (b : Bool) => if b = true then 1 else -1
+@[expose] def LogRank.productMatrix : {G : Type} → [Group G] → (G → Bool) → Matrix G G ℝ :=
+fun {G : Type} [Group G] (f : G → Bool) => Matrix.of fun (x y : G) => LogRank.sign (f (x * y))
+LogRank.tangent_products : ∃ (C : ℝ) (c : ℝ),
+  0 < C ∧
+    0 < c ∧
+      c < 1 ∧
+        ∀ (G X Y : Type) [inst : Mul G] [inst_1 : Fintype X] [inst_2 : Fintype Y] (a : X → G) (b : Y → G)
+          (f : G → Bool),
+          have F := fun (x : X) (y : Y) => f (a x * b y);
+          have B := LogRank.tangentRate C c ↑(Matrix.of fun (x : X) (y : Y) => LogRank.sign (F x y)).rank;
+          (∃ (n : ℕ), LogRank.Protocol F n ∧ ↑n ≤ B) ∧ LogRank.JointRectangle F B
+'LogRank.tangent_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogRank.tangent_groups : ∃ (C : ℝ) (c : ℝ),
+  0 < C ∧
+    0 < c ∧
+      c < 1 ∧
+        ∀ (G : Type) [inst : Group G] [inst_1 : Fintype G] (f : G → Bool),
+          have B := LogRank.tangentRate C c ↑(LogRank.productMatrix f).rank;
+          (∃ (n : ℕ), LogRank.Protocol (fun (x y : G) => f (x * y)) n ∧ ↑n ≤ B) ∧
+            LogRank.JointRectangle (fun (x y : G) => f (x * y)) B
+'LogRank.tangent_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+LogRank.tangent_finite_outputs : ∃ (C : ℝ) (c : ℝ),
+  0 < C ∧
+    0 < c ∧
+      c < 1 ∧
+        ∀ {X Y Z : Type} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Fintype Z] [Nonempty Z] (g : Z → ℝ),
+          Function.Injective g →
+            ∀ (f : X → Y → Z),
+              have k := Fintype.card Z;
+              have r := (Matrix.of fun (x : X) (y : Y) => g (f x y)).rank;
+              have B := ↑(Nat.clog 2 k) * LogRank.tangentRate C c ↑((r + 1) ^ (k - 1));
+              (∃ (n : ℕ), LogRank.ValueProtocol f n ∧ ↑n ≤ B) ∧
+                ∀ (μ : X × Y → ℝ),
+                  (∀ (z : X × Y), 0 ≤ μ z) →
+                    ∑ z : X × Y, μ z = 1 →
+                      ∃ (S : Finset X) (T : Finset Y) (b : Z),
+                        (∀ x ∈ S, ∀ y ∈ T, f x y = b) ∧ 2 ^ (-B) ≤ ∑ z ∈ S ×ˢ T, μ z
+'LogRank.tangent_finite_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]

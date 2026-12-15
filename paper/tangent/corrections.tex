@@ -1,0 +1,125 @@
+\section{Correcting the distinguished input}\label{sec:corrections}
+
+We now convert the trace bound \eqref{eq:cuttrace} into simultaneous
+operator bounds on one large subspace of the distinguished input.
+Fix a positive level and a set of $j$ outputs as in
+Section~\ref{sec:spectra}. Write $T'=(J\otimes I_Y)T$ and undo the
+move of the distinguished input:
+\[
+ B'(e_i\otimes a)=\sqrt d\,(\langle e_i|\otimes I)T'a,\qquad
+ B'_y=B'(\,\cdot\,\otimes a_y),\qquad
+ H_y=(B'_y)^*B'_y,\quad H_0=\E_y H_y .
+\]
+We take the Gram on the actual input. Summing over its basis gives
+\begin{equation}\label{eq:marktrace}
+    \|B'\|^2=d\|\tr_{V_0} T'T'^*\|\le B b P^4,\qquad
+            d^{-1}\tr H_0=\tr J\mathcal M_Z\le S^{4j}.
+\end{equation}
+Indeed $T'T'^*\preceq P^2 J\otimes I_Y$, so \eqref{eq:cutmark}
+gives the first bound.
+
+\subsection{Concentration of the whole Gram}
+
+We claim that outside probability $\exp(-k^{1/4})$ in the anchor,
+\begin{equation}\label{eq:inputgram}
+                 \|H_y-H_0\|_F^2\le d\nu^4 .
+\end{equation}
+A net in dimension $d$ could be too large. Instead condition on
+any event of cost at most $k^{1/4}$ and denote the resulting law by
+$\pi$. For a real matrix $F$ on the anchor space put
+$L_y(F)=a_y^\top F a_y-\E a^\top F a$, centered at the original
+law. Then $\E_\pi |L_y(F)|^2\le C k^{-3/4}\|F\|^2$.
+For a contraction, take its symmetric part and integrate the tail
+bounded by $\min\{1,2\exp(k^{1/4}-ku^2)\}$.
+
+We record a matrix estimate for independent uniform signs $\eta_i$
+and real $N$ by $N$ matrices $F_i$:
+\begin{equation}\label{eq:series}
+ \E\Big\|\sum_i \eta_i F_i\Big\|^2\le
+    C\log(2N)\max\Big\{\Big\|\sum_i F_i F_i^*\Big\|,
+                                    \Big\|\sum_i F_i^*F_i\Big\|\Big\}.
+\end{equation}
+Pass to symmetric dilations $A_i$ with off-diagonal blocks $F_i,F_i^*$.
+For $X=\sum_i\eta_i A_i$ and $l\ge1$,
+\[
+   \E\tr X^{2l}\le
+             (2l-1)\Big\|\sum_i A_i^2\Big\|\,\E\tr X^{2l-2}.
+\]
+Indeed, in $\E\eta_i\tr A_i X^{2l-1}$ condition on all signs but
+the $i$th and denote the two values by $X_+,X_-$. Expanding the
+difference of powers gives a sum of
+$\tr A_i X_+^h A_i X_-^{2l-2-h}$ for $0\le h\le2l-2$.
+In the two eigenbases each product of eigenvalue powers is weighted
+by a squared matrix entry of $A_i$. For $l>1$ bound the product by
+the weighted arithmetic mean of the corresponding absolute powers
+of degree $2l-2$. Summing over $h$ gives equal total weight to
+the two matrices, yielding $(2l-1)\E\tr A_i^2 X^{2l-2}$ after
+averaging. The case $l=1$ is equality before taking the norm.
+Iterate and take $l=\lceil\log(2N)\rceil$ to get \eqref{eq:series}.
+
+Use the $d$ by $d$ array of blocks $F_{ir}$ of $F=(B')^*B'$.
+Both sums of block squares in \eqref{eq:series} are bounded by
+$d\|F\|^2 I$ by summing diagonal blocks of $F^*F$ and $FF^*$.
+Independently randomizing all entries of the array gives
+\[
+ \begin{aligned}
+   \E_\pi\|H_y-H_0\|_F^2
+       &=\sum_{i,r}\E_\pi |L_y(F_{ir})|^2
+          =\E_\eta\E_\pi\Big|L_y\Big(\sum_{i,r}\eta_{ir}F_{ir}\Big)\Big|^2\\
+       &\le C k^{-3/4}d\log(2d^{m-1})\|F\|^2 < d\nu^4 .
+ \end{aligned}
+\]
+The last inequality uses \eqref{eq:marktrace} and moderation of
+$\log(2d^{m-1})$ and $\nu^{-1}$. Conditioning on a violation proves
+\eqref{eq:inputgram}.
+
+\subsection{One projection for all levels and cuts}
+
+Let $G$ project onto the orthogonal complement of the span of all
+eigenspaces of $H_0$ with eigenvalues greater than $S^{10j}$, over
+all positive levels and all allowed cuts. Then
+\begin{equation}\label{eq:markcap}
+ \frac{\rank(I-G)}d\le L_*\sum_{j\ge1}m^j S^{-6j}\le S^{-4},
+ \quad
+ GH_0G\preceq S^{10j}I,\quad
+               (\log P)\tr\Sigma(I-G)\le1 .
+\end{equation}
+These follow from \eqref{eq:marktrace}, $m\le S$,
+$\Sigma\preceq2I/d$ and the bounds following \eqref{eq:rough}.
+This is the projection used in \eqref{eq:double}.
+
+For the rest of the inverse proof put $F=A_\ell(G\,\cdot\,\otimes a_y)$
+at a fixed level and anchor. We have $\|F\|\le P$. Except for a set of
+anchors of probability at most $\exp(-k^{1/10})$, the following two
+properties hold at every positive level and cut.
+\begin{enumerate}
+\item For any choice of one free slot and any complex unit tensor
+on the rest, the contraction of $Fv$ leaving this slot free has
+expected squared norm at most $18$ over the independent label of $v$.
+Indeed $\Sigma\preceq2I/d$ bounds this mean by twice the squared
+norm of the corresponding contraction of $Ta_y$, hence by $18$
+using \eqref{eq:oneslot}. Complexification preserves singular values.
+\item Write $F_z$ for contraction of $F$ against any complex unit
+tensor $z$ on the complementary outputs of a cut with $j$ free slots.
+There is a map $B_z$ on the same spaces such that
+\begin{equation}\label{eq:cutapprox}
+              \|B_z\|\le S^{10j},\qquad
+                    d^{-1/2}\|F_z-B_z\|_F\le3\nu .
+\end{equation}
+\end{enumerate}
+To prove the second property, \eqref{eq:inputgram} implies
+$\|H_y-H_0\|_*\le d\nu^2$. The Gram of $B'_yG$ is therefore bounded
+by $S^{10j}I$ plus a positive matrix of trace at most $d\nu^2$.
+Clip its singular values at $S^{5j}$. This costs at most $\sqrt d\,\nu$
+in Frobenius norm, by $(t-c)_+^2\le(t^2-c^2)_+$ and tracing the
+Gram on the subspace above $c^2$. Contract the clipped map against
+$z$ to obtain $B_z$. Before clipping the difference from $F_z$
+comes from the two parts $I-H'$ and $H'-J$ discarded in
+Section~\ref{sec:spectra}. In the vectorization divided by $\sqrt d$,
+each has norm at most $\nu$ after contraction against $z$, by the
+norm and Schmidt bounds there. Multiplication by $G$ on the input
+acts by its transpose on the mark and preserves these bounds.
+This proves \eqref{eq:cutapprox} simultaneously for all $z$,
+including the empty contraction when $j=m$. The stated exceptional
+probability follows by summing over at most
+$L_*\sum_{1\le j\le 2p}m^j$ choices.

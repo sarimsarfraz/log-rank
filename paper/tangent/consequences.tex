@@ -1,0 +1,133 @@
+\section{Immediate consequences}\label{sec:corollaries}
+
+In this section $B=\rateB$ is the increasing function in
+Theorem~\ref{th:main}. We keep its constants until an explicit
+change is indicated.
+
+\subsection{Coloring by the diagonal transcript}
+
+\begin{cor}\label{cor:graph}
+If $G$ is a finite simple graph and its zero-one adjacency matrix $A$
+has real rank $r$, then
+\[
+                       \chi(G)\le 2^{B(r)}.
+\]
+In particular, $\log_2\chi(G)=o(r^\varepsilon)$ for every fixed
+$\varepsilon>0$ as $r\to\infty$.
+\end{cor}
+
+\begin{proof}
+Choose a tree of depth $d\le B(r)$ for $A$. Color $v$ by the leaf
+reached on $(v,v)$. Every such leaf has label zero. If $u$ and $v$
+have the same color, the rectangle of that leaf contains $(u,v)$,
+so $A_{uv}=0$. This is a proper coloring with at most $2^d$ colors.
+The asymptotic assertion follows by taking logarithms and using
+$\log B(r)=o(\log r)$.
+\end{proof}
+
+This argument also separates the ends of each arc in a loopless
+directed graph. It addresses the rank versus coloring problem
+\cite{KL,K} through the communication question of \cite{LS}.
+For comparison, an estimate $\DD(A)=O(r^\alpha\log^b r)$ with
+$\alpha>0$ would put a fixed positive power of $r$ in the exponent of
+the color bound. Here that exponent is smaller than every such power.
+The number of distinct neighborhoods is a different parameter.
+The sharp order $2^{r/2}$ for its maximum \cite{KL} is compatible
+with this conclusion.
+
+\subsection{Exact quantum communication}
+
+\begin{cor}\label{cor:quantum}
+Let $q=Q_E(f)$ be the exact qubit communication cost of a finite
+total Boolean function. There is an absolute $C'>0$ such that for
+$q\ge1$,
+\[
+                    \DD(f)\le \exp(C' q^{1-c}).
+\]
+When $q=0$, two classical bits suffice.
+\end{cor}
+
+\begin{proof}
+We give the rank argument to specify the model and the factor two
+in the exponent \cite[Theorem~2]{BdW}. Use the standard two-party
+protocol with a fixed sequence of qubit transmissions and a designated
+output register. The private workspaces may include a fixed shared
+pure state of finite Schmidt rank $s\ge1$. Without prior entanglement
+take $s=1$. Keep copies of the inputs and purify local operations,
+retaining their environments. Exactness means that on each basis
+input the output register has a definite bit. Copy it to a fresh
+qubit on the output side and run the protocol backwards. This
+restores all work registers, including the shared state, at total
+communication cost $2q$.
+
+Start the input registers in local uniform superpositions, assuming
+the two input sets are nonempty. Local operations cannot increase
+Schmidt rank. Moving a qubit can increase it by at most a factor two,
+as is seen by expanding the moving factor in a basis in each product
+summand. Hence the final rank is at most $s\,2^{2q}$. Projecting the
+copied bit onto one is local. Up to a nonzero scalar the projected
+state is the tensor product of the original shared state and
+\[
+                         \sum_{x,y} f(x,y)|x\rangle |y\rangle .
+\]
+Its Schmidt rank is $s\,\rank_{\R} M_f$, where $M_f$ is the zero-one
+matrix of $f$. Indeed Schmidt rank is coefficient-matrix rank, ranks
+multiply under tensor products, and real matrices have the same rank
+over $\R$ and $\CC$. The zero vector has rank zero. Cancelling $s$
+gives $\rank_{\R}M_f\le 2^{2q}$.
+
+For $q\ge1$, $\log(2+2^{2q})\le3q\log 2$. Apply
+Theorem~\ref{th:main} with $C'=C(3\log 2)^{1-c}$.
+When $q=0$, rank is at most one and two classical bits suffice.
+Empty input sets cost zero.
+\end{proof}
+
+\subsection{Products and finite output sets}
+
+\begin{cor}\label{cor:products}
+Let $G$ be any set with a binary operation and let
+$a:X\to G$, $b:Y\to G$, $h:G\to\bits$, with $X,Y$ finite.
+For $f(x,y)=h(a(x)b(y))$ and any injective $g:\bits\to\R$,
+the bound $B(r)$ and the joint-law rectangle conclusion hold with
+$r=\rank_{\R}(g(f(x,y)))_{x,y}$. In particular they hold for a
+Boolean function of the product of two elements of any finite group.
+\end{cor}
+
+\begin{proof}
+Apply Theorem~\ref{th:main} to the displayed function. The group case
+takes $X=Y=G$ and both maps equal to the identity. Neither associativity
+nor injectivity of the private input maps enters the argument.
+\end{proof}
+
+\begin{cor}[Finite alphabets]\label{cor:alphabet}
+Suppose $F:X\times Y\to\mathcal A$, where $|\mathcal A|=k\ge1$.
+Encode the letters by any injection $\lambda:\mathcal A\to\R$ and
+write $r=\rank_{\R}(\lambda(F(x,y)))_{x,y}$. Then
+\[
+        \DD(F)\le \lceil\log_2 k\rceil\,
+                          B\big((1+r)^{k-1}\big).
+\]
+One transcript partition witnesses the corresponding rectangle
+bound for every joint law. For fixed $k$ the communication bound is at most
+$\exp(C_k(\log(2+r))^{1-c})$ with the same $c$.
+\end{cor}
+
+\begin{proof}
+One letter requires no communication. Otherwise encode the letters
+by distinct strings of length $b=\lceil\log_2 k\rceil$. On the $k$
+distinct real values of $\lambda$, each bit is the restriction of a
+polynomial of degree at most $k-1$, by Lagrange interpolation. If
+$M=\sum_{i=1}^r u_i v_i^\top$, then the entrywise $j$th power of
+$M$ is a sum of at most $r^j$ rank-one terms for $j\ge1$, by expanding
+products. The constant term has rank at most one. Thus the rank of
+each bit matrix is at most $1+\sum_{j=1}^{k-1}r^j\le(1+r)^{k-1}$.
+Run the $b$ binary protocols successively and decode at their common
+leaf. The heaviest leaf gives the rectangle. Finally,
+$\log(2+(1+r)^{k-1})\le k\log(2+r)$, and the fixed prefactor can
+be absorbed since $\log(2+r)\ge\log2$.
+\end{proof}
+
+Uniformity in the two values of a Boolean encoding is essential to
+distinguish from uniformity in $k$. A single nonzero column with $k$
+distinct entries has rank one and requires at least $k$ public leaf
+labels, hence at least $\lceil\log_2 k\rceil$ bits.

@@ -1,0 +1,202 @@
+\section{Blocks of tangent steps at bounded degree}\label{sec:blocks}
+
+We return to the second alternative of Section~\ref{sec:bal}. The sign matrix has rank at most $R\le K^D$ with $D\ge2$ integral. We will exclude this alternative when $\log K\ge(CD)^C$ for a sufficiently large absolute $C$. The exponent will be chosen at the end.
+
+\subsection{Fixed data and the coefficient invariant}
+
+Keep $e=1/500$ and put
+\[
+        n=2000(D+1),\qquad D_0=20(D+1),\qquad
+                                  A_0=D_0+\log(2+\log K) .
+\]
+In these last sections \emph{small factors} have log at most a fixed polynomial in $A_0$, independent of the large exponents in the choices
+\begin{equation}\label{eq:endthreshold}
+       \log m_0\ge A_0^{C_0},\qquad
+                                      \log K\ge A_0^{C_1}.
+\end{equation}
+Take $C_0$ sufficiently large. In Section~\ref{sec:conclusion} we
+choose $m_0$ so that $\log m_0$ is also bounded above by a fixed
+polynomial in $A_0$, then choose $C_1$ last. Moderate factors have
+log bounded by a fixed polynomial in $A_0+\log m_0$. We use rate
+gaps $\sigma$ with $1/\sigma$ polynomial in $A_0$. This ensures that
+moderate factors times $K^{-c\sigma}$ are negligible compared to every
+required inverse moderate accuracy for any fixed $c>0$, upon enlarging
+$C_1$.
+
+Regularize $s/2$ on the first side of Lemma~\ref{l:balance} by
+Lemma~\ref{l:reg}, at rate $1/8$ and cost at most $K^{1/4}$. Fix the
+resulting law $\mu$ for the rest of the argument, and set
+$\Theta=\E_\mu ss^\top$. Keep the original vectors. Thus
+$\tr\Theta\le4$, and $\Theta$ can be singular. For any further
+change of the second law from $q'$ of total cost at most
+$b=K^{1/4}$, write $\Xi=\E_\nu tt^\top$. Equation~\eqref{eq:match}
+gives $\|\Theta-\Xi\|_*\le16/b$. The sign identity gives
+$\tr(\Theta\Xi)=L_{\rm sign}^{-2}$, where $L_{\rm sign}$ is the
+factorization scalar of Lemma~\ref{l:balance}. Consequently
+\[
+    \|\Theta\|_F^2\le L_{\rm sign}^{-2}+\|\Theta\|\,16/b
+      \le128/b\le K^{-1/8}.
+\]
+The last inequality holds above the prescribed threshold on $\log K$.
+With $\mathsf S$ as in \eqref{asq:1}, apply \eqref{eq:rho} at rate
+$1/8$ to two copies of $s/2$, with error parameter $\eta/8$.
+Multiplying by $16$ gives \eqref{asq:1} with $M=\exp(C(D+1))$ a small factor
+independent of the requested inverse moderate $\eta$. Let $P$
+project onto the span of $s_x^{\otimes2}-\E_\mu s^{\otimes2}$
+for $x\in\supp\mu$. Then
+
+\begin{equation}\label{eq:fixedproj}
+                    P t_y^{\otimes2}=0\quad(y\in\supp q'),
+          \qquad \|\mathsf S(I-P)\|_F\le\|\Theta\|_F .
+\end{equation}
+Indeed the squared cross pairing is constant, and the component of $s_x^{\otimes2}$ on the perpendicular complement equals that of its mean, the vectorization of $\Theta$.
+
+From now on $x$ indexes the evolving second law. Start with $X_x=t_x^\top$ in grade zero. We will use arrays of coefficients through grade $n$ as in Section~\ref{sec:algebra}, with real coefficients in orthonormal holomorphic Gaussian monomials. Let
+\[
+   B(X)=Q(X)P,\qquad
+         V=\operatorname{stack}_x\sqrt{\nu_x} X_x,\qquad
+                                     L=\|V\sqrt\Theta\|_* .
+\]
+Initially $B(X_x)=0$ pointwise and $L\ge l=1/2$, including after the
+first regularization on this side. In fact $V^\top V=\Xi$. By polar
+decomposition $L=\|\sqrt\Xi\sqrt\Theta\|_*$. Replace both square
+roots by $\sqrt{\Theta_0}$, using \eqref{eq:match}, \eqref{eq:sqrt}
+and Schatten Cauchy--Schwarz. The total change is at most
+$(2+1)\sqrt{8/b}$, which is at most $1/2$ for large $K$, and
+$\|\Theta_0\|_*=1$.
+
+At every block start we maintain
+\begin{equation}\label{eq:invariant}
+       L\ge l,\qquad \|X_x\|_F\le H,\qquad \|B(X_x)\|_F\le\zeta .
+\end{equation}
+We choose $H$ a small factor in advance and then $\zeta,\eta$ sufficiently small with inverse small factors. Indeed \eqref{eq:fixedproj} yields
+\[
+          \|\E Q(X_x)\mathsf S^\top\|_*
+                     \le9\zeta+c_n H^2 K^{-1/16}
+\]
+by inserting $P+(I-P)$, since $\|\mathsf S\|_F\le4\le9$,
+$\|Q(X_x)\|_F\le c_n H^2$ and \eqref{eq:fixedproj} controls
+the other factor. This gives \eqref{eq:qtiny}. In particular \eqref{eq:largevariation} holds with $1/\delta$ a small factor independent of $H,\zeta,\eta$. Choose the metric of Lemma~\ref{l:metric} and form $Y,\Omega$ as in \eqref{eq:weightedfield}. All these data are computed on the block-start law.
+
+\subsection{One common test}
+
+At the start of a block the direct sum of the current coefficient fields, divided by $H$, has scalar and linear concentration at a rate $a\in[0.12,0.20]$. All fields are stored in fixed subspaces, whose dimensions are checked below. The metric bound \eqref{eq:metric} shows $Y$ is a fixed linear image with moderate coefficient norm. We can identify its range isometrically with a space of dimension at most that of the original array. Subsequent calculations of physical marginals lift it back by the same isometry.
+
+Restrict to $\|Y_x\|_F\le2$. Since $\E\|Y_x\|_F^2\le1$, this
+costs at most one. The discarded probability is in fact at most
+$\exp(-K^{a-\sigma})$ by concentration on the normalized array:
+the squared norm has test norm at most $(8H)^2$ there. The bound
+$\|Y_x\|_F\le8H$ before restriction ensures that the variance in
+\eqref{eq:varweighted} stays above $8\delta^2$, by bounding the
+change of the first two moments. Thus $y=Y/2$ has variance at
+least $\delta^2$ and scalar and linear rate $a-\sigma$ by rescaling
+and recentering. Apply Proposition~\ref{p:search} with $D_0$,
+initial rate $a-\sigma$ and variance parameter $\delta$. Its size
+parameter
+\[
+                  A_1=D_0+\log(2+\log K)+\log(2/\delta)
+\]
+is polynomial in $A_0$. Lift the test $Z^0$ back to the physical
+coefficient coordinates by the same isometry. Its pairing against
+$WY$ is at least $2g$ on every trial law, because $W$ commutes
+with fixed linear operations.
+
+Choose a common exponent $B$ for the bounds on the naming constant,
+the degree and the reciprocal gain in Proposition~\ref{p:search}.
+Write $g=\exp(-A_1^B)$ and set $w=g/8$. With $G_0$ from
+Proposition~\ref{p:grow} at exponent $5D_0$ and rate $e$, put
+\[
+ R_0=(16G_0/w)^2,\qquad
+ G=\big(10^6(n+1)(2+D_0)^B G_0/w\big)^8,\qquad Z=Z^0 C'
+\]
+using \eqref{eq:clipseed} on the law of test preparation. At each
+trial take a new program containing the additional fields specified
+below. Impose the three scalar conditions of \eqref{eq:tanhyp}
+jointly at cost $K^{2e}$, as in Proposition~\ref{p:search}.
+We obtain
+\begin{equation}\label{eq:trialgain}
+             \E\langle Z,WY\rangle\ge3w,\qquad \|WY\|_2\le3G_0.
+\end{equation}
+To justify this, the physical second moment of $Y$ remains dominated by $\Omega$ up to negligible positive trace error by the scalar stability of the block-start array under total cost at most $K^{a-\sigma}$, and the fixed moderate linear image. Use duality on the array moment, then take the partial trace. Take the positive trace error at most $1/(R_0 G^2)$ and the
+growth tolerance at most $w/8$. The change under clipping costs
+at most $w/2$ by the estimate after \eqref{eq:clipseed}, applied
+to the named field $Y/2$. The contraction on the physical coordinates may be applied after the isometric embedding, using its range of dimension no larger than that of the named space. The growth bound gives the second estimate. The same stability argument applied to $Z^0$ at its preparation law gives on the final law of the block
+\[
+      \E Z^\top Z\preceq R_0\Omega+\Delta_Z,\qquad
+                   \Delta_Z\succeq0,\quad\tr\Delta_Z\le 1/(R_0G^2).
+\]
+Here the end law includes regularization for the next block. The cost budgets will be checked in Section~\ref{sec:conclusion}.
+
+\subsection{Spaces for successive grades}
+
+Use $B_*$ blocks with $T$ trials each, squared step size $s_0=h/T\le1$, with $h\ge1$. The number $B_*$ is polynomial in $A_0$, $h$ small and $T$ moderate. A fresh independent vector of Gaussian variables, indexed by the mark, is introduced at every trial. Write $X_j$ for the grade $j$ array, $B_k$ for the grade $k$ of $B(X)$. Use deterministic running bounds
+\[
+      \|X_j\|_F^2\le a_j,\qquad \|B_k\|_F^2\le b_k,\qquad
+                   0\le j\le n,\quad 0\le k\le2n
+\]
+starting with $a_0=4$ and all other bounds zero. Negative grades have zero bound. We ensure $\sum a_j\le H^2$ by the choice below.
+
+Each $X_j$ takes values in a fixed subspace $E_j$ of the grade $j$ coefficient space, including the physical index. We maintain
+\begin{equation}\label{eq:gradedim}
+                         \dim E_j\le K^{D+1-je/2}.
+\end{equation}
+At each trial take as additional names all $X_j/\sqrt{a_j}$ and $B_k/\sqrt{b_k}$ with nonzero denominators, and $Y/2$ of the beginning of this block. Use isometric coordinates. The dimensions are at most $K^{D_0}$. In fact $B_k$ lies in a sum of images of $E_i\otimes E_j$ by fixed multiplication followed by $P$, and the array itself is in the direct sum of the $E_j$. The count of extra fields is at most $3n+3$, allowed by Proposition~\ref{p:search}. Fixed linear maps back to full coefficient spaces commute with $W$. In particular we can apply \eqref{eq:productrule} in $E_i\otimes E_j$ before the fixed multiplication.
+
+On the current trial law write $D_x=(WY)_x$ for the original $Y$ of the block, and $R_j=W X_j$. Let $R_j'$ be the projection of $R_j$ to a subspace of the mark space tensored with $E_j$ given by \eqref{eq:compress}, at a specified inverse moderate absolute $L^2$ tolerance. It has dimension at most
+\[
+                          C_* \dim E_j/d'
+\]
+with moderate $C_*$, absorbing $H$ into the tolerance. In fact
+Proposition~\ref{p:search} ensures a lower bound on the returned
+precision $\epsilon'$. Thus $\log(1/\epsilon')$ and the logarithm
+of the rank factor in \eqref{eq:compress} stay polynomial in the
+size parameters of the trial. For a zero bound use the zero space. We will append only this space to grade $j+1$, multiplying by the fresh linear monomials, an isometric embedding. Thus the sum of the dimensions appended to grade $j+1$ over the entire construction is at most
+\[
+         B_* T C_* K^{D+1-je/2-e}\le K^{D+1-(j+1)e/2}
+\]
+for a uniform upper bound on $C_*$, since $d'\ge K^e$ and $B_*TC_*\le K^{e/2}$. This proves \eqref{eq:gradedim} inductively from grade zero, also at every prefix. As $D+1-ne/2<0$, grade $n$ itself is zero and there is no contribution beyond the available grades. No bound on the ambient number of monomials is needed.
+
+\subsection{Simultaneous pointwise estimates}
+
+For any required inverse moderate $\epsilon_1>0$ we can keep a restriction on which, simultaneously,
+\begin{equation}\label{eq:trialpoint}
+ \begin{aligned}
+       &\langle Z_x,D_x\rangle\ge w,\qquad \|D_x\|\le G,\\
+       &\|R'_j\|\le\|R_j\|\le G\sqrt{a_j},\quad
+          \|W B_k\|\le G\sqrt{b_k},\quad \|R'_j-R_j\|\le\epsilon_1,\\
+       &\|W(X_i\otimes X_j)-(R_i\otimes X_j+X_i\otimes R_j)\|
+                                  \le G m^{-0.225}\sqrt{a_i a_j} .
+ \end{aligned}
+\end{equation}
+Norms on arrays here are Hilbert norms. The constant $G$ is a small factor independent of $H$ and of all tolerances. Use \eqref{eq:growth}, \eqref{eq:productrule} and \eqref{eq:compress} on the normalized fields with additional error below $m^{-0.225}$ or smaller as needed. Zero bounds are automatic. Make the union of all norm failures have probability at most $(w/(6G_0))^2$ by the squared Markov inequality on the $O((n+1)^2)$ estimates. For example take the trial accuracy at most
+$\min\{m^{-0.225},\epsilon_1/(GH),w/8\}$. After normalization,
+the growth estimates have root mean square at most $2G_0$,
+the product errors at most $2G_0(2+D_0)^{2B}m^{-0.225}$,
+and the unnormalized projection errors at most $\epsilon_1/G$.
+Thus the stated $G$ suffices by summing the squared bounds over
+at most $20(n+1)^2$ conditions. By \eqref{eq:trialgain} and $\|Z_x\|\le1$ the lost pairing is at most $w/2$. The remaining event with pairing at least $w$ has probability at least $(w/(3G_0))^2$ by Cauchy--Schwarz and \eqref{eq:trialgain}. Thus we can charge at most $2\log(10^4 G/w)$ for the restriction. All estimates for these fields computed on this trial persist pointwise on every subsequent support.
+
+\subsection{The coefficient step}
+
+Let $\iota$ multiply by the new linear monomials and contract the mark index. Set
+\[
+                X^+=X+\sqrt{s_0}\sum_j\iota R'_j .
+\]
+The coefficients remain real and fresh degree zero is retained exactly. Orthogonality and \eqref{eq:trialpoint} give the update of the deterministic bounds
+\begin{equation}\label{eq:coefupdate}
+                            a_j^+=a_j+s_0 G^2 a_{j-1}.
+\end{equation}
+
+For the new $B_k^+$ the sectors of fresh degrees zero, one and two are orthogonal. The zero sector is exactly $B_k$. Before the factor $\sqrt{s_0}$ the degree-one sector differs from $\iota W B_{k-1}$ by norm at most
+\[
+                        C_2 H^2(m^{-0.225}+\epsilon_1),
+\]
+where $C_2$ is polynomial in $c_n,n,G$. Indeed expand $B_{k-1}$ as a sum of the products for $i+j=k-1$, followed by $P$. Apply the last line of \eqref{eq:trialpoint} to each pair and commute the fixed multiplication and $P$ through $W$. Replacing $R_i,R_j$ by their projections in the two linear terms costs at most $c_n\epsilon_1(\sqrt{a_i}+\sqrt{a_j})$ for that pair. Multiplication by a fresh monomial attached to one factor commutes with taking its product with an old polynomial. For fresh degree two before the factor $s_0$, the norm is at most $c_n G^2 H^2$ by the multiplication bound on the array $\sum\iota R_j'$. Consequently we can use the deterministic update
+\begin{equation}\label{eq:badupdate}
+ b_k^+=b_k+s_0 C_3 b_{k-1}
+        +s_0 C_3 H^4(m_0^{-0.4}+\epsilon_1^2+s_0)
+\end{equation}
+with $C_3=(100(n+1)2^nG)^{20}$. Indeed the first-order
+error has $C_2\le 4(n+1)c_n(G+1)$ by summing the pairwise
+bounds, and squaring uses $(a+b)^2\le2a^2+2b^2$ and
+$m^{-0.45}\le m_0^{-0.4}$. In particular the coefficient of the old bound at the same grade is exactly one.

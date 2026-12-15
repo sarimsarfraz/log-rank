@@ -1,0 +1,134 @@
+\section{Fixing one input to a bilinear map}\label{sec:transfer}
+
+We next need a comparison in which the output threshold is
+\emph{linear} in the original signal. Here both input spaces have
+dimension at most $K^D$. Tensor products carry the Hilbert norm.
+The coefficient norm of a bilinear map $C$ is its operator norm
+on the tensor product, and $C(v,y)$ abbreviates $C(v\otimes y)$.
+
+\begin{theorem}\label{th:transfer}
+Let $C:V\otimes T\to W$ be a real linear map of norm at most $R$, with each space of dimension at most $K^D$. Let $K\ge2$, $R\ge4$, $D\ge1$ and $0<\tau,e\le1$. Let $v_x\in V$ and $y_x\in T$ have norm at most one, with
+$\|C(v_x,y_x)\|\ge\tau$ on the support of a finite law. There exists
+a fixed real $y$ of norm at most one such that
+\begin{equation}\label{eq:linear}
+         \Pr\{\|C(v_x,y)\|>d\}>\exp(-K^{e/3}),\qquad
+               d=\tau\exp(-C_*(D+1)/e)
+\end{equation}
+with $C_*$ absolute. It suffices that $\log K$ exceed a sufficiently large polynomial in $D+1/e+\log(2R/\tau)$.
+\end{theorem}
+
+\hdr{Selecting real inputs}
+All data and choices in this section are real. The sole use of
+complexification in Section~\ref{sec:division} will be an estimate
+of the norm of a symmetric tensor. In particular the same real
+input will be used on the entire success event.
+
+Take $f=e/8$, $A_0=2\cdot10^6(D+1)/f$, $\lambda=\exp(-10^{60}(A_0+1))$. It suffices to prove the assertion with $d=\lambda\tau/4$,
+since $-\log(\lambda/4)\le C_*(D+1)/e$. Suppose it fails, so every
+fixed vector in the second unit ball has success probability at most
+$\exp(-K^{e/3})$. Throughout this and the next section call a bound \emph{small} if it is at most a fixed polynomial in
+\[
+                           R/d+D+1/e+\log(2K).
+\]
+Every such bound used below is at most $K^{f/1000}$ by the threshold hypothesis. Only a fixed number of polynomial dependences are composed.
+We shall replace the successful pair at each label by a list of pairs.
+The list will have an almost maximal pairing with a given linear
+functional. More importantly, a single norm on the list space will
+bound that functional on every admissible pair.
+
+\subsection{The inputs required for division}
+
+We construct, on a restriction of the law, a map $C_s$ of small norm on two new spaces of dimensions at most $K^{D+2}$. There will be unit $X$, a vector $Y$ in a norm ball
+\[
+             N(Y)=\max\big(\|Y\|,\max_l\|B_l Y\|\big)\le1 ,
+\]
+and a unit vector $W_x$ in the output. The log number of tests $B_l$ and their norms are small. With $h=h(x)\ge\tau$ put $Z=C_s^*W_x/h$. The required bounds are
+\begin{equation}\label{eq:caps}
+ \begin{aligned}
+           c_0&=\langle X\otimes Y,Z\rangle\in[2/3,1],\\
+           \sup_{\|u\|\le1,\,N(t)\le1}|\langle u\otimes t,Z\rangle|&\le1 .
+ \end{aligned}
+\end{equation}
+For \emph{independent} draws of the two inputs we require
+\begin{equation}\label{eq:independent}
+          \Pr\{\|C_s(X,Y)\|>\lambda\tau\}\le\exp(-K^f).
+\end{equation}
+The point of changing the signals is to make the second line of \eqref{eq:caps} available without a cost depending on $R$ in the conclusion.
+
+\subsection{A distribution of near maximizers}
+
+Choose the original $W_x$ so that $\langle v_x\otimes y_x,C^*W_x\rangle\ge\tau$. For a vector $w$ write $Z_w:V\to T$ for the linear map given by
+$\langle y,Z_w p\rangle=\langle w,C(p,y)\rangle$.
+Then $\|Z_w\|_F\le R$ for unit $w$. Maintain a growing finite list $\mathcal D$ of unit vectors of $T$, initially empty, and use
+\[
+ L(p)=\max\big(\|p\|,\max_{y\in\mathcal D}\|C(p,y)\|/d\big),\qquad
+                          h(x)=\sup_{L(p)\le1}\|Z_{W_x}p\|.
+\]
+Upon adding a list discard the exceptions to $L(v_x)\le1$. By the assumed failure, any new fixed list of small log length has total exceptional probability at most $\exp(-K^{e/3}/2)$ under the original law. We check the accumulated cost below. Thus $\tau\le h(x)\le R$ on the current support.
+
+At a label $x$ take the right singular space of $Z_{W_x}$ for singular values at least $\tau/1000$, with projection $J$, and a net of mesh $\tau/(1000R)$ in its unit ball. Its dimension is at most $(1000R/\tau)^2$, so by the elementary volume bound the log size is at most a common small $L_0$. Keep these centers $c_i$ fixed throughout the updates at this label. Take $p_i$ of least Hilbert norm satisfying
+\[
+                     L(p_i)\le1,\qquad
+                  \|Jp_i-c_i\|\le\tau/(1000R).
+\]
+Omit infeasible centers. With $H_i=\|Z_{W_x}c_i\|$, every feasible center has
+$|\|Z_{W_x}p_i\|-H_i|\le2\tau/1000$, and a feasible center has $H_i\ge h(x)-2\tau/1000$ by using a maximizer.
+
+Set $B=100R^2/d^2$, $A=100(L_0+B+\log(100R/\tau))/\tau$ and use probabilities
+\[
+     \alpha_i=\frac{\exp(AH_i-B\|p_i\|^2)}{S},\qquad
+               S=\sum_{\text{feasible }i}\exp(AH_i-B\|p_i\|^2).
+\]
+We have $-B\le\log S\le L_0+AR$. Centers more than $\tau/20$ below the best feasible $H_i$ have total probability at most $\exp(L_0+B-A\tau/20)$. Consequently $\sum_i\alpha_i\|Z_{W_x}p_i\|\ge h(x)-\tau/4$.
+
+\subsection{Stacking and updating}
+
+Choose $s$ independent draws $p_l'$ from this discrete distribution. Choose one integer
+$s\ge 10(R^4/d^4+144 R^2/\tau^2)$, rounding the right side up.
+We can fix realizations separately at every label with
+\begin{equation}\label{eq:stackselect}
+ \left\|s^{-1}\sum_l P_{p_l'}-\sum_i\alpha_i P_{p_i}\right\|_F
+       \le d^2/R^2,\qquad
+               s^{-1}\sum_l\|Z_{W_x}p_l'\|\ge h(x)-\tau/3 .
+\end{equation}
+Indeed the mean squared deviations are bounded by $1/s$ and
+$R^2/s$ respectively. Markov's inequality at errors $d^2/R^2$
+and $\tau/12$ makes the two failure probabilities sum to less than one. For each $l$ choose a unit $u_l$ attaining the norm of $Z_{W_x}p_l'$ by taking its inner product with $u_l$. Set
+\[
+ \begin{aligned}
+   X&=s^{-1/2}(u_1,\ldots,u_s),\\
+   Y&=s^{-1/2}(p_1',\ldots,p_s'),\\
+   C_s(X',Y')&=\sum_l C(Y_l',X_l'),\qquad
+               N(Y')^2=\sum_l L(Y_l')^2 .
+ \end{aligned}
+\]
+In particular $N(Y)\le1$. This norm is a maximum of linear-map norms by taking one test or the identity in each slot. Its test norms are at most $R/d$ and their log count is at most $s\log(1+|\mathcal D|)$. Also $\|C_s\|\le\sqrt s R$. The requirements \eqref{eq:caps} follow from \eqref{eq:stackselect} and Cauchy--Schwarz, using $\|Z_{W_x}p\|\le h(x)L(p)$.
+
+If no fixed $X'$ in the unit ball has $\|C_s(X',Y)\|>4d$ on probability greater than $\exp(-K^f)$, then \eqref{eq:independent} follows by averaging and we stop. Otherwise restrict to this event for one such $X'$ and construct a new list. Write $q_l=X'_l/\|X'_l\|$, taking zero at zero. Let $F$ project onto the eigenspaces of $s^{-1}\sum_l P_{q_l}$ with eigenvalues greater than $d^2/R^2$. Use a $1/4$-net on the unit sphere of the range of $F$ as the new list. Its log length is small since $\rank F\le R^2/d^2$. The list depends on $X'$ alone.
+
+Indeed, on each retained label choose a unit $w$ witnessing $\|C_s(X',Y)\|>4d$. Then
+\[
+          \left(s^{-1}\sum_l|\langle q_l,Z_w p_l'\rangle|^2\right)^{1/2}>4d
+\]
+by Cauchy--Schwarz. Replacing $q_l$ by $Fq_l$ costs at most $d$ in this expression, since the squared error is at most
+\[
+      s^{-1}\sum_l\|Z_w^*(I-F)q_l\|^2\le (d^2/R^2)\|Z_w\|_F^2 .
+\]
+In particular $F$ is nonzero. Hence the empirical mean of $\|F Z_w p_l'\|^2$ exceeds $9d^2$. The first bound of \eqref{eq:stackselect} shows that $\sum_i\alpha_i\|F Z_w p_i\|^2>8d^2$, since $\|Z_w^* F Z_w\|_F\le R^2$. The new list thus has
+\[
+            \sum_i\alpha_i\max_{y\ {\rm new}}\|C(p_i,y)\|^2
+                             >(3/4)^2\,8d^2 .
+\]
+Each maximum is at most $R^2$. It follows that $\alpha_i$-mass at least $d^2/(2R^2)$ has some new test larger than $2d$.
+
+The new constraints are on the original argument $p$. Consequently,
+for each such center, after adding the list either it becomes infeasible or its squared minimum norm increases by at least $d^2/R^2$. In the feasible case the minimizer moves by at least $d/R$ by the
+norm bound on $C$. If $p_i'$ is the new minimizer, the segment from
+$p_i$ to $p_i'$ was feasible before the update. Differentiating the
+squared norm along it at $p_i$ gives
+$\langle p_i,p_i'-p_i\rangle\ge0$, which proves the increase. Its weight before normalization therefore drops by at least half, while every other weight decreases weakly. Thus $\log S$ decreases on every retained label by at least $d^2/(4R^2)$.
+
+Append the list and discard exceptions as prescribed above. Through
+$1+\lceil4(L_0+AR+B)R^2/d^2\rceil$ updates, the sum of the costs of the restrictions is at most this number times $(K^f+1)$, below $K^{e/5}$. Indeed this upper bound at each prefix lets us discard the exceptions to feasibility for cost at most one, by comparison with their original probability. But the range of $\log S$ precludes this many updates on any surviving label. Since $s$ is small and $\log(1+|\mathcal D|)$ remains small even
+after all these updates, this proves termination with the dimension,
+count and norm bounds required for \eqref{eq:caps}--\eqref{eq:independent}.

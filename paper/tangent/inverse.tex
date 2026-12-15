@@ -1,0 +1,153 @@
+\section{An inverse theorem for entropy increments}\label{sec:inverse}
+
+For a unit field $v$ write $\rho_j=\E P_{v^{\otimes j}}$, with
+$\rho_0=1$ and $\Sigma=\rho_1$. Define the deficit and its increments by
+\[
+ E(j)=jH(\Sigma)-H(\rho_j),\qquad
+ D_j=E(j)-E(j-1)=H(\Sigma)+H(\rho_{j-1})-H(\rho_j).
+\]
+Thus $D_j$ is the mutual information between one slot and the other
+$j-1$ slots, and is nondecreasing in $j$. In particular $E(j)\ge0$.
+Symmetry alone accounts for a contribution near $\log j$ for a flat
+field. Indeed the reference $\Sigma\otimes\rho_{j-1}$ assigns mass at
+most $1/j+\|\Sigma\|$ to the symmetric space. In the average over
+permutations one may first symmetrize the last $j-1$ positions, then
+interchange the first with a uniformly chosen position. Every
+nonidentity interchange contributes $\tr\Sigma^2$. Measuring this
+projection gives $D_j\ge\log j-\log(1+j\|\Sigma\|)$. We show that
+a substantial excess forces a product structure.
+
+\begin{theorem}[Inverse theorem]\label{th:inverse}
+There are absolute positive integers $p_0,p_1,p_2,p_3$ for which the
+following holds. Let $K\ge2$, $D\ge1$, $0<e\le1/10$, $U=2+D/e$.
+Suppose an integer $m_*\ge2$ satisfies
+\begin{equation}\label{eq:invrange}
+ \log m_*\ge U^{p_1}+\log(2+(D+1)\log K),\qquad
+                    \log K\ge(U\log m_*)^{p_2}.
+\end{equation}
+Put $Q=\lceil m_*^{U^{p_0}}\rceil$. Suppose $v$ is a real unit field
+in dimension $d$ with
+\[
+     K^{e/2000}\le d\le K^D,\qquad \Sigma\preceq 2I/d,
+\]
+and $v^{\otimes j}$ has scalar concentration at rate $e$ for
+$1\le j\le2Q$. If $D_{m_*}\ge1.3\log m_*$, there exist an integer
+$2\le q\le U^{p_3}$, real spaces $W_i$ of dimensions at most $d^Q$,
+and a real contraction $F:\R^d\to W_1\otimes\cdots\otimes W_q$ such that
+\begin{equation}\label{eq:invout}
+ \begin{aligned}
+   &\|\tr_{\ne i} F\Sigma F^*\|\le K^{-e/10^5}\qquad(1\le i\le q),\\
+   &\Pr\left\{\sup_{\|b_i\|\le1}
+       |\langle Fv,b_1\otimes\cdots\otimes b_q\rangle|
+             \ge m_*^{-q^{C_{\rm ar}}}\right\}\ge \exp(-K^{e/5}).
+ \end{aligned}
+\end{equation}
+Here $\tr_{\ne i}$ traces out all but slot $i$, the $b_i$ are real,
+and $C_{\rm ar}=1200$ is admissible. One may take $p_0=p_3$ and
+$p_1=p_2$.
+\end{theorem}
+
+The exponent on $m_*$ depends only on the number of factors actually
+found. A cost depending on the maximum allowed number would accumulate
+too rapidly in the search of Section~\ref{sec:search}. Also, the marginal
+conditions refer to the original law, before restriction to the event
+in \eqref{eq:invout}.
+
+\subsection{The recurrence to be proved}
+
+Set $k=K^e$, so the given scalar tests have tails $2\exp(-ku^2)$.
+Write $M=100m_*$. Take
+\[
+       A=20000,\quad J=1000(A+1),\qquad
+       i=J^t,\quad s=(3/2)^t,\quad S=M^i
+\]
+at stage $t\ge0$. These letters are local to the inverse proof.
+By Lemma~\ref{l:rel} with dimension exponent $D/e$, some
+$R_0=U^{C}$ bounds $D_m/\log S$ for every $1\le m\le S\le Q$.
+For $m\ge2$ use the other $m-1$ slots as program. For $m=1$ the
+increment is zero. Stop at the first stage $N$ with $(3/2)^N\ge32R_0$.
+Since $J<(3/2)^{50}$, every $i$ used is at most $s^{50}$ and hence
+polynomial in $U$. Choose $p_0$ large enough that $M^{J^N}\le Q$.
+
+Suppose \eqref{eq:invout} fails for every admissible map and arity.
+We will show, at each $t<N$, for $1\le m\le S$ and $n=S^a$ with
+integer $A\le a<J$, that
+\begin{equation}\label{eq:drec}
+       2D_m\le
+       \frac{E(mn)-E((m-1)n)-E(n)}n+
+                   (1+s/1000)\log S.
+\end{equation}
+The case $m=1$ is immediate. The coefficient two on the left will
+increase the slope of the deficit at each stage. The small allowance
+$s/1000$ permits a logarithmic loss in a spectral measurement and
+will pay for products with few factors.
+
+\hdr{Size convention}
+A quantity is called moderate in this proof if its logarithm is bounded
+above by a fixed polynomial in $U+\log m_*$. All exponents in such
+bounds are fixed before $p_2$ is chosen. In particular $Q$, $n$ and
+$S$ are moderate. We may bound any of the finitely many moderate
+expressions, including products of them, by $k^\gamma$ for any fixed
+$\gamma>0$ used below, by increasing $p_2$. The bound
+$\log d\le D\log K\le m_*$ will be useful separately. We may also
+make any fixed polynomial in $U$ smaller than $(\log S)^\eta$ for any
+fixed $\eta>0$ used below by increasing $p_1$. These choices are
+compatible because the largest tensor orders depend on $m_*$ through
+a fixed power with exponent polynomial in $U$.
+
+\subsection{Comparison on a strip}
+
+Fix $m\ge2$. Write $V=\R^d$, $R=\rho_m$, $\Gamma=\rho_{m-1}$.
+The first input slot is distinguished. Call the other $m-1$ slots
+the anchor and write $a_y=v_y^{\otimes(m-1)}$.
+Put $\Omega=\rho_{mn}$ and $\Xi=\rho_n\otimes\rho_{(m-1)n}$, with
+slots permuted to place a distinguished input before each anchor.
+Thus $\Omega$ is the average of $n$ copies of one common pair and
+$\Xi$ the average of $n$ copies of $v_x\otimes a_y$ for independent
+labels $x,y$. In particular $\im\Omega\subseteq\im\Xi$.
+
+Let $\mathcal A(z)$ be an entire family on the complexification of
+$V^{\otimes m}$, bounded for $0\le\real z\le1$, with
+$\mathcal A(0)=I$ and $\|\mathcal A(it)\|\le1$.
+For an arbitrary tensor $w$ of order $m$ put
+\[
+ F_n(w)=\|\Pi_{\Sym^{mn}} w^{\otimes n}\|^{1/n},\qquad
+ w_t=\mathcal A(1+it)(v_x\otimes a_y).
+\]
+The orthogonal projection symmetrizes all $mn$ slots. We claim
+\begin{equation}\label{eq:strip}
+ 2\real\tr R\mathcal A'(0)
+ \le \frac{E(mn)-E((m-1)n)-E(n)}n+
+                      2\log\sup_t\|F_n(w_t)\|_{L^{2n}_{x,y}} .
+\end{equation}
+
+Indeed consider the analytic function
+\[
+    f(z)=\tr\!\left[\Omega^{1-z/2}\Xi^{z/2}
+                            (\mathcal A(\bar z)^*)^{\otimes n}\right].
+\]
+It has modulus at most one on the left boundary and $f(0)=1$ by
+support inclusion. Since the marginal of each pair in $\Omega$ is $R$,
+\[
+   \real f'(0)=-\tfrac12\Dq(\Omega\Vert\Xi)
+                                  +n\,\real\tr R\mathcal A'(0).
+\]
+The divergence is $H(\rho_n)+H(\rho_{(m-1)n})-H(\rho_{mn})$,
+the numerator in \eqref{eq:strip}. On the right boundary the
+Frobenius Cauchy--Schwarz inequality gives
+\[
+      |f(1+it)|\le
+       \|\Pi_{\Sym^{mn}}\mathcal A(1-it)^{\otimes n}\sqrt\Xi\|_F
+                 = \|F_n(w_{-t})\|_{L^{2n}}^n.
+\]
+Here the projection fixes the range of $\Omega$, and the equality
+expands the mixture defining $\Xi$. If the right boundary supremum
+of $|f|$ is bounded by $e^b$, the three-lines inequality gives
+$\real f(x)\le e^{bx}$ for $0<x<1$. To see this directly, apply
+the maximum principle on large rectangles to
+$f(z)\exp(-bz+\epsilon(z^2-1))$ and then let $\epsilon\downarrow0$.
+Taking the right derivative at zero proves \eqref{eq:strip}.
+
+Our two tasks are now to approximate $D_m$ by a derivative at zero
+and to bound partial contractions at the opposite edge. All estimates
+on that edge will be uniform in the imaginary part.

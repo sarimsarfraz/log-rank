@@ -1,0 +1,160 @@
+\section{Compression of operators evaluated on a program}\label{sec:rotation}
+
+For a map $V:E\to\cU\otimes Y$ with $\dim\cU=d$, call $V$
+\emph{admissible with bound $T$} if
+\begin{equation}\label{eq:admissible}
+          \|V\|\le1,\qquad \tr_{\cU} VV^*\preceq T^2 I_Y/d .
+\end{equation}
+Equivalently, in addition to contractivity, the map obtained by
+moving the mark index to the input has norm at most $T/\sqrt d$.
+Indeed its product with its adjoint is $\tr_{\cU}VV^*$. Call a
+subspace admissible if its isometric inclusion is admissible.
+Its dimension is then at most $T^2\dim Y/d$. The partial trace
+bound will also control a matrix pencil.
+
+Write $\omega_d=d^{-1/2}\sum_i e_i\otimes e_i$ in
+$\cU\otimes\cU$. For a unit field $s_x$ in $\mathcal S$ and
+$\mathcal L:\cU\otimes\mathcal S\to Y\otimes\mathcal S$, consider
+\begin{equation}\label{eq:rot}
+ r_x=(I_{\cU}\otimes I_Y\otimes\langle s_x|)
+                   (I_{\cU}\otimes\mathcal L)(\omega_d\otimes s_x).
+\end{equation}
+The first register remains untouched. We allow fixed permutations
+of tensor factors throughout.
+
+\begin{lemma}\label{l:rotate}
+Suppose $1\le d\le K^D$, $\dim Y=N\le K^D$ and
+$\dim\mathcal S\le K^{Dl}$ for an integer $l\ge1$. Let
+\[
+ r_x=(I\otimes\langle s_x|)A f_x,\qquad
+ A:E\to\cU\otimes Y\otimes\mathcal S,\qquad \|f_x\|\le1 ,
+\]
+where $\|A\|\le L$ and
+$\tr_{\cU}AA^*\preceq L^2 I/d$, with $L\ge1$.
+Suppose $r/L$ has scalar and linear concentration at rate $e$.
+Then for $0<\epsilon\le1$ there is an admissible subspace $E_0$
+with
+\[
+   \|(I-\Pi_{E_0})r\|_2\le\epsilon,\qquad
+   \log(2T)\le\operatorname{poly}
+       \big(D+1/e+\log(2lL/\epsilon)+\log(2+\log K)\big).
+\]
+It suffices that $\log K$ exceed a polynomial in
+$D+1/e+\log(2lL/\epsilon)$. No separate concentration hypothesis
+on $s$ is required.
+\end{lemma}
+
+\begin{proof}
+Divide by $L$ and rescale the error, so that $L=1$. We first bound
+the energy in directions where the second moment is small relative
+to a product. Suppose $0\preceq C\preceq I$, $z=Cr$ and
+\[
+       \Gamma_z\preceq a_0 I_{\cU}\otimes Q,\qquad
+       Q\succeq0,\qquad a_0\tr Q/d\le 1/H .
+\]
+Take $\delta=(\epsilon/2)^4$ and $H$ the threshold in
+\eqref{eq:rare} at accuracy $\delta$, dimension exponent $2D$
+and multiplier $l$, using rate $e/2$ to include $e=1$.
+The effect $AA^*$ has success on the independent
+pair at most
+\[
+       \tr[AA^*(\Gamma_z\otimes\Gamma_s)]
+                       \le a_0\tr Q/d\le 1/H
+\]
+by the partial trace bound. Now $z$ has norm at most one and inherits
+both concentration estimates by composition. Hence on the joint
+pair $\E\|A^*(z\otimes s)\|^2\le\delta$ by
+Corollary~\ref{c:states}. Since $C^2\preceq C$,
+\begin{equation}\label{eq:diffuse}
+     \|z\|_2^2\le\E\langle z,r\rangle
+        =\E\langle A^*(z\otimes s),f\rangle
+        \le\sqrt\delta .
+\end{equation}
+This already gives a rank estimate when $N>0$. Take $C$ to be
+the spectral projection of $\Gamma_r$ up to $d/(HN)$ and use
+$Q=I_Y$. Its complement has rank at most $HN/d$ by trace.
+
+To control the partial trace as well, put
+\[
+ R=\Gamma_r,\qquad Q=\tr_{\cU}R+I_Y/(N+1),\qquad
+ A_0=I_{\cU}\otimes Q,\qquad \beta=2H/d .
+\]
+In particular $Q$ is positive definite and $\tr Q\le2$. Choose
+the positive solution of
+\[
+                     C(A_0+\beta R)C=A_0 .
+\]
+For $B=A_0+\beta R$ it is
+$B^{-1/2}(B^{1/2}A_0B^{1/2})^{1/2}B^{-1/2}$.
+Testing the equation on each eigenvector of $C$ gives $0<C\preceq I$.
+Thus $CRC\preceq A_0/\beta$ and \eqref{eq:diffuse} applies.
+Set $F=C^{-1}-I\succeq0$. Expanding
+$(I+F)A_0(I+F)=A_0+\beta R$ yields
+\[
+  (I-C)^2\preceq F,\qquad FA_0+A_0F\preceq\beta R .
+\]
+For the first inequality apply the scalar comparison on the
+spectrum of $C$. Take the partial trace of the second to find
+$F_0 Q+Q F_0\preceq\beta Q$, where $F_0=\tr_{\cU} F$.
+Testing on eigenvectors of $F_0$ gives $F_0\preceq(\beta/2)I$.
+So $I-C$ is admissible with bound $\sqrt H$.
+
+Finally take $E_0$ to be the subspace where $I-C$ has eigenvalues
+at least $1/2$. Then $\Pi_{E_0}\preceq4(I-C)^2$ and
+$\|(I-\Pi_{E_0})r\|_2\le2\|Cr\|_2\le\epsilon$.
+This gives the asserted bound with $T=2\sqrt H$ before restoring
+the scale. For $N=0$ the conclusion is vacuous.
+\end{proof}
+
+\hdr{Programmed rotations}
+In \eqref{eq:rot} take $f=s$ and
+$A s'=(I_{\cU}\otimes\mathcal L)(\omega_d\otimes s')$.
+Both bounds on $A$ follow with $L\ge\|\mathcal L\|$ since
+$\tr_{\cU}P_{\omega_d}=I/d$. More generally one may replace
+$\omega_d$ by $Bv_x$ for a unit-bounded $v$ and an admissible
+$B$ with bound $T_0\ge1$. Take $f=v\otimes s$ and
+$A=(I\otimes\mathcal L)(B\otimes I)$, with
+$L=T_0\max(1,\|\mathcal L\|)$. Linear tests of $r/L$ are then
+mixed tests on $f,s$. A quadratic test against $J$ is a scalar
+test of $f\otimes s$ obtained by applying $A/L$ to $f$ and
+testing with $J$ and a swap of the two $\mathcal S$ slots.
+This proves the rotation estimate when those two sets of tests
+have rate $e$.
+
+\subsection{The derivative as a programmed rotation}
+
+For a unit-bounded named $h$ the field $Wh$ has representation
+\eqref{eq:rot} with $s=p^{\otimes m}$. On input $e_i\otimes s'$
+take
+\begin{equation}\label{eq:derrot}
+   \mathcal L_i s'=1000 B_h\!
+       \sum_{(\lambda,\nu)\ {\rm matched}}
+       \frac{d\lambda}{\nu}\,\widehat P_\lambda B_{u_i}^*
+                                             \widehat Q_\nu s' .
+\end{equation}
+The row norm is at most $1000 b^4 M$ by the multiplier bound of
+Section~\ref{sec:derivative} at $\theta=1$. Equation \eqref{eq:polarh}
+gives
+\[
+   A_{m+2}P_\lambda D_{u_i} Q_\nu
+               =(\lambda/\nu)\widehat P_\lambda B_{u_i}^*\widehat Q_\nu A.
+\]
+Combining with \eqref{eq:bmap} and \eqref{eq:tangent} gives exactly
+\eqref{eq:rot}, including the normalization of $\omega_d$.
+
+The two concentration conditions just discussed reduce here to the
+tests of $s$ and $s\otimes s$ in \eqref{eq:tanhyp}. Thus for every
+named $h$ of norm at most one with values in $Y$, for some absolute
+exponent $C$,
+\begin{equation}\label{eq:compress}
+ \begin{aligned}
+  &Wh\text{ is within }\epsilon\text{ in }L^2
+       \text{ of an admissible space of dimension at most }
+        \exp(\Lambda(1)^C)\,\dim Y/d,\\
+  &\|W(1)\|_2\le\epsilon .
+ \end{aligned}
+\end{equation}
+For the second assertion take $\dim Y=1$. Then $d\ge K^e$ makes
+the dimension bound strictly less than one by the threshold on
+$\log K$. The same space bounds hold with smaller specified errors
+under the corresponding size hypotheses.

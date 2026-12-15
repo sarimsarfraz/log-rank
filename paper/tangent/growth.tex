@@ -1,0 +1,89 @@
+\section{A growth bound independent of the degree}\label{sec:growth}
+
+The raw estimate \eqref{eq:fullgrowth} grows with $m$. Repeated
+application to polynomial coefficients will require the following
+relative estimate.
+
+\begin{prop}\label{p:grow}
+Under \eqref{eq:tanhyp} and \eqref{eq:selfpass}, with the size
+conventions of Section~\ref{sec:derivative}, let $h$ be named and
+of norm at most one. Then for every fixed contraction $F$ on its
+value coordinates,
+\begin{equation}\label{eq:growth}
+          \|W(Fh)\|_2\le G_0\|Fh\|_2+\epsilon,\qquad
+                      G_0=10000\exp(C(D+1)/e).
+\end{equation}
+The leading factor is independent of $m,b,\epsilon,a$ and the
+admissibility bound used for the approximating space.
+\end{prop}
+
+\subsection{A finite pairing identity}
+
+For a field $z$ in $\cU\otimes Y$ and a field $h$ in $Y$, set
+\[
+      C_{h,r}=A D_h P_r',\qquad Z_{z,r}=A D_z Q_r',\qquad
+                       K_v=\sqrt d\,(\langle u_v|\otimes I).
+\]
+Here $v$ is a label and $K_v$ contracts only the mark. Write
+$C_{h,r}(v)$ and $Z_{z,r}(v)$ for the columns at $v$. Then
+\begin{equation}\label{eq:bandpair}
+       \langle z,Wh\rangle_{L^2}
+        =1000\sum_{r,v}\langle K_v Z_{z,r}(v), C_{h,r}(v)\rangle .
+\end{equation}
+Indeed expand the entry of $P'_r D_{u_i} Q'_r$ at $(y,x)$
+through the intermediate label $v$. In \eqref{eq:tangent} its
+coefficient in the pairing is $1000\sqrt d\,G_{xy}
+\langle z_i(x),h_y\rangle$. Use symmetry of the projections and
+$G_{xy}=\sqrt{\mu_x\mu_y}\langle s_x,s_y\rangle$.
+
+Orthogonality within each family gives
+$\sum_r\|C_{h,r}\|_F^2\le\|h\|_2^2$ and
+$\sum_r\|Z_{z,r}\|_F^2\le\|z\|_2^2$.
+If $h_x$ is a fixed linear image of $p_x^{\otimes2}$ by a map
+of norm at most $b_1$, we also have
+\begin{equation}\label{eq:column}
+              \sum_r\|C_{h,r}(v)\|^2\le b_1^2\mu_v .
+\end{equation}
+Indeed $(A D_h)^* A D_h\preceq b_1^2 R$. Compress by each $P_r'$
+and sum, using commutation with $R$ and $R_{vv}=\mu_v$.
+For named $h$ take $b_1=b^2$.
+
+\subsection{A bound on the mark contraction}
+
+Suppose $V:E\to\cU\otimes Y$ is admissible with bound $T$, where
+$\dim E,\dim Y\le K^{C'D}$ for an absolute $C'$. Except on a set
+$\mathcal N$ of labels of mass at most $\exp(-K^{e/4})$,
+\begin{equation}\label{eq:kv}
+                       \|K_v V\|\le \exp(C(D+1)/e).
+\end{equation}
+As a pencil in $u_v$ the coefficient norm on $\cU\otimes E$
+is at most $T$, since the product with its adjoint is
+$d\tr_{\cU}VV^*$. The mean Gram is at most $2I+T^2 K^{-a}I$.
+Indeed the term $2I/d$ in \eqref{eq:tanhyp} contributes at most
+$2V^*V$. For each unit vector of $E$, use the coefficient norm
+on its tensor product with each eigenvector of the error $\Delta$
+and sum with the corresponding eigenvalues. Apply
+Corollary~\ref{c:operator} at accuracy $1/2$. The threshold includes
+$\log(2T)$, so $T^2 K^{-a}\le1$. We may tensor the bound with
+the identity on the much larger program space after this estimate.
+
+\begin{proof}[Proof of Proposition~\ref{p:grow}]
+Replace $h$ by $Fh$, which has the same naming bound. Project $Wh$
+to the admissible space given by Lemma~\ref{l:rotate} at error
+$\epsilon/2$. Denote the projection by $z=V z'$, where $V$ is the
+inclusion and $\|z'\|_2=\|z\|_2$. Its domain dimension is at most
+$d\dim Y$. The logarithm of its admissibility bound is polynomial
+in $\Lambda(1)$, so \eqref{eq:kv} applies under the same convention
+after increasing the absolute exponent.
+
+In \eqref{eq:bandpair} the columns $Z_{z,r}(v)$ retain the factor
+$V$ on the value registers. On good labels the absolute sum before
+the multiplier $1000$ is at most
+$\exp(C(D+1)/e)\|h\|_2\|z\|_2$ by Cauchy--Schwarz. On $\mathcal N$
+use \eqref{eq:column} and $\|K_v\|=\sqrt d$ for a bound of
+$b^2\sqrt{d\mu(\mathcal N)}\|z\|_2$.
+The latter is at most $(\epsilon/2000)\|z\|_2$ by the size
+assumption. This uses no pointwise bound on $z$.
+As $\langle z,Wh\rangle_{L^2}=\|z\|_2^2$, dividing when $z\ne0$
+and adding the projection error proves \eqref{eq:growth}.
+\end{proof}

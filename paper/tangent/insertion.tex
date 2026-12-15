@@ -1,0 +1,138 @@
+\section{A finite spectral measurement and two insertions}\label{sec:insertion}
+
+First we replace the noncommuting log likelihood by an observable with
+few distinct values. A bound by the logarithm of the number of bins
+would be too expensive. We instead estimate the entropy of the bin
+\emph{conditional on the original eigenvector}.
+
+\subsection{Pinching on the anchor}
+
+Let $b=d^{m-1}$. Group the eigenvalues of $\Gamma$ into $[0,1/b]$ and
+$(\exp(j-1)/b,\exp(j)/b]$ for integers $j\ge1$, omitting empty bins.
+Write $P_j$ for the projections, $h_j=\exp(j)/b$, and put
+\[
+ \bar\Gamma=\sum_j h_j P_j,\quad Q_j=I\otimes P_j,\quad
+                    \bar R=\sum_j Q_j R Q_j .
+\]
+The matrix $\bar R$ is the result of pinching $R$, that is, deleting
+all blocks between distinct bins. In particular its two marginals
+are $\Sigma$ and $\Gamma$. Its marginal on \emph{any} one of the
+$m$ slots is therefore $\Sigma$. We will use
+\begin{equation}\label{eq:roundanchor}
+ \Gamma\preceq\bar\Gamma\preceq \exp(1)\Gamma+I/b,\qquad
+ 0\le \tr\Gamma(\log\bar\Gamma-\log\Gamma)\le2 .
+\end{equation}
+Indeed the nonzero bins cost at most one in the logarithm, and for
+each eigenvalue $x$ in the lowest bin the cost
+$x\log(1/(bx))$ is at most $1/(b\exp(1))$.
+
+Diagonalize $R$ in unit vectors $u_i$ with eigenvalues $\lambda_i$.
+Sample $i$ with probability $\lambda_i$ and then $j$ with probability
+$\|Q_j u_i\|^2$. Write
+\[
+        Y=\log(d\lambda_i/h_j),\qquad
+        L_0=\log d+H(\Gamma)-H(R).
+\]
+The second marginal of this sampling is $\tr\Gamma P_j$. Thus
+$\E Y\le L_0$, and
+\[
+ \E e^{-Y}\le\sum_j(h_j/d)\rank Q_j=\tr\bar\Gamma\le4 .
+\]
+It follows that $\E|Y|\le L_0+8$. Given $i$, the possible values of
+$Y$ lie in a translate of the integers. For $L=L_0+10$, compare
+their conditional probabilities with weights proportional to
+$\exp(-|Y|/L)$. The sum of these weights is at most $2(L+1)$ by
+summing the geometric series on each side of zero. Nonnegativity of
+divergence gives $H(j\mid i)\le \log(2(L+1))+1$, after averaging in $i$.
+
+The vectors $Q_j u_i$ normalized when nonzero, with the joint
+probabilities just described, form an ensemble for $\bar R$.
+The entropy of a pure-state mixture is at most the entropy of its
+weights. Indeed, the Gram matrix of its weighted columns has the same
+nonzero spectrum as the mixture, and its diagonal is the vector of
+weights. Passing to the diagonal can only increase entropy by concavity
+and averaging diagonal sign changes. We have proved
+\begin{equation}\label{eq:pinch}
+                H(\bar R)-H(R)\le\log(2(L+1))+1 .
+\end{equation}
+Here $D_m\le L_0\le D_m+\log 2$ since $\|\Sigma\|\le2/d$.
+
+\subsection{The clipped score}
+
+In bin $j$, give an eigenvalue $\lambda>0$ of $\bar R$ the integer
+score
+\[
+        \ell=\min\{L_*,\max(0,\lfloor\log(d\lambda/h_j)\rfloor)\},
+        \qquad L_*=\lceil U^{C_*}\log S\rceil ,
+\]
+where $C_*$ is a sufficiently large absolute exponent. Give the kernel
+score zero. Write $F_\ell$ for the sum of the corresponding projections
+over all bins, and $A_\ell=\exp(\ell)F_\ell$. These real operators
+commute with $\bar\Gamma$ on the anchor. For $\ell>0$,
+\begin{equation}\label{eq:scoreorder}
+    F_\ell (I\otimes\bar\Gamma)\preceq d\exp(-\ell)\bar R,
+             \qquad \tr_1 F_\ell\preceq d\exp(-\ell) I.
+\end{equation}
+The second assertion follows by partial trace and $\Gamma\preceq\bar\Gamma$.
+In particular $\tr F_{L_*}(\Sigma\otimes\Gamma)\le2\exp(-L_*)$.
+Corollary~\ref{c:states} at $\delta=1/S$ gives
+$\tr R F_{L_*}\le1/S$. Its threshold allows this choice, since
+$m\le S$ and $S$ is moderate.
+
+For each eigenpair in bin $j$ we have $\lambda\le d h_j$.
+Indeed the marginal on the anchor of an associated unit eigenvector
+has trace one and rank at most $d$, and $\lambda$ times that marginal
+is bounded by $P_j\Gamma P_j\preceq h_j I$. Thus clipping above costs
+at most $2(\log d)/S\le2$ in mean. Rounding down costs at most one.
+Using \eqref{eq:roundanchor} and \eqref{eq:pinch}, we obtain
+\begin{equation}\label{eq:scoreprice}
+\begin{aligned}
+ \sum_\ell \ell\tr R F_\ell
+    &\ge \log d-H(\bar R)-\tr\Gamma\log\bar\Gamma-3\\
+    &\ge D_m-\log(2(L+1))-6 .
+\end{aligned}
+\end{equation}
+Choose an integer $p=\lceil U^{C_*+2}\rceil$ and put
+\begin{equation}\label{eq:rough}
+      P=S^p,\qquad \nu=P^{-1000},\qquad
+      \max_\ell\|A_\ell\|\le P .
+\end{equation}
+The two quantities $L_*+1$ and $p$ are at most $S^{1/10^6}$ by
+\eqref{eq:invrange}, after increasing $p_1$.
+
+\subsection{The two insertions}
+
+Let $G$ be an orthogonal projection on the distinguished input,
+to be chosen in Section~\ref{sec:corrections}. Use in \eqref{eq:strip}
+the product
+\begin{equation}\label{eq:double}
+   \mathcal A(z)=
+      \left(\sum_\ell \exp(\ell z)F_\ell\right)
+                \big((G+P^{-z}(I-G))\otimes I\big).
+\end{equation}
+Each factor is unitary on the left boundary. Both are finite sums of
+entire exponentials and bounded on the closed strip. Their derivatives
+at zero contribute additively. Provided
+$(\log P)\tr\Sigma(I-G)\le1$, we have
+\begin{equation}\label{eq:derivativecost}
+     \tr R\mathcal A'(0)\ge D_m-\log(2(L+1))-7 .
+\end{equation}
+On the other boundary each positive level contributes a scalar of
+modulus one times $A_\ell(G\otimes I)$ and a term of norm at most one
+from the complementary projection. Level zero has norm at most one.
+We concentrate on the former operators. It is essential that a single
+$G$ work for every level and every choice of output slots.
+
+\hdr{Two factorizations of a positive level}
+Define a contraction $L_\ell$ by the multiplier
+$\exp(\ell)h_j/(d\lambda)$ on eigenvectors of score $\ell>0$
+in bin $j$, and zero elsewhere. Then
+\begin{equation}\label{eq:level}
+ A_\ell(I\otimes\sqrt{\bar\Gamma})=
+ d L_\ell\bar R(I\otimes\bar\Gamma^{-1/2})
+       =d\bar R L_\ell(I\otimes\bar\Gamma^{-1/2}).
+\end{equation}
+The first form leaves a contraction on the output of a sum of
+rank-one matrices. The second retains the original one-slot marginals
+of $\bar R$ on the output side. We will use these two features in
+different estimates at a cut.

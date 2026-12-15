@@ -1,0 +1,216 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Breaking the Polynomial Barrier for the Log-Rank Conjecture"
+  description: >-
+    Two people know a row and a column of a finite Boolean matrix. How many
+    bits must they exchange to determine the entry? For real rank r in any
+    injective encoding, we prove a deterministic bound exp(C(log(2+r))^(1-c))
+    with absolute C > 0 and 0 < c < 1. This is smaller asymptotically than
+    every positive power of r. The polylogarithmic conjecture remains open.
+    For every joint input law a monochromatic rectangle has mass at least
+    two to the negative of the bound. We also compare literal matrices,
+    minimum tree depth and a conjunction covering Fourier rank for finite
+    Abelian sums, subpower parity and character query bounds, XOR lifting,
+    and two general rank estimates. The full proof also establishes a single
+    transcript partition valid for all laws. That last statement is checked
+    separately from the five Comparator targets. GPT-6.3 Astra discovered
+    the argument and formalized it in a separate session with read-only
+    access to the discovery drafts. Sarim Sarfraz coordinated the work.
+  authors: ["Sarim Sarfraz"]
+  responsible_maintainers: ["Sarim Sarfraz"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["cs.CC", "math.CO"]
+  msc2020: ["68Q11", "05C50", "15A03", "68V20"]
+sources:
+  - title: "Breaking the Polynomial Barrier for the Log-Rank Conjecture"
+    type: paper
+    authors: ["Sarim Sarfraz"]
+    relationship: formalizes
+    location: "paper/tangent-log-rank.pdf"
+    note: >-
+      The project's discovery drafts preceded the Lean transcription.
+      The attached paper presents the general proof and identifies the
+      corresponding Lean results in Section 25. Its byline credits Sarim
+      Sarfraz and GPT-6.3 Astra, an AI system. The broader archived conjunction
+      includes additional results described in the project README.
+  - title: "Lattices, Möbius functions and communication complexity"
+    authors: ["László Lovász", "Michael E. Saks"]
+    id: "doi:10.1109/SFCS.1988.21924"
+    location: "https://doi.org/10.1109/SFCS.1988.21924"
+    type: paper
+    relationship: background
+    note: "FOCS 1988. The polylogarithmic conjecture is stronger than the result here."
+  - title: "On rank vs. communication complexity"
+    authors: ["Noam Nisan", "Avi Wigderson"]
+    id: "doi:10.1007/BF01192527"
+    location: "https://doi.org/10.1007/BF01192527"
+    type: paper
+    relationship: background
+    note: "Rank reduction via large constant submatrices."
+  - title: "Breaking the Square-Root Barrier for the Log-Rank Conjecture"
+    type: paper
+    authors: ["Cogentic (Google Research)"]
+    relationship: background
+    location: "https://github.com/google-research/google-research/blob/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/logrank_conjecture/paper.pdf"
+    note: "Previous exponent below one half and motivation for working with weighted factorizations."
+  - title: "Communication is Bounded by Cubic Root of Rank"
+    authors: ["Zhao Song", "Xinzhi Zhang"]
+    type: paper
+    relationship: background
+    location: "https://hexagonmath.org/pdf/2612.01226v1"
+    note: "Cube-root estimate and the sign-matrix approach discussed in Section 1."
+  - title: "Trace Norm, Simultaneous Prediction, and the Log-Rank Problem"
+    authors: ["Peiwei Wu", "Qian Peng"]
+    type: paper
+    relationship: background
+    location: "https://github.com/zxcipo753/log-rank-trace-norm-sub-one-third/blob/ccc8e70802444f18611a96e798713cd194929229/main.tex"
+    note: "Rank-only cube-root bound with log power 13/3."
+  - title: "Subpolynomial protocols for finite Abelian sum functions"
+    authors: ["Harrison Green"]
+    type: paper
+    relationship: background
+    location: "https://harrisonpreprints2026.pages.dev/papers/xor-abelian-subpolynomial-v1.4.pdf"
+    note: "Author-hosted review draft on a structured class, including XOR."
+  - title: "Fourth-power log-rank bounds for AND-functions"
+    authors: ["Harrison Green"]
+    type: paper
+    relationship: background
+    location: "https://harrisonpreprints2026.pages.dev/papers/and-log-rank-fourth-power.pdf"
+    note: "Author-hosted review draft concerning intersections."
+related_formalizations:
+  - id: "https://github.com/google-research/google-research/tree/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/logrank_conjecture"
+    relationship: other
+    note: "Cogentic reports a Lean formalization for a prior general bound. No such library is imported here."
+  - id: "https://harrisonpreprints2026.pages.dev/"
+    relationship: other
+    note: "This index reports Lean proofs for Abelian sums, XOR and AND. Related structured settings only. These proofs were not replayed here."
+status:
+  scope: >-
+    The primary claim is LogRank.TangentBound. Its constants C > 0 and
+    0 < c < 1 are existential. The log is natural, the shift is 2, and
+    the protocol depth counts bits with a common leaf output. There is no
+    independence hypothesis on the rectangle law. Literal matrices, transcripts,
+    group products, a textbook tree formulation, coloring by diagonal leaves
+    and a finite-alphabet extension with alphabet-dependent cost are included.
+    The full polylogarithmic Lovász–Saks conjecture remains open. The paper
+    proves a corollary for exact quantum communication. The canonical repository
+    also checks the finite coherent model in a separate script outside the
+    proof graph. This extra script is omitted from the comparison export.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: LogRank.tangent_bound
+      file: LogRank/TangentRun/Complete.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: LogRank.challenge
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: autonomous
+      models: ["GPT-6.3 Astra"]
+      framework: "Persistent reasoning mode"
+      tool_setup: "Persistent mathematical discovery session. Its drafts were readable by the Lean session."
+      cost: {wall_time: "not tracked", spend_usd: "not tracked", hardware: "not recorded"}
+      prompting_notes: "Investigate the general log-rank problem."
+    - method: autonomous
+      models: ["GPT-6.3 Astra"]
+      framework: "Persistent reasoning mode"
+      tool_setup: "Separate Lean 4 session with stock Mathlib and read-only access to discovery drafts."
+      cost: {wall_time: "not tracked", spend_usd: "not tracked", hardware: "not recorded"}
+      prompting_notes: "Formalize the argument for arbitrary finite matrices."
+    - method: agent
+      models: ["Codex"]
+      framework: "Codex"
+      tool_setup: "Release editing, statement comparisons, supplementary proofs and verification."
+      prompting_notes: "Preserve the frozen proof graph and check the statement in independent terms."
+    - method: agent
+      models: ["not recorded"]
+      framework: "Antigravity"
+      tool_setup: "Textbook specification checking and comparison with the mathematical statement."
+      prompting_notes: "Check the meaning of the Lean statement."
+    - method: manual
+      models: []
+      framework: "Human oversight"
+      tool_setup: "Research direction, session setup and coordination."
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    Sarim Sarfraz reports the discovery and formalization history.
+    The Lean session read drafts from the discovery session. Specification
+    checks included agent work. No independent human audit is asserted.
+    Prompting notes summarize the assignments. Priority remains unconfirmed.
+fidelity:
+  divergences: >-
+    The literal zero-one cost formulation uses nonempty inputs. The general
+    theorem and the textbook specification allow empty input types. The
+    transcript statement fixes a partition before the distribution and
+    is outside the five selected Comparator declarations. The primary
+    JointRectangle predicate alone allows a rectangle chosen after the law.
+    The archive also contains results on structured functions beyond the paper. The named
+    product statements use the ordinary real rank of the specified sign matrix, without minimization over sign patterns.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Kernel replay, source and declaration audits, and separate statement checks.
+    No external mathematical review or registry acceptance is claimed.
+alignment:
+  namespace: "LogRank"
+  statements:
+    - source: "Theorem 1.1"
+      lean: "LogRank.tangent_bound"
+      module: "LogRank.TangentRun.Complete"
+      status: "proved"
+      note: "Uniform over injective Boolean encodings and over joint laws."
+    - source: "Theorem 1.1, fixed transcript partition"
+      lean: "LogRank.TangentAudit.Transcripts.direct"
+      module: "LogRank.TangentAudit.Transcript"
+      status: "proved"
+      note: "The plan, decoder and rectangles precede the choice of law."
+    - source: "Section 25, literal matrices"
+      lean: "LogRank.tangent_literal"
+      module: "LogRank.TangentRun.Complete"
+      status: "proved"
+      note: "Optimal depth and nonempty rectangle sides."
+    - source: "Section 25, literal zero-one cost"
+      lean: "LogRank.tangent_zero_one"
+      module: "LogRank.TangentRun.Complete"
+      status: "proved"
+      note: "Nonempty finite input types."
+    - source: "Section 25, archive statement"
+      lean: "LogRank.challenge"
+      module: "Solution"
+      status: "proved"
+      note: "TangentBound is the fifth conjunct."
+    - source: "Section 25, textbook specification"
+      lean: "textbook_stretched_exp_log_rank"
+      module: "SpecAudit"
+      status: "proved"
+      note: "The statement uses literal real entries and an independently defined binary tree. Both automatic implicit-variable options are disabled."
+    - source: "Corollary 24.1"
+      lean: "textbook_coloring"
+      module: "SpecAudit"
+      status: "proved"
+      note: "The diagonal transcripts separate endpoints in any loopless zero-one adjacency matrix."
+    - source: "Corollary 24.3, sign encoding"
+      lean: "LogRank.tangent_products"
+      module: "LogRank.TangentRun.Universal"
+      status: "proved"
+      note: "Specialize tangent_bound directly for any other injective real encoding."
+    - source: "Corollary 24.3, finite groups"
+      lean: "LogRank.tangent_groups"
+      module: "LogRank.TangentRun.Universal"
+      status: "proved"
+      note: "Sign encoding on the whole multiplication table."
+    - source: "Corollary 24.4"
+      lean: "LogRank.tangent_finite_outputs"
+      module: "SpecAudit.FiniteOutputs"
+      status: "proved"
+      note: "A nonempty finite output type with an explicit alphabet-dependent loss."
+acknowledgements: "Lean, Mathlib and the maintainers of the pinned dependencies."

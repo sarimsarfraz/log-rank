@@ -1,0 +1,74 @@
+\subsection{Guide to the proof}\label{sec:guide}
+
+Figure~\ref{fig:proof} gives the main dependencies. For a first
+reading, follow the reduction in Section~\ref{sec:bal},
+the statement of Proposition~\ref{p:search}, and the iteration in
+Sections~\ref{sec:blocks}--\ref{sec:conclusion}. The two comparison
+arguments have different roles. The first tolerates a very large
+auxiliary space. The second controls the leading coefficient uniformly
+as the accuracy increases.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  x=5.23cm,y=1.62cm,
+  stagebox/.style={draw=ink!55,thin,inner xsep=3pt,inner ysep=5pt,
+    align=center,text width=4.47cm,font=\small},
+  result/.style={stagebox,fill=ink!5,draw=ink!85},
+  arr/.style={-{Stealth[length=4.5pt]},draw=ink,line width=.5pt}]
+\node[stagebox] (b) at (0,0) {\textsc{Balance}\\ \papersec{sec:bal}};
+\node[stagebox,text width=9.7cm] (c) at (1.5,0) {\textsc{Regularization and comparison}\\
+  Entropy, division and pencils \quad \papersecs{sec:entropy}{sec:pencils}};
+\node[stagebox] (i) at (1,-1) {Entropy inverse theorem\\ \papersecs{sec:inverse}{sec:recurrence}};
+\node[stagebox] (w) at (2,-1) {Tangent estimates\\ \papersecs{sec:derivative}{sec:dual}};
+\node[stagebox] (s) at (0,-2) {Square and metric\\ \papersecs{sec:algebra}{sec:metric}};
+\node[result,text width=9.7cm] (t) at (1.5,-2) {Optimization and a test fixed before the trials\\
+  \papersecs{sec:optimize}{sec:search}};
+\node[result,text width=14.93cm] (f) at (1,-3)
+  {\textsc{Bounded degree and doubling}\quad \papersecs{sec:blocks}{sec:conclusion}\\
+   Exclusion $\longrightarrow$ product-law rectangles $\longrightarrow$ protocol
+   $\longrightarrow$ joint-law rectangles};
+\draw[arr] (b) -- (s);
+\draw[arr] (c.south -| i) -- (i);
+\draw[arr] (c.south -| w) -- (w);
+\draw[arr] (c.south west) -- ++(0,-.18) -| ([xshift=-.53cm]s.north east);
+\draw[arr] (i) -- (t.north -| i);
+\draw[arr] (w) -- (t.north -| w);
+\draw[arr] (s) -- (f.north -| s);
+\draw[arr] (t) -- (f.north -| t);
+\end{tikzpicture}
+\caption{The two inputs to the doubling argument and the final reduction.}
+\label{fig:proof}
+\end{figure}
+
+\subsection{Notation and scales}\label{sec:notation}
+
+Table~\ref{tab:notation} collects the quantities used across sections.
+We use the same letter for a field and its value when the label is clear.
+
+\begin{table}[htbp]
+\caption{Notation for the analytic estimates and the iteration.}
+\label{tab:notation}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+Symbol & Meaning in the argument\\
+\midrule
+$\DD,r,R$ & Bit cost, rank in the specified encoding, and a rank upper bound.\\
+$K,D$ & Scale and dimension exponent. The main reduction uses $R\le K^D$.\\
+$\mu,\nu,\E$ & Finite laws and expectation. An unsubscripted mean uses the current law.\\
+$P_v,\Gamma_v$ & $vv^*$ and its mean. For a unit field $\Gamma_v$ has trace one.\\
+$\|\cdot\|,\|\cdot\|_F,\|\cdot\|_*$ & Operator (or vector), Frobenius and nuclear norms. A field's $L^2$ norm includes the label average.\\
+$\rho_j,D_j$ & Mean projector on $j$ copies and the entropy deficit of the last copy.\\
+$m,q,W$ & Program degree, number of product factors, and tangent operator.\\
+$P,\Theta,V$ & Fixed projection, fixed second moment and weighted coefficient stack.\\
+$n,T,h$ & Degree bound, trials per block and sum of squared steps per block.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A polynomial bound in nonnegative parameters $x_i$ means
+$C(2+\sum_i x_i)^C$ for an absolute $C$ unless otherwise indicated.
+Local constants may increase from line to line. We distinguish the
+accuracy of an approximation from its leading coefficient throughout.
+The final threshold is polynomial in $D$ for $\log K$. Its exponent
+determines the saving $c$ in Theorem~\ref{th:main}.

@@ -1,0 +1,94 @@
+\section{A commutation bound for adjoints}\label{sec:dual}
+
+For $B:\cA\otimes\mathcal C\to Y$ put $B_f c=B(f,c)$. The
+adjoint $B_f^*h$ can be viewed as a linear function of $f\otimes h$,
+but the norm of that map may be much larger than $\|B\|$. To avoid
+this loss we move a single difference through the pairing.
+
+\begin{prop}\label{p:commute}
+Under \eqref{eq:tanhyp} and \eqref{eq:selfpass} let $f,h$ be
+named unit-bounded fields in $\cA,Y$. Suppose $\|B\|\le L$ and
+$z_x=Vw_x$ with $V:E\to\cU\otimes\mathcal C$ admissible with
+bound $T$ and $\dim E\le K^{2D}$. Then
+\begin{equation}\label{eq:weak}
+ \big|\langle z,W(B_f^*h)\rangle_{L^2}
+              -\langle B(f,z),Wh\rangle_{L^2}\big|
+               \le \exp(C(D+1)/e)\, b^2 L\|w\|_2/\sqrt m .
+\end{equation}
+The size convention of Section~\ref{sec:derivative} applies.
+In particular $w$ requires no naming map. For an isometry onto
+an admissible space $\|w\|_2=\|z\|_2$. If the normalized versions
+of $f,h$ are named with respective bounds on the field norms
+$H_1,H_2$, multiply the right side by $H_1H_2$.
+\end{prop}
+
+\begin{proof}
+By homogeneity take $L=1$. The field $B(f,z)$ has the form
+$V'(f\otimes w)$ with $V'=(I_{\cU}\otimes B)(I_{\cA}\otimes V)$
+up to permutation. It is admissible with the same bound, since
+$\tr_{\cU} V'(V')^*=B(I_{\cA}\otimes\tr_{\cU}VV^*)B^*$.
+Apply \eqref{eq:kv} to both $V,V'$ outside one set $\mathcal N$
+of mass at most $2\exp(-K^{e/4})$, increasing the absolute constant
+for the domain dimension.
+
+Omit the columns of $\mathcal N$ in the two pairings
+\eqref{eq:bandpair}. For $h$ use \eqref{eq:column} with $b_1=b^2$.
+For $B_f^*h$ one may take $b_1=b^2\sqrt{\dim Y}$. Indeed the map
+$f\otimes h\mapsto B_f^*h$ just rearranges the entries of $B$.
+Its operator norm is bounded by $\|B\|_F\le\sqrt{\dim Y}$.
+The total price of the omitted columns is at most
+$1000 b^2(1+\sqrt{\dim Y})\sqrt{d\mu(\mathcal N)}\|w\|_2$,
+which is at most $\|w\|_2/\sqrt m$ by the threshold.
+
+\hdr{One perpendicular slot}
+For each label $y$ put $D_y=f_yJ_0-J_f$. This map has norm
+at most $2b$, annihilates $p_y$, and sends $p_x$ to $f_y-f_x$.
+Let
+\[
+     \eta_y=\big[B(D_y\otimes I_{\mathcal C})\big]^*h_y
+                      \in p_y^\perp\otimes\mathcal C.
+\]
+Average the $m$ insertions of $\eta_y$ among $m-1$ copies of
+$p_y$, carrying the $\mathcal C$ coordinate along, and call the
+result $I_y$. The placements are orthogonal, so
+$\|I_y\|\le2b/\sqrt m$. Set
+\[
+       L_x'=w_x\otimes s_x\otimes p_x,\qquad
+       R_y'=I_y\otimes p_y,\qquad F_v=K_v V .
+\]
+After the natural permutations, the following identity is exact:
+\begin{equation}\label{eq:coherent}
+ \langle(F_v\otimes I)L_x',R_y'\rangle
+    =\langle s_x,s_y\rangle
+       \langle B(f_y-f_x,F_v w_x),h_y\rangle .
+\end{equation}
+The $m-1$ unaffected positions give
+$\langle p_x,p_y\rangle^{m-1}$, and the appended position gives
+the missing factor. No division by an inner product occurs, even
+if it vanishes.
+
+Form the matrices $\mathcal L',\mathcal R'$ with columns
+$\sqrt{\mu_x}L_x'$ and $\sqrt{\mu_y}R_y'$. On expanding the two
+sides of the difference in \eqref{eq:weak} by \eqref{eq:bandpair},
+their good-column difference, before multiplying by $1000$, is
+\[
+ \sum_{r,\,v\notin\mathcal N}
+     \left\langle
+       (F_v\otimes I)\mathcal L' Q_r'e_v,\,
+                          \mathcal R' P_r'e_v\right\rangle .
+\]
+Indeed the terms from $B_f^*h$ use $f_y$ and those from $B(f,z)$
+use $f_x$, giving \eqref{eq:coherent} with the same pair of
+projection entries. Cauchy--Schwarz, orthogonality of the
+projections on each side and \eqref{eq:kv} bound this sum by
+$\exp(C(D+1)/e)\|\mathcal L'\|_F\|\mathcal R'\|_F$.
+The two Frobenius norms are $\|w\|_2$ and at most $2b/\sqrt m$.
+Restoring the multiplier and the omitted columns proves \eqref{eq:weak}.
+\end{proof}
+
+If a test is only within $L^2$ error $\delta$ of $Vw$, replacing it
+by this approximation costs at most $2000 b^2\sqrt M L\delta$
+for unit-bounded $f,h$ by \eqref{eq:fullgrowth}. In the combined
+tangent estimate one may weaken $m^{-1/2}$ in \eqref{eq:weak} to
+$m^{-0.225}$ and include an additive $\epsilon$ in the coefficient
+of $L\|w\|_2$, as in the common error bound for both product rules.

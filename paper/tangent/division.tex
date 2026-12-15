@@ -1,0 +1,171 @@
+\section{Division of symmetric polynomials}\label{sec:division}
+
+We finish the proof of Theorem~\ref{th:transfer} by showing that
+\eqref{eq:caps}--\eqref{eq:independent} are incompatible. The aim
+is to distinguish common from independent labels with a single
+projector. Its construction uses a truncated inverse of the pairing in
+\eqref{eq:caps}. A filter controls the error uniformly over all the
+constraints that were added in the selection procedure. The division is performed on many copies of the selected signals. In this section products of tensors on the two inputs denote tensor products followed by the two separate orthogonal symmetrizations, without factorial factors.
+
+\subsection{Extending the second input}
+
+In the terminology of Section~\ref{sec:transfer}, fix a small upper bound $R_0\ge4$ for $\|C_s\|/\tau$ and all the test norms of $N$. Then $\|Z\|\le R_0$. For each label, define $z$ by $\langle t,z\rangle=\langle X\otimes t,Z\rangle$. By \eqref{eq:caps}, $z$ lies in the dual unit ball of $N$. By separation this is the convex hull of the ordinary unit ball and the vectors $B_l^*b$, $\|b\|\le1$. Approximate $z$ by an average of $L_1=\lceil100R_0^2\rceil$ independent samples from such a representation. The expected squared error is at most $R_0^2/L_1$. Absorb an error of norm at most one and all ordinary samples in $z_0$, giving
+\[
+ z=z_0+B^*b,\qquad
+ B=L_1^{-1/2}\bigoplus_{j=1}^{L_1}B_{l_j},\qquad
+                     \|z_0\|\le2,\quad\|b\|\le1 .
+\]
+Here $B$ maps a single vector to the indicated vertical stack. Ordinary samples use the zero map, and $b$ is the stack of the individual witnesses divided by $\sqrt{L_1}$. Each test range can be identified with the range of the linear map. Restrict to the largest probability cell with the same ordered list of indices. The log cost is small since the log test count is small. This fixes $B$, leaving $b,z_0$ label dependent. The independent probability in \eqref{eq:independent} is now at most $\exp(-K^f/2)$, since independence pays at most twice the log cost.
+
+Use unit signals
+\[
+ p_1=X,\qquad p_2=2^{-1/2}(Y,BY,\sqrt{2-\|Y\|^2-\|BY\|^2}).
+\]
+Extend $Z$ and the maps $B_l$ by zero on the extra coordinates and include the full norm in $N$. The bound on the supremum in \eqref{eq:caps} still holds. Set
+\begin{equation}\label{eq:liftdiv}
+ \begin{aligned}
+    p&=p_1\otimes p_2,\qquad
+        \zeta=Z+p_1\otimes(-B^*b,b,0),\qquad
+              c=\langle p,\zeta\rangle=c_0/\sqrt2,\\
+    d'&=\zeta/c-p
+      =p_1\otimes d_0 + c^{-1}[(I-P_{p_1})\otimes I]Z,\qquad
+       d_0=c^{-1}(z_0,b,0)-p_2 .
+ \end{aligned}
+\end{equation}
+The terms involving $B$ cancel in the pairing. Thus $d_0\perp p_2$, $c^{-1}\le3$ and $\|d_0\|\le10$.
+
+\subsection{A filter on the constrained input}
+
+We also use the complexification of the extended norm $N$, defined by
+the same list of real maps acting on complex vectors with their Hilbert
+norms. In either scalar field, every vector $u$ of the dual unit ball
+admits the decomposition
+\begin{equation}\label{eq:filteratoms}
+ u=u_0+\sum_{j=1}^{L_1}\alpha_j B_{l_j}^*w_j,\qquad
+ \|u_0\|\le2,\quad\alpha_j\ge0,\quad\sum_j\alpha_j\le1,\quad
+                              \|w_j\|\le1
+\end{equation}
+by the same sampling argument. Give each test $L_1$ distinct indices so repeated occurrences in \eqref{eq:filteratoms} can use distinct indices. With $H'$ the resulting count, choose a positive integer $t_0=O(1+\log(1+H'))$ so $(1+2\cdot4^{-t_0})^{H'}\le1+10^{-12}$. For the second input in symmetric degree $N'$ and nonempty tuples of multiplicities with $\sum n_l\le N'$ and every nonzero $n_l\ge t_0$, set
+\[
+ T_{\mathbf n}=\left(\bigotimes_{l:n_l>0}B_l^{\otimes n_l}\right)\otimes I,\qquad
+ \mathcal Q_{N'}=\sum_{\mathbf n}4^{-2\sum_l n_l} T_{\mathbf n}^*T_{\mathbf n}.
+\]
+The maps are restricted to symmetric inputs. The identity uses the remaining positions. The order of the occupied
+slots can be fixed arbitrarily since the input is symmetric. Each $\|B_l p_2\|\le1$, so the quadratic test of $\mathcal Q_{N'}$ on $p_2^{\otimes N'}$ is at most $10^{-12}$ by the geometric series for the allowed multiplicities.
+
+Let $S=\E P_{p_2^{\otimes N'}}$. There is a contraction $P_{N'}$ with
+\begin{equation}\label{eq:divfilter}
+ \begin{aligned}
+       P_{N'} S P_{N'}^*&\preceq S,\qquad
+        P_{N'}^*(I+\mathcal Q_{N'})P_{N'}\preceq I,\\
+       \E\|(I-P_{N'})p_2^{\otimes N'}\|^2&\le10^{-12}.
+ \end{aligned}
+\end{equation}
+On the support of $S$ put $D_1=\sqrt S(I+\mathcal Q_{N'})\sqrt S$ and
+$J=D_1^{-1/2}(\sqrt{D_1}S\sqrt{D_1})^{1/2}D_1^{-1/2}$. Then $JD_1J=S$, $0\preceq J\preceq I$. Take $P_{N'}=\sqrt S J S^{-1/2}$ there and zero on the kernel. The mean squared error is
+$\tr S(I-J)^2\le\tr D_1(I-J^2)=\tr S\mathcal Q_{N'}$.
+Indeed $P_{N'} S P_{N'}^*=\sqrt S J^2\sqrt S\preceq S$ and
+$P_{N'}^*(I+\mathcal Q_{N'})P_{N'}=S^{-1/2}JD_1JS^{-1/2}$ is the
+support projection of $S$.
+
+Consequently for either $T=P_{N'}$ or $T=(I+\mathcal Q_{N'})^{-1/2}$,
+\begin{equation}\label{eq:divatom}
+                 \|T_{\mathbf n}T\|\le4^{\sum n_l}.
+\end{equation}
+Thus applying $T^*$ to symmetric products of the indicated repeated atoms $B_l^*w$ and arbitrary further inputs costs at most $4$ per atom times the norm of the other inputs, for allowed multiplicities. This is the adjoint of \eqref{eq:divatom} since the adjoint of the symmetric inclusion symmetrizes. The bound holds when the other inputs are entangled with extra spaces. In an expansion of $u^{\otimes r}$ by \eqref{eq:filteratoms}, multiplicities below $t_0$ can use the raw norm at cost at most $R_0^{L_1 t_0}$ altogether. By the sum of weights, the total bound is then $R_0^{L_1t_0}6^r$ times the norm of the other inputs.
+
+\subsection{Inserting the unused copies}
+
+Apply Lemma~\ref{l:block} with $a=1$ to $p_1,p_2$ under the new law, using $f$ and $A_0$ from Section~\ref{sec:transfer}. The dimension requirement holds since we added a small number of copies of the second input and a scalar. Take the resulting $K^{f/32}\le m\le 2K^{f/16}$ and $\ell=\lfloor\delta m\rfloor$, $\delta=10^{-36}$. For $N'=m$ or $m-\ell$, either choice of $T$ in \eqref{eq:divatom}, and $0\le k\le 3\delta m$, we claim
+\begin{equation}\label{eq:divsymmetric}
+  \|(I\otimes T)^*((d')^k p^{N'-k})\|\le U\,10^{-6k},
+                                     \qquad \log U\ \text{small}.
+\end{equation}
+
+Split $Z=Z_0+Z_1$ according to Schmidt values at least one and
+less than one, respectively. The active first space for $Z_0$ has
+dimension $r_0\le R_0^2$. Complexify the spaces for the following norm
+estimate. If $u$ is a unit vector in that first space, then
+$v=(u^*\otimes I)Z_0$ has complex dual norm at most two. Indeed each
+of the real and imaginary parts of an admissible second input is
+admissible over the reals. Contracting $Z$ against either part gives
+a first vector of norm at most one by \eqref{eq:caps}, and the real
+projection from $Z$ to $Z_0$ can only decrease this norm. Pairing
+with $u$ and adding the bounds proves the claim.
+
+Consequently $Z_0^r$ is an average of $u^{\otimes r}\otimes v^{\otimes r}$
+with $v/2$ in that dual ball, times
+$\binom{r+r_0-1}{r}\le(m+1)^{r_0}$ for $r\le k$.
+To see this, insert a resolution of the identity on the first
+symmetric power of degree $r$ using a uniform unit vector $u$ in the
+active complex space. The second vector is $(u^*\otimes I)Z_0$. The
+resolution is
+\[
+               \E P_{u^{\otimes r}}=
+                 \Pi_{\rm sym}/\binom{r+r_0-1}{r}.
+\]
+Indeed the integral commutes with unitary changes of variables, and the diagonal form on pure powers is constant on the unit sphere. Comparing the coefficients in this form as a polynomial in the vector and its conjugate gives a scalar on the symmetric space. Trace gives the scalar. Terms with $r=0$ use the scalar convention, and positive powers of a zero summand can be omitted.
+
+Writing $s_i<1$ for the Schmidt values of $Z_1$, orthonormal symmetric monomials give
+\[
+           \sum_{b\ge0}2^{-b}\|Z_1^b\|^2
+                 =\prod_i(1-s_i^2/2)^{-1}\le \exp(R_0^2).
+\]
+Indeed for a multiplicity vector $(a_i)$ of sum $b$ the two symmetrizations cancel the multinomial multiplicity, leaving coefficient $\prod_i s_i^{a_i}$ on the two matching normalized monomials. Hence $\|Z_1^b\|\le e^{R_0^2}2^b$.
+
+For $j$ positions in the perpendicular complement of a unit vector and $N'-k$ copies of the vector itself, symmetrizing just these positions costs at most
+\[
+         \binom{N'-k+j}{j}^{-1/2}\le(k/N')^{j/2}\qquad(j\le k).
+\]
+After symmetrizing the perpendicular positions their placements among the signal copies are mutually orthogonal. This estimate holds on entangled inputs, and symmetrizing any subset before the full symmetrization leaves the answer unchanged.
+
+Use $j$ copies of the second term in the formula for $d'$ in \eqref{eq:liftdiv} and $k-j$ of the first. The $j$ first positions are perpendicular to $p_1$, and on the second side the $k-j$ copies of $d_0$ are perpendicular to $p_2$. Use the last estimate on each of these subsets with the $N'-k$ copies of the corresponding signal, before inserting any other positions. More explicitly, expand the $j$ positions as $r$ of $Z_0$ and $b=j-r$ of $Z_1$. The same perpendicular map on the first side commutes with symmetrization of the $j$ positions. Thus one can use the sphere expansion and the norm bound for $Z_1^b$, taking pure symmetric powers in each of the two groups before the perpendicular estimate. On the second side the $r$ second vectors of dual norm at most two are set aside until the application of \eqref{eq:divatom}. This costs at most $R_0^{L_1t_0}12^r$, including the short multiplicities. The other second positions, including those entangled with the first positions, have already received the perpendicular estimate on the copies of $d_0$.
+
+Summing the two binomial expansions gives the bound
+\[
+       U\big[(10+3(12+2))\sqrt{k/N'}\big]^k,\qquad
+              U=(m+1)^{R_0^2} e^{R_0^2} R_0^{L_1t_0}.
+\]
+Here $k/N'\le3\delta/(1-\delta)$, so the bracket is at most
+$10^{-6}$. All terms in $\log U$ are small. In particular
+$\log(m+1)=O(1+\log K)$, $t_0$ grows only with the logarithm of the
+test count, and $L_1$ is polynomial in $R_0$. This proves
+\eqref{eq:divsymmetric}.
+
+\subsection{The two experiments}
+
+On the separately symmetric space of bidegree $(m,m)$ take $P=I\otimes P_m$. Use $\mathcal B=I\otimes(I+\mathcal Q_{m-\ell})^{1/2}$ on the remaining $m-\ell$ pairs. It has norm at most two on the pure powers of any pair of actual signals, including independently chosen signals. Write $v=p^m$ and
+\[
+    A'=c^{-\ell}\sum_{k=0}^{\ell}(-1)^k
+               \binom{\ell+k-1}k (d')^k p^{m-\ell-k}.
+\]
+Multiplying by $\zeta^\ell=c^\ell(p+d')^\ell$ cancels degrees $1$ through $\ell$ in $d'$ by the Taylor formula for $(1+t)^{-\ell}$. The constant term is $v$. The remaining coefficients are bounded by $8^\ell$ by convolution. Apply \eqref{eq:divsymmetric} with $P^*$ to the error and with $\mathcal B^{-1}$ to $A'$. Since $\ell\ge100(1+\log U)$ and $c^{-1}\le3$, we obtain
+\begin{equation}\label{eq:divinverse}
+  \|P^*(\zeta^\ell A'-v)\|\le1/10,\qquad
+                                      \|\mathcal B^{-1}A'\|\le100^\ell .
+\end{equation}
+For example the first norm is bounded by $\ell 8^\ell U10^{-6\ell}$.
+
+On one pair of inputs use the fixed map
+\[
+  \mathcal A(u\otimes(t,d_1,l))
+     = \big(C_s(u,t)/\tau,\ u\otimes(d_1-Bt)\big).
+\]
+Then $\zeta=\mathcal A^*((\tau/h)W_x,p_1\otimes b)$, from a vector of norm at most two. On the separately symmetric input of degrees $m,m$ form
+\[
+   Y_*=(\mathcal A^{\otimes\ell}\otimes\mathcal B)P,\qquad
+                    E=\one_{[10^{-10\ell},\infty)}(Y_*^*Y_*) .
+\]
+We first include each symmetric space in the tensor product of the first $\ell$ positions and the symmetric remaining positions. Thus tensoring $\ell$ copies of the preceding witness with $\mathcal B^{-1}A'$ gives a vector of norm at most $200^\ell$ whose image by $Y_*^*$ is $P^*(\zeta^\ell A')$.
+
+Use the states $R_m,S_m$ of Lemma~\ref{l:block} for the common and independent labels. On the common label, $\E\|(I-P)v\|\le10^{-6}$ by \eqref{eq:divfilter}. Since $P$ is contractive, $\E\|(I-P^*)v\|^2\le2\cdot10^{-6}$. By \eqref{eq:divinverse} the adjoint image above is therefore within $1/5$ of $v$ with probability at least $0.99$. Its component outside $E$ has norm at most $10^{-5\ell}200^\ell<1/10$. Thus $\tr R_m E\ge1/2$.
+
+On the independent law, $P S_m P^*\preceq S_m$ by \eqref{eq:divfilter}. We may omit $P$ in bounding $\tr S_mY_*^*Y_*$ from above. For actual signals the second component of $\mathcal A$ vanishes identically. For independent labels the first has norm at most $\lambda$ outside probability $\exp(-K^f/2)$ by the restricted version of \eqref{eq:independent}, and at most $R_0$ everywhere. Therefore
+\[
+      \tr S_m E\le4\cdot10^{10\ell}
+            \big(\lambda^{2\ell}+e^{-K^f/2} R_0^{2\ell}\big)
+                              \le \exp(-10(A_0+1)m).
+\]
+For the first term use $\ell\ge\delta m/2$ and
+$-\log\lambda=10^{60}(A_0+1)$. For the second use
+$K^f/m\ge K^{15f/16}/2$, whereas $A_0+\log R_0+1$ is small. By \eqref{eq:binary} this implies $\Dq(R_m\Vert S_m)>A_0m$, contradicting Lemma~\ref{l:block}. This completes the proof of Theorem~\ref{th:transfer}.\hfill$\square$

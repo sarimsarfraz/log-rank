@@ -1,0 +1,203 @@
+\section{Doubling and the choice of parameters}\label{sec:conclusion}
+
+\subsection{Growth over a block}
+
+At the end of the block, including regularization for the next block when there is one, \eqref{eq:trialpoint} gives the first line of \eqref{eq:finaldata} with $W_i$ the $i$th trial's tangent applied to the block-start field, subsequently restricted to the final labels. The test moment comparison in Section~\ref{sec:blocks} gives the second line with negligible trace error. We do not recompute any of the old maps on a new law.
+
+Project the coefficient rows at the end of the block to the monomials of total degree one in all variables introduced during this block. For the $i$th trial the result before multiplying by $\sqrt{s_0}$ differs in pointwise norm by at most $(n+1)\epsilon_1$ from $W_i X^{\rm start}$, with the mark interpreted as the new monomial. To verify this, the projection to degree zero in the variables of the block introduced before trial $i$ selects exactly $X^{\rm start}$ in the array just before that trial. This projection commutes with $W_i$. Replacing the derivatives by their projections incurs at most the stated error by \eqref{eq:trialpoint}. Every later added term has positive degree in a different set of new variables. Hence none contributes to this same sector.
+
+Consequently the stack $V_*$ of Section~\ref{sec:metric} occurs up to Frobenius error $(n+1)\epsilon_1$ in these projected rows after dividing by $\sqrt h$, since $s_0=h/T$. Right multiplication by $\sqrt\Theta$ gives a nuclear norm error
+at most $2(n+1)\epsilon_1$, since $\tr\Theta\le4$. Require
+\[
+                (n+1)\epsilon_1\le lw/(8\sqrt{R_0}),\qquad
+                G\sqrt\epsilon\le w/2 .
+\]
+The second inequality is \eqref{eq:ridgerequire}, with $\epsilon$
+the final covariance error of \eqref{eq:finaldata}. Projection of
+rows is contractive. Thus \eqref{eq:newgain} and $L_{\rm start}\ge l$
+give
+
+\begin{equation}\label{eq:doubleblock}
+                L_{\rm end}\ge\sqrt h\, L_{\rm start}\,w/(4\sqrt{R_0}).
+\end{equation}
+Take $h=(8\sqrt{R_0}/w)^2$. This gives a factor of at least
+two in one block. The bound applies on every final law supported
+on the selected labels and satisfying the change-of-law budget
+for the test. In particular it applies after the regularization
+that starts the next block.
+
+\subsection{Resolving the size dependencies}
+
+We give a simultaneous schedule. Its order matters, since the
+required derivative accuracy depends on the coefficient bound,
+which in turn depends on the number of blocks.
+
+\hdr{Number of blocks}
+The factors $M,c_n,\delta^{-1},G_0,1/w,R_0,G,C_3,h$ are small
+before choosing $H$ or the tolerances. Indeed \eqref{eq:squarecost}
+and \eqref{eq:largevariation} bound $\log(1/\delta)$ by a polynomial
+in $A_0$. The same then holds for $A_1^B=\log(1/g)$.
+Set
+\begin{equation}\label{eq:height}
+ \begin{aligned}
+   r_0&=64+n+\log h+2\log G,\qquad B_*=\lceil r_0^3\rceil,\\
+   H&=2(n+1)(1+B_* hG^2)^n .
+ \end{aligned}
+\end{equation}
+At a prefix of $l'$ trials the recurrence \eqref{eq:coefupdate}
+has $a_j\le4(1+l's_0G^2)^j$. Indeed increasing the base of the
+$j$th power by $s_0G^2$ adds at least $s_0G^2$ times the old
+$(j-1)$st power for $j\ge1$. As $l'\le B_*T$, this gives
+$\sum_j\sqrt{a_j}\le H$. Also $2^{B_*}l>2H$ for $l=1/2$.
+To see this, $\log B_*\le1+3r_0$ and
+$\log(1+B_*hG^2)\le5r_0$, whence
+$\log(4H)\le3+r_0+5r_0^2<r_0^3\log 2$.
+Thus $B_*$ is polynomial in $A_0$ and $H$ is small.
+
+\hdr{Projected-square errors}
+Choose
+\[
+   \eta=\frac{\xi}{8H^2},\qquad \zeta=\frac{\xi}{128},\qquad
+   d_0=B_*h C_3,\qquad
+   F_0=(2n+1)^2 d_0 H^4(1+d_0)^{2n} .
+\]
+These choices give \eqref{eq:qtiny} by Section~\ref{sec:blocks},
+since $9/128<1/4$ and $c_n H^2 K^{-1/16}$ is negligible.
+For $\mathcal E=m_0^{-0.4}+\epsilon_1^2+s_0$, the forced
+recurrence \eqref{eq:badupdate} has the bound
+\[
+       b_k\le l's_0 C_3 H^4\mathcal E\,(1+l's_0 C_3)^k .
+\]
+Use the same increment inequality as for $a_j$, with the increase
+in the factor $l'$ paying the constant forcing term also for $k=0$.
+Consequently $(\sum_k\sqrt{b_k})^2\le F_0\mathcal E$.
+Put
+\begin{equation}\label{eq:tolerance}
+ P_1=\frac{16\sqrt{R_0}(n+1) F_0}{w\zeta^2},
+ \qquad \epsilon_1=P_1^{-1},\qquad T=\lceil hP_1\rceil .
+\end{equation}
+Then $s_0\le P_1^{-1}$ and
+$16\sqrt{R_0}(n+1)\epsilon_1\le w$. Taking $m_0\ge P_1^3$
+ensures $\mathcal E\le3/P_1$ and hence $F_0\mathcal E\le\zeta^2$.
+Moreover the final moment error $1/(R_0G^2)$ gives
+$G\sqrt\epsilon\le1/\sqrt{R_0}\le w/2$ in \eqref{eq:ridgerequire}.
+
+\hdr{Degree and accuracy}
+For a sufficiently large absolute $U_0$, take
+\[
+ m_0=\left\lceil\exp(A_1^{U_0})P_1^3\right\rceil,\qquad
+ m_{\max}=m_0^{(2+D_0/e)^B},\qquad
+ \epsilon_{\rm trial}=\frac{w}{8GHP_1m_{\max}} .
+\]
+The precision meets the requirements following \eqref{eq:trialpoint}
+for every returned degree. Here $U_0$ can meet all lower bounds
+on $\log m_0$ in \eqref{eq:endthreshold} and \eqref{eq:searchrange}.
+Neither $P_1$ nor the exponents defining the small factors depended
+on this choice. For all permitted degrees and returned precisions
+the quantities $\log m$, $\log(1/\epsilon')$ and $\log C_*$
+are polynomial in $A_0+\log m_0+1/\sigma$ by
+Proposition~\ref{p:search} and \eqref{eq:compress}.
+
+\hdr{Budgets for changes of law}
+Take $J_0$ from Section~\ref{sec:search} for $D_0$ and set
+\[
+             \sigma=\frac1{10^5(B_*+1)(J_0+2)} .
+\]
+Regularize the initial normalized coefficient array at rate $0.19$
+and cost at most $K^{0.19+\sigma}$. In a block starting at rate $a$
+the first restriction and the search cost at most $1+K^{a-2\sigma}$.
+The returned $a_*$ lies between $a-(12J_0+1)\sigma$ and $a-\sigma$.
+The prepared test has rate $a_*-14\sigma$. The total cost of all
+trials, including their final restrictions, is bounded by
+\[
+          T\big(K^{2e}+2\log(10^4G/w)\big)\le K^{0.05}.
+\]
+In particular every prefix before the next trial has cost at most
+$K^{a_*-17\sigma}$, as required by Proposition~\ref{p:search}.
+After the trials regularize the new normalized array at rate
+$a_*-18\sigma$ and cost $K^{a_*-17\sigma}$. Induction shows that
+after $j$ blocks the next rate lies in
+$[0.19-j(20+12J_0)\sigma,0.20]\subset[0.12,0.20]$.
+This also verifies $a_*\ge0.10$ at every use.
+
+The cost since test preparation through this last regularization
+is at most $K^{a_*-16\sigma}$, giving the required stability of
+$Z^0$. The whole block costs at most $K^{a-\sigma}$, giving the
+stability of $Y$. In either application the trace error is at most
+$C(8H)^2 K^{-\sigma/3}$ by Lemma~\ref{l:reg}, below
+$1/(R_0G^2)$ on increasing the threshold. The initial regularization
+and the sum over all blocks cost less than $K^{1/4}$ on the
+evolving side.
+
+\hdr{Final threshold}
+Since $1/\sigma$ is polynomial in $A_0$, all requirements above,
+including $B_*TC_*\le K^{e/2}$ and the thresholds for tentative
+extensions in the search, follow from $\log K\ge A_0^{C_1}$
+for sufficiently large absolute $C_1$ chosen last. To check this
+uniformly in $D$, put $x=\log K$. Any fixed power of
+$20(D+1)+\log(2+x)$ is bounded by $x$ when $x\ge(2+D)^N$
+with $N$ sufficiently large. Indeed bound the power of the sum by
+a fixed multiple of the sum of the powers and use
+$(\log(2+x))^{C_1}=o(x)$.
+
+These choices prove \eqref{eq:invariant} inductively, using
+\eqref{eq:doubleblock} for its fidelity clause. At the end
+$L\ge2^{B_*}l>2H$, impossible since
+$\|V\sqrt\Theta\|_*\le\|V\|_F\|\sqrt\Theta\|_F\le2H$.
+This excludes the second case of Section~\ref{sec:bal}.
+
+\subsection{From the exclusion to communication}\label{sec:cost}
+
+\begin{prop}[Uniform rectangle threshold]\label{p:boxes}
+There exists an absolute integer $N\ge6$ such that, for integers $D\ge2$
+and numbers $K\ge2$, $2\le R\le K^D$ satisfying
+$(2+D)^N\le\log K$, every sign matrix of rank at most $R$ has a
+constant rectangle with both marginal masses at least
+$\exp(-(K\log R+K/2+5))$ under any specified pair of laws.
+\end{prop}
+
+\begin{proof}
+Increase $N$ to meet the preceding polynomial threshold. Also
+$1+D\log K\le K^{1/4}$ in this range. Indeed $D\le(\log K)/64$
+and $\log K\ge4096$, so one can use
+$K^{1/4}\ge(1+(\log K)/8)^2$. Hence
+$R\exp(-K^{1/4})\le1/2$. Lemma~\ref{l:balance} applies, and the
+iteration has excluded its second conclusion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Fix $N$ from Proposition~\ref{p:boxes}. For the rank $r$ of the
+specified encoding, put
+\begin{equation}\label{eq:parameters}
+ \begin{aligned}
+  t&=\log(2+r), & c&=1/(N+2),& A_*&=100\cdot11^N,\\
+  D&=\lceil t^c\rceil+2, & K&=\exp(A_* t^{1-c}), & R&=2+r .
+ \end{aligned}
+\end{equation}
+This choice works without a lower cutoff on $r$. Since $t\ge1/2$,
+both $t^c$ and $t^{1-c}$ are at least $1/2$. Hence $2+D\le11 t^c$
+and
+\[
+       (2+D)^N\le 11^N (t^c)^N\le A_* t^{1-c}=\log K
+\]
+by $(N+1)c=1-c$. Also $D\log K\ge t$, so $R\le K^D$.
+
+On each submatrix, the sign encoding is a nonzero multiple of the
+given encoding plus a constant matrix. It has rank at most $r+1$.
+In fact Proposition~\ref{p:boxes} covers all sign matrices of rank at
+most $r+2$, just as required for Lemma~\ref{l:peel} with
+$R_1=r+1$ and $A=Kt+K/2+5$.
+For clarity, writing $v=t^{1-c}$, we have $t\le2v^2$ because
+$c\le1/2$ and $t\ge1/2$. Thus $K\ge(1+50v)^2\ge\max(17,2+t)$.
+In particular $1+\log(2R_1)\le K$ and $1+A+\log(2R_1)\le2K^2$.
+The resulting bit cost is at most $200K^3\le K^5=\rateB(r)$ for
+$C=5A_*$.
+
+Fix this protocol before specifying $\mu$. The set reaching the root
+is $X\times Y$. At each question only one margin of the current
+rectangle is restricted, so every leaf is a rectangle. Pad the tree to
+its depth $d$ with dummy questions if fixed-length transcripts are
+desired. Its nonempty fibers form a partition and are monochromatic,
+since the decoder uses only the transcript. Their masses sum to one
+under every joint law. One is at least $2^{-d}\ge 2^{-\rateB(r)}$.
+\end{proof}

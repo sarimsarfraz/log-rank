@@ -1,0 +1,190 @@
+\section{A pointwise optimization and transport of tests}\label{sec:optimize}
+
+Suppose a unit-bounded target $u$ is approximated by a sum of
+bilinear terms. We will select one of their first arguments as a
+new target. Its dimension will be smaller in the application.
+To return a derivative test on this new field to a test on $u$,
+we need maps chosen before the final law and the tangent are known.
+The logarithmic penalty below controls the norms of those maps
+even if the selected argument varies only on a very small scale.
+Here $u$ denotes the target of the fit. The later mark may be different.
+
+\subsection{The logarithmic penalty}
+
+Let $2\le j\le J$ index fixed bilinear maps $B_j:\cA_j\otimes\mathcal C_j\to Y$ with nondecreasing norm bounds $1\le L_j\le L_*$. Empty groups are permitted, using zero-dimensional spaces. All
+variable spaces and maps in this section are real. Suppose on the initial support there are fields $a_j,c_j$ of norm at most one with
+\begin{equation}\label{eq:fit}
+        \Psi(t)=\langle u,t\rangle-\tfrac12\|t\|^2\ge s,\qquad
+                         t=\sum_{j=2}^J B_j(a_j,c_j),\quad 0<s\le1/4.
+\end{equation}
+Choose
+\begin{equation}\label{eq:fitparams}
+ H=10^6(J+1)\log(10^6(J+1)L_*/s)/s,\quad
+ \lambda=H^{-2},\qquad \rho_q=\frac{s}{1000(J+1)L_q H}.
+\end{equation}
+Assume that on every law used in the selection, for each fixed unit vector $b'\in\cA_j$,
+\begin{equation}\label{eq:external}
+      \E\|B_j(b',\cdot)^* u\|^2
+                     \le s^2/(100 J^2 H^4).
+\end{equation}
+This is an operator norm bound on $\tr_{\mathcal C_j}B_j^*\Gamma_u B_j$. Only the covariance of the target and the fixed maps are involved.
+
+Start with $q=J$ and proceed downwards. In a step at $q$, earlier removals have supplied fixed centers $b_j$ of norms at most $H$ for $j>q$. Write
+\[
+    t=\sum_{j=2}^q B_j(a_j,c_j)+Fv,\qquad
+    Fv=\sum_{j>q}B_j(b_j,c_j),\qquad v=\bigoplus_{j>q} c_j .
+\]
+Keep a fixed variable $x=(a_j,c_j)_{2\le j\le J}$ and let $P$
+extract $a_q$. The unused $a_j$ for $j>q$ occur only in the
+quadratic penalty and are zero at a maximum. In this section we suppress the label subscript of all fields. For a center $b'$ of norm at most $H$ and $\rho=\rho_q$, maximize pointwise over the whole variable space
+\begin{equation}\label{eq:objective}
+          \Phi_{b'}(x)=\Psi(t)
+             -\frac\lambda2\big(\|x\|^2+\log(1+\|Px-b'\|^2/\rho^2)\big).
+\end{equation}
+Since $\Psi\le1/2$, the objective tends to $-\infty$ with $\|x\|$,
+so continuity gives a global maximizer. The label set is finite
+and the choices can be made separately at each point. For nonnegative value one has $\|x\|\le H$ and $\|u-t\|\le1$ since $\Psi(t)=\|u\|^2/2-\|u-t\|^2/2$.
+
+\begin{lemma}\label{l:optimize}
+Given $0<\beta\le1/100$, one can select $q\ge2$, centers and pointwise maximizers of positive value, and a fixed $w\ge\rho_q$ with
+\begin{equation}\label{eq:bin}
+         w^2\le\rho_q^2+\|Px-b'\|^2\le(1+\beta)w^2,\qquad
+                          y'=(Px-b')/(2w).
+\end{equation}
+On the selected law $y'$ has norm at most one and variance at least
+$1/400$. One can require scalar regularity including linear tests
+of $y'$ at any rate allowed by Lemma~\ref{l:reg}. Put
+$R=10^6(J+1)L_*H/s$, so $1/\rho_q\le R$ for every $q$. There are
+at most $\lceil4H^2\rceil+J$ iterations. Each uses at most one
+regularization and restrictions of total cost at most
+$1+\log(1+(2HR)^2/\beta)$.
+\end{lemma}
+
+\begin{proof}
+Start with center zero. The initial candidate gives a uniform lower bound $s-s/(20(J+1))$ on the objective. Indeed for every $q$,
+\[
+        \tfrac\lambda2\big(2J+\log(1+4H^2/\rho_q^2)\big)
+                  \le s/(20(J+1))
+\]
+by \eqref{eq:fitparams}, using $\log H\le3\log(10^6(J+1)L_*/s)$. Optimize and bin $\|Px-b'\|^2$ in intervals of width $\beta\rho_q^2$,
+beginning at zero. There are at most $1+(2HR)^2/\beta$ possible
+indices. Take a most probable bin and set $w^2$ equal to its
+lower endpoint plus $\rho_q^2$. This proves \eqref{eq:bin}
+and the bin cost. In particular $\|y'\|\le\sqrt{1+\beta}/2$.
+
+If $w\le2\rho_q$, remove this nonlinear group by fixing $b_q=b'$ in its first slot. Replacing $B_q(a_q,c_q)$ by $B_q(b',c_q)$ changes $t$ by at most $3L_q H\rho_q$. The unpenalized score therefore changes by at most this amount plus half its square. Drop the penalties for $a_q$ and the current logarithm, and, if any nonlinear group remains, start at $q-1$ with center zero. The new logarithm costs at most $s/(20(J+1))$ at the old candidate. Thus the uniform lower bound decreases by less than $s/(10(J+1))$. Optimize again.
+
+If $w>2\rho_q$, regularize $y'$ at the desired rate. If its variance is at least $1/400$ we are done. Otherwise write $r=2y'$ and restrict to $\|r-\E r\|\le1/4$, of probability at least $0.84$ by Markov. Set $b''=b'+w\E r=\E a_q$. Its norm is at most $H$, and
+\[
+                     \rho_q^2+\|a_q-b''\|^2\le(1/4+1/16)w^2 .
+\]
+At the old variables the new center therefore improves the uniform lower bound by at least $(\lambda/2)\log(16/5)\ge\lambda/4$. Optimize with this center and repeat at the same $q$.
+
+The lower bounds stay above $s/2$. Their total decreases are at most $s/10$, and they are bounded above by $1/2$. Thus there are at most $4/\lambda$ improvements. Removing all nonlinear terms is impossible. The remaining fit would have pairing with $u$ at least $s/2$ pointwise, while its expected pairing is at most $J H^2 s/(10J H^2)$ by \eqref{eq:external} and Cauchy--Schwarz. This proves the assertion. For example, if each individual
+space has dimension at most $K^{3D}$, $0.05\le\alpha\le0.20$
+and $0<\sigma\le1/100$, the variable space has dimension at most
+$K^{4D}$ and rate $\alpha$ can be obtained at total cost at most
+$K^{\alpha+2\sigma}$, provided $\log K$ exceeds a polynomial in
+\[
+       D+J+1/\sigma+\log(2+\log K)+\log(2L_*/(s\beta)).
+\]
+Indeed regularize each time at cost $K^{\alpha+\sigma}$ and absorb
+the count and bin costs using the displayed formulas for $H,R$.
+It is enough in \eqref{eq:external} to assume the bound on
+changes of this total cost.
+\end{proof}
+
+\subsection{Transporting a fixed test}
+
+Keep the data from \eqref{eq:bin}. Use the later tangent hypotheses of Section~\ref{sec:derivative}, naming the fields $u,h=u-t$, the variables divided by $H$ and the constant, with bound $b$. Let $\mathcal J$ be the Jacobian of $t$ with respect to $x$, varying with the label. Write
+\[
+      \Lambda=\lambda(I+P^*P/w^2),\qquad T=P/(2w).
+\]
+Given a test $z'$ for $W y'$ with pointwise norm at most $H'\ge1$, define
+\begin{equation}\label{eq:rotationtest}
+      z=(\Lambda+\mathcal J^*\mathcal J)^{-1}T^* z',
+                              \qquad z_{\rm old}=\mathcal J z .
+\end{equation}
+All fixed or label-dependent linear maps in these formulas act as the identity on the mark. The tests depend on the stationary variables and on $z'$, independently of the tangent. They satisfy
+\begin{equation}\label{eq:rotationcost}
+    \|\Lambda^{-1/2} T^*\|\le 1/(2\sqrt\lambda),\qquad
+     \|z\|\le H'/(2\lambda),\qquad
+                    \|z_{\rm old}\|\le H'/(4\sqrt\lambda).
+\end{equation}
+For the first bound use that $P$ is a coordinate projection.
+For the second factor the inverse through $\Lambda^{-1/2}$.
+For the last use the singular values $r/(1+r^2)$ of $A(I+A^*A)^{-1}$ for $A=\mathcal J\Lambda^{-1/2}$. Equivalently, the normal matrix after multiplication by $H^2$
+is $I+4T^*T+H^2\mathcal J^*\mathcal J$. Both transport maps
+have norm at most $H^2$, independently of $1/w$ and the coefficient
+norms.
+
+Assume $z$ is pointwise within a sufficiently small inverse moderate error of a fixed admissible space. We explain shortly how to arrange this. Provided $H,H',L_*,\rho^{-1},J$ are moderate, for any prescribed inverse moderate error $\epsilon_0$ we have
+\begin{equation}\label{eq:transport}
+ \begin{aligned}
+  &\big|\langle z',W y'\rangle_{L^2}
+                   -\langle z_{\rm old},W u\rangle_{L^2}\big|\\
+  &\qquad\le G_2 q(1+HH'/\lambda)^4
+               \big(L_q m^{-0.225}+\sqrt M\,\beta/\rho^2\big)+\epsilon_0,
+              \qquad G_2=C b^4\exp(C(D+1)/e).
+ \end{aligned}
+\end{equation}
+Here moderate bounds and reciprocal accuracies can be included logarithmically in the polynomial threshold. The dimensions of all the displayed variable spaces are subject to the physical dimension bound of Section~\ref{sec:derivative}. In particular the only coefficient norm in the leading error is the largest remaining nonlinear one.
+
+To prove \eqref{eq:transport}, differentiate \eqref{eq:objective}
+at a maximizer in an arbitrary direction. The derivative of the
+score pairs that direction with $\mathcal J^*h$ and the logarithm
+contributes $\lambda P^*(Px-b')/(\rho^2+\|Px-b'\|^2)$ to the
+penalty gradient. Replacing the denominator by $w^2$ gives
+\[
+     \mathcal J^* h=\Lambda x-\lambda P^* b'/w^2+e_1,\qquad
+                           \|e_1\|\le 2\lambda H\beta/\rho^2
+\]
+by \eqref{eq:bin}. Apply $W$ and pair with $z$. The constant terms have arbitrarily small cost by \eqref{eq:compress}. Use \eqref{eq:fullgrowth} for $e_1$. By Proposition~\ref{p:commute} we may replace $\langle z,W(\mathcal J^* h)\rangle$ by $\langle\mathcal J z,Wh\rangle$ at cost
+\[
+            C q\exp(C(D+1)/e)b^2 L_q HH'/(\lambda\sqrt m)
+\]
+plus arbitrarily small approximation error. Indeed for each of the at most $2q$ nonlinear coordinates apply the proposition to the relevant coordinate projection of $z$. For precision, if $z$ is approximated by $V z_0$ with $V$ an isometry onto an admissible space, use $(I\otimes P_i)V$ for the coordinate projection $P_i$. This is a contraction with the same partial trace bound. The proof of Proposition~\ref{p:commute} then uses $\|z_0\|_2$ in place of the norm of the projected test. No partial trace assertion on the projection of the space itself is needed. The fixed linear terms commute exactly.
+
+By \eqref{eq:productrule} we have
+\[
+               \|W t-\mathcal J W x\|_2
+                  \le C q b^2 H^2 L_q m^{-0.225}
+                         +q H^2 L_q\|W(1)\|_2 .
+\]
+Substitute $Wh=Wu-Wt$ and use \eqref{eq:rotationcost}. The remaining identity is
+$\langle z,(\Lambda+\mathcal J^*\mathcal J)W x\rangle
+=\langle z',T W x\rangle$, with $T W x=W y'$ up to the image of a constant. All approximation and constant-field errors may be made less than $\epsilon_0$ in total since their multipliers are moderate. Collecting these estimates proves \eqref{eq:transport}.
+
+\subsection{Preparing the tests before the tangent}
+
+Here is the promised admissible approximation for a chain of transports. Start with the constant test $\omega_d$, identified with $I_d/\sqrt d$ in \eqref{eq:self}. Use any sequence of the linear operations in \eqref{eq:rotationtest} on the nonmark coordinates, interspersed with fixed linear maps. Suppose the number of operations is polynomial in the governing parameters and the norms of fixed maps, coefficient bounds, inverse weights and reciprocal errors are moderate with common exponents. Take a separate unit program $v$ including a constant and naming the stationary variables at every level after normalization. It may differ from the later tangent programs. Its dimension is at most $K^{O(D)}$ for the lists used below.
+
+Each resulting field, including each intermediate $z$, can be approximated pointwise to arbitrary inverse moderate error by \eqref{eq:rot} with $s=v^{\otimes l}$ and moderate $l,\|\mathcal L\|$. To see this write $A=\mathcal J\Lambda^{-1/2}$. It is linear in the program, including a constant coordinate, so $A x_0=F_1(x_0\otimes v)$ for a fixed $F_1$ of moderate norm $L_0$. Indeed each nonlinear block freezes one named vector in a bilinear map, and the linear part uses the constant. For any $0<\eta\le(1+L_0^2)^{-1}$,
+\[
+ (I+A^*A)^{-1}
+       =\eta\sum_{i=0}^{k-1}\big[I-\eta(I+A^*A)\big]^i+E_k,\qquad
+                             \|E_k\|\le e^{-k\eta}.
+\]
+Obtain each factor by applying $I-\eta(I+F_1^*F_1)$ between an input $v$ and contraction with $v$ on the same program position. This operator is contractive on the entire tensor product, since
+its spectrum lies in $[0,1-\eta]$. One may use $\eta=R^{-18}$
+here. Indeed $\|\Lambda^{-1/2}\|\le H$, there are at most $2J$
+nonlinear derivative blocks of norm at most $L_* H$ before
+multiplication by $\Lambda^{-1/2}$, and the frozen linear row
+has norm at most $J L_* H$. For this single step use a direct
+sum program naming $x/H$ and one with bound two. Thus a coefficient
+norm $L_0\le 8(J+1)L_*H^2$ suffices and $1+L_0^2\le R^{18}$. Use a new position at each multiplication, composing on the physical register and leaving previous program outputs untouched. Pad shorter terms with identities. Thus the sum requires $k$ positions with coefficient norm at most $k\eta$. Also $A$ itself is obtained by $F_1$ on one position, appending the adjoint of the constant naming functional to recreate the output program position. In \eqref{eq:rotationtest} use
+\[
+     (\Lambda+\mathcal J^*\mathcal J)^{-1} T^*
+        =\Lambda^{-1/2}(I+A^*A)^{-1}\Lambda^{-1/2}T^*.
+\]
+Only moderate $k$ is required for any inverse moderate tolerance. A common program can instead use the tensor product of the
+individual program powers, one for each step. Its dimension
+exponents add. Use disjoint positions for each operation and form
+the whole composition before compression. The numbers of positions add and the operator norms multiply. By telescoping it suffices to choose the individual errors smaller than the target error divided by the number of operations and by the product of one plus their pointwise norm bounds. This is still inverse moderate. This proof allows very large fixed linear terms from removed groups.
+
+For each approximant in \eqref{eq:rot}, regularize its program
+$s$ and $s\otimes s$, jointly over the list, using
+Lemma~\ref{l:reg}. The swap calculation of Section~\ref{sec:rotation}
+gives the required scalar and linear tests after dividing the
+approximant by its coefficient bound. Use Lemma~\ref{l:rotate} on each and pass to one restriction of probability at least $1/2$ to make the approximations by projection pointwise as accurate as required. Indeed take the $L^2$ tolerances smaller by at least twice the square root of the list size and use Markov and a union bound. The exact fields are then also within the desired errors by the triangle inequality. Here $\dim\mathcal S\le K^{Dl}$ for moderate $l$ and it is
+$\log(2Dl)$ which enters the regularization threshold. In particular there is just one use of the quantitative compression bounds for each field, independently of the depth of the sequence. On subsequent restrictions the pointwise estimates persist. The exact tests are used in the identities \eqref{eq:rotationtest}--\eqref{eq:transport}.

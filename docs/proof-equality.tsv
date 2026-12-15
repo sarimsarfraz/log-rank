@@ -1,0 +1,3 @@
+declaration	module	identical_type_expression	identical_body_expression	kernel_definitional_equality
+LogRank.ScaleAffine.Role.active.eq_3	LogRank.ScaleModel.Twin	true	false	true
+LogRank.ScaleAffine.Role.partner.eq_2	LogRank.ScaleModel.Twin	true	false	true

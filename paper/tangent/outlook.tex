@@ -1,0 +1,32 @@
+\section{Constants and open questions}\label{sec:outlook}
+
+For the threshold exponent $N$ of Proposition~\ref{p:boxes} one may
+take $c=1/(N+2)$ and $C=500\cdot 11^N$. The proof gives existence
+of $N$ without estimating its least admissible value. Consequently
+we obtain no useful numerical crossover rank.
+
+The Lov\'asz--Saks question, whether $\DD(M)\le(\log_2 r)^A$ for
+some fixed $A$ and all large ranks, remains open. Our reduction would
+need cost polynomial in $\log r$ at the rectangle stage. Increasing
+the dimension exponent $D$ relaxes the constraint $r+2\le K^D$ but
+raises the required lower bound on $\log K$. Can the inverse theorem
+and the search for a persistent test use a smaller common threshold?
+
+\section*{Provenance and formalization note}
+
+\noindent\textsc{AI use declaration.}
+Sarim Sarfraz initiated and coordinated the research. He reports that
+\AISystem, an AI reasoning system in persistent mode, autonomously
+discovered the argument for Theorem~\ref{th:main}, including the
+product witnesses, the selection of tangent operators and the
+bounded-degree iteration. A separate \AISystem{} session had
+read-only access to the discovery drafts and formalized the proof
+in Lean~4. Antigravity assisted with specification checks. Codex
+assisted with editing, comparison of the statements, the consequences
+in Section~\ref{sec:corollaries} and supplementary Lean proofs
+for textbook protocols, coloring, exact communication and finite
+outputs. Sarim Sarfraz is the human contact.
+\ifx\Acknowledgments\empty\else
+\section*{Acknowledgments}
+\Acknowledgments
+\fi

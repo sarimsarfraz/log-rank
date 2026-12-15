@@ -1,0 +1,124 @@
+\section{Formal verification in Lean 4}\label{sec:lean}
+
+\subsection{What the formal statements assert}
+
+The definitions needed to formulate the principal theorem are in
+\code{Challenge.lean}. Their only rank is Mathlib's \code{Matrix.rank}
+over $\R$ for the matrix in the chosen encoding. The inductive judgment
+\code{Protocol f n} means that $f$ has a binary protocol of depth
+\emph{at most} $n$. A leaf of constant value is admissible at every
+budget. At budget $n+1$ an Alice node computes $F_{q(x)}(x,y)$, with
+both $F_0$ and $F_1$ admitted at budget $n$. A Bob node uses $q(y)$.
+In particular the choice of speaker at a node is public.
+
+For concision put $B=\rateB(r)$ and let $J(f,B)$ denote
+\code{JointRectangle f B}. For every nonnegative array $\mu$ on
+$X\times Y$ of sum one this predicate requires finite sets $S,T$ and
+a bit $b$ such that $f=b$ throughout $S\times T$ and
+$\sum_{(x,y)\in S\times T}\mu(x,y)\ge 2^{-B}$. The quantifiers over
+$\mu$ include correlated laws and laws with zeros. The following are
+expansions of the formal statements. Each of the first four begins
+with $\exists C,c\in\R$, $C>0$, $0<c<1$, independently of all
+subsequent data.
+
+\begin{itemize}
+\item \code{LogRank.tangent_bound : TangentBound}. For every pair of
+finite types $X,Y$, every injection $g:\bits\to\R$ and every
+$f:X\times Y\to\bits$, set $r=\rank(g\circ f)$. The conclusion is
+\[
+ \big(\exists n\in\mathbb N,\ \code{Protocol}\ f\ n\ \land\ n\le B\big)
+                         \ \land\ J(f,B).
+\]
+\item \code{LogRank.tangent_literal : TangentAudit.Literal}. For every
+$a\ne b$ in $\R$ and finite matrix $M$ with entries in $\{a,b\}$, take
+$r=\rank M$. The minimum tree depth for $\one_{\{M=b\}}$ is at most
+$B$, and the rectangle assertion holds for the real entries of $M$.
+\item \code{LogRank.tangent_zero_one : TangentAudit.ZeroOne}. For
+nonempty finite input types and a literal zero-one matrix of rank $r$,
+the minimum depth for its bits is at most $B$. This version states
+only the cost. The equivalences in \code{TangentAudit/Equivalence.lean}
+allow a change of $C$ when passing back to general encodings.
+\item \code{LogRank.TangentAudit.Transcripts.direct} proves
+\code{Statement} in the same namespace, for finite input types in
+arbitrary universes. With $a,b,M$ as for the literal statement, there
+exist $n\le B$, a plan choosing a speaker and a private bit function
+at each transcript, a real decoder $d$, and sets $S_w,T_w$ indexed
+by $w\in\bits^n$. With padding to $n$ bits the transcript equals $w$
+exactly on $S_w\times T_w$, where $M=d(w)$. For every $\mu$ as above
+there is a $w$ with both sets nonempty and mass at least $2^{-B}$.
+The plan, decoder and sets precede $\mu$. This gives the partition
+form of Theorem~\ref{th:main}.
+\end{itemize}
+
+The archive entry point \code{LogRank.challenge} in \code{Solution.lean}
+proves the conjunction
+\[
+\begin{aligned}
+ &\code{RankIdentity}\land\code{XorSubpower}\land
+   \code{AbelianSubpower}\land\code{XorLifting}\\
+ &\qquad{}\land\code{TangentBound}\land\code{GeneralSubpower}
+                  \land\code{ScaleBound}.
+\end{aligned}
+\]
+For the fifth conjunct alone, import \code{LogRank.TangentRun.Complete}.
+
+\subsection{A separate specification}
+
+The short file \code{SpecAudit.lean} defines \code{TextbookProtocol}
+as a tree with Boolean leaves and two types of query nodes. Evaluation
+branches on the actual bit. Depth is zero at a leaf and one plus the
+maximum child depth at a query. The theorem
+\code{textbook_stretched_exp_log_rank} states that some $C>0$ and
+$0<c<1$ work for every finite real matrix $M$ with
+$M_{xy}=0$ or $M_{xy}=1$. There exists a tree $t$ with
+\[
+          \one_{\{t(x,y)=\mathrm{true}\}}=M_{xy}
+           \quad\text{for all }x,y,\qquad
+          \operatorname{depth}(t)\le\rateB(\rank M).
+\]
+Empty types are allowed. The statement uses no project definition
+of rank, communication cost or rate. Induction on the original protocol
+constructs the tree. The proof thus reuses the main theorem while making
+its interpretation independently readable.
+
+The same file proves \code{textbook_coloring}, in the form of a map to
+$2^n$ colors for an integer $n\le B$ separating every ordered pair
+whose entry is one. The file \code{SpecAudit/FiniteOutputs.lean} proves
+the explicit cost and joint-law bound of Corollary~\ref{cor:alphabet}
+using sign encodings of the individual bits. The named product and
+group specializations in the archive also use signs. Other Boolean
+encodings follow by direct application of \code{tangent_bound}.
+For Corollary~\ref{cor:quantum} a separate file checks both cost
+bounds in the finite coherent model. It tracks the rank of the joint
+state and that of the same state restricted to inputs with answer one.
+
+\subsection{Reproduction and scope}
+
+The verification used stock Lean 4.36.0 and Mathlib v4.36.0, respectively
+at commits
+\begin{center}\small
+\code{611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9}\\
+\code{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}.
+\end{center}
+The frozen \code{Solution} import graph comprises $3\,222$ project
+modules with $41\,480$ declarations, counting generated declarations.
+The two new specification modules depend on this development. Neither
+is a premise of \code{Solution}. The source scan of project files found zero proof
+holes (\code{sorry}, \code{admit}, \code{sorryAx}), custom axioms,
+or uses of \code{native_decide}, \code{implemented_by}, \code{unsafe},
+\code{extern}, \code{partial}, \code{opaque} or \code{csimp}.
+The declaration audit checks the defining module and traverses axiom
+dependencies, including those of private helpers. For the main statements
+the output of \texttt{\#print axioms} is exactly
+\[
+                 \code{[propext, Classical.choice, Quot.sound]}.
+\]
+These are propositional extensionality, classical choice and soundness
+of quotients. The command \texttt{lake env leanchecker -{}-fresh -v Solution}
+replays compiled declarations in a fresh environment, including imports.
+The specification modules can be replayed by substituting their module
+names. This checks proof terms relative to the kernel and the indicated
+axioms. The correspondence of definitions to the intended problem, the
+exposition and comparisons with earlier work require mathematical review.
+
+\input{tangent/map}

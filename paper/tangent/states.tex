@@ -1,0 +1,257 @@
+\section{A comparison allowing a large auxiliary space}\label{sec:states}
+Two signals may have very different dimensions. We first compare the
+experiment in which they have a common label to the experiment in
+which their labels are independent. Our test will be a single effect.
+The price of the larger space will enter through the ratio of the
+\emph{logarithms} of the dimensions.
+
+\subsection{Grouping the registers}
+
+Take pairs of unit vectors $(u_x,v_x)$ under any finite law, with dimensions at most $p,p^b$ respectively, where $b\ge2$ is an integer. Write $I_{s,t}$ for the mutual information between the two groups of the state $\E[P_{u_x}^{\otimes s}\otimes P_{v_x}^{\otimes t}]$. For each integer $J_0\ge1$ there exists $N=(2b)^j$, $0\le j<J_0$, with
+\begin{equation}\label{eq:grouptelescope}
+                   I_{N,N}/N\le5\log p/J_0 .
+\end{equation}
+Indeed write $\alpha_n=H(\E P_{u_x}^{\otimes n})$ and
+$\gamma_n=H(\E(P_{u_x}^{\otimes b}\otimes P_{v_x})^{\otimes n})$.
+Partition the $bN$ first registers into $b$ equal groups. Conditional entropy subadditivity gives
+$I_{N,N}\le\alpha_N-\alpha_{bN}/b+I_{bN,N}/b$.
+Also $I_{bN,N}\le2\gamma_N-\gamma_{2N}$, by discarding all second registers in one half and all first registers in the other half of the $2N$-block state. By subadditivity the ratios $\alpha_n/n,\gamma_n/n$ cannot increase on passing to integer multiples. Therefore
+\[
+ \frac{I_{N,N}}N\le
+ \frac{\alpha_N}N-\frac{\alpha_{2bN}}{2bN}
+ +\frac2b\left(\frac{\gamma_N}N-\frac{\gamma_{2bN}}{2bN}\right).
+\]
+Sum over the $J_0$ scales and use $\alpha_1\le\log p$ and $\gamma_1\le2b\log p$.
+
+Conversely suppose an effect $G$ on a single pair has mean success at least $h>0$ on $u_x\otimes v_x$. For independent labels $x,z$ let $g(x,z)=\|G^{1/2}(u_x\otimes v_z)\|^2$. If $\PP(g(x,z)>\epsilon)\le\epsilon^N$ for $0<\epsilon<1$, then
+\begin{equation}\label{eq:groupmeasure}
+          I_{N,N}/N\ge h\log(1/\epsilon)-2\log2.
+\end{equation}
+Measure $G,I-G$ on each matched pair of the two groups. Under the product of the group marginals, conditionally on $x,z$ the results are independent with success probability $g(x,z)$. A string with $l$ successes has reference probability at most $\epsilon^l+\epsilon^N\le2\epsilon^l$. Under the original state the expected number of successes is at least $hN$, and the entropy of the string is at most $N\log2$. Compare the resulting classical laws by divergence and use monotonicity.
+
+
+\subsection{A uniform logarithmic moment estimate}
+
+The next lemma uses the letter $k$ for the concentration parameter. In applications $k$ is a fixed positive power of $K$. An auxiliary vector $\psi_x$ will also be called a program. There is no concentration hypothesis on this vector.
+
+\begin{lemma}\label{l:rel}
+Suppose $k\ge2$, $D\ge1$ and $a_x$ are real unit vectors of dimension $d\le k^D$ under a law $\mu$. Write $\omega=\E P_a$. Assume that for every effect $B$ and all $\lambda>0$,
+\begin{equation}\label{eq:relconc}
+   \PP\{a_x^\top B a_x>\tr\omega B+\lambda\}
+                           \le C\exp(-c k\lambda^2).
+\end{equation}
+Take fixed positive absolute $C,c$. Real tests suffice by taking real parts. Given a positive integer $m$, take arbitrary real unit programs $\psi_x$ of dimension at most $k^{Dm}$, and put
+\[
+   \xi=\E P_\psi,\quad R=\E(P_a\otimes P_\psi),\quad Z=\omega\otimes\xi .
+\]
+In eigenbases $Re_i=\lambda_i e_i$, $Zf_j=\mu_j f_j$, use the real random variable
+\[
+ Y=\log(\lambda_i/\mu_j)
+      \quad\text{with probabilities }\lambda_i|\langle e_i,f_j\rangle|^2,
+\]
+on pairs of positive probability. This is well defined since the
+support of $R$ lies in that of $Z$. There are constants $A_0,a_0>0$, with $A_0+1/a_0$ bounded by a polynomial in $D$, such that if $\log k$ exceeds a polynomial in $D+\log(2m)$,
+\begin{equation}\label{eq:logtails}
+  \PP(Y<-t)\le e^{-t}\quad(t\ge0),\qquad
+  \PP(Y>t)\le A_0 e^{-a_0t}\quad(t\ge A_0\log(2m)).
+\end{equation}
+Consequently
+\begin{equation}\label{eq:rellog}
+  0\le \Dq(R\Vert Z)=\E Y\le\sqrt{\E Y^2}
+       =\|(\log R-\log Z)\sqrt R\|_F\le A_0^2\log(2m).
+\end{equation}
+The constants and thresholds are uniform over the programs.
+\end{lemma}
+
+It suffices to prove the lemma for $C=2,c=1$. Indeed take
+$\beta=\min\{1,c\log2/\log(2+C)\}$. For $t\ge0$,
+$\min(1,Ce^{-ct})\le 2e^{-\beta t}$, as is seen by splitting at
+$t=(\log2)/\beta$. Replace $k$ by $\beta k$ and $D$ by $2D$.
+The dimension bounds persist once $k\ge\beta^{-2}$. We may therefore
+work in the stated normalization, with constants in the general
+case depending on the original $C,c$.
+
+For any probability law $\nu$ supported by $\mu$, concentration implies
+\begin{equation}\label{eq:post}
+   \|\E_\nu P_a-\omega\|_*
+                 \lesssim k^{-1/2}(1+\KL(\nu\Vert\mu)).
+\end{equation}
+Indeed the mean of $\exp(\sqrt{k}\,(a_x^\top B a_x-\tr\omega B))$ is bounded by integrating the tail. Apply Jensen's inequality after changing the law to $\nu$ and dividing by the likelihood ratio inside the logarithm. Take $B$ to be the positive spectral projection of the difference of the two means and use its trace zero.
+
+\begin{proof}[Proof of Lemma~\ref{l:rel}]
+\hdr{A positive contraction for a change of reference}
+
+For arbitrary states $\sigma,\omega$, $L\ge1$, set $D_0=\omega+\sigma/L$, and on its support take
+\[
+        C_0=D_0^{-1/2}(D_0^{1/2}\omega D_0^{1/2})^{1/2}D_0^{-1/2}.
+\]
+Extend by zero. Multiplication gives $C_0D_0C_0=\omega\preceq D_0$.
+The matrix $C_0$ is positive. Testing this inequality on each of its
+eigenvectors in the support of $D_0$ shows that the eigenvalue is
+at most one. In particular
+\begin{equation}\label{eq:c0}
+ C_0\sigma C_0\preceq L\omega,\quad C_0\omega C_0\preceq\omega,\quad
+                 \tr\omega(I-C_0)^2\le1/L.
+\end{equation}
+For the last inequality bound by $\tr D_0(I-C_0^2)=1/L$. This avoids changing the reference by a noncommuting spectral projection.
+
+\hdr{A two-state test}
+For constants $A>1,\alpha>0$ depending only on \eqref{eq:relconc} and $D$, every effect $J$ satisfies, under the same type of size condition,
+\begin{equation}\label{eq:relrare}
+ \tr ZJ\le1/M\quad\Longrightarrow\quad\tr RJ\le M^{-\alpha},
+                  \qquad (2m)^A\le M\le k^{4(D+1)}.
+\end{equation}
+We give the details because concentration is available for one signal
+only. Take $D'=4(D+1)$, $A=(10^6(D+1))^6$, $\alpha=100/A$. Suppose
+the assertion fails. Set
+\[
+       H_x=(I\otimes\psi_x^*)J(I\otimes\psi_x),
+       \qquad g_x=H_xa_x,\qquad \tau=M^{-2\alpha}.
+\]
+The event
+\[
+       \langle a_x,g_x\rangle\ge \tau,\qquad
+                        \tr \omega H_x\le M^{-1/2}
+\]
+has probability at least $\tau$. Indeed the first quantity is at most
+one and has mean greater than $M^{-\alpha}$. The second is nonnegative
+with mean at most $1/M$. Use $M^\alpha\ge2^{100}$.
+
+\hdr{A restriction and a common contraction}
+On this event use the unit field $u_x=g_x/\|g_x\|$. Minimize the
+event functional from Lemma~\ref{l:reg} for $u$ with $T=k^{1/4}$,
+relative to the conditioned law. For the resulting law $\nu$ and
+$\sigma=\E_\nu P_u$ we have
+\[
+  \KL(\nu\Vert\mu)\le 2\alpha\log M+k^{1/4}\log d,\qquad
+  k^{1/4}\Dq(\E_\nu[P_u\mid B]\Vert\sigma)\le1-\log\nu(B)
+\]
+for every event of positive $\nu$-probability. Only conditioning on
+events is needed in what follows.
+
+In \eqref{eq:c0} take $L=M^{6\alpha}$. By \eqref{eq:post},
+\[
+ \E_\nu\|(I-C_0)a_x\|^2
+ \le M^{-6\alpha}
+      +O\big(k^{-1/2}(1+k^{1/4}\log d+2\alpha\log M)\big)
+ \le \tau^2/8 .
+\]
+For the last comparison use $M\le k^{D'}$, $4\alpha D'<1/16$ and
+$M^\alpha\ge2^{100}$. Restrict to $\|(I-C_0)a_x\|\le\tau/2$ to
+obtain $\nu_1$, retaining at least half the mass. On its support,
+$\|C_0g_x\|\ge\tau/2$ by testing against $a_x$. Thus also
+$\|C_0u_x\|\ge\tau/2$. Put $\tilde u_x=C_0g_x/\|C_0g_x\|$.
+For every effect $H$ and every event of positive $\nu_1$-probability,
+\begin{equation}\label{eq:releffect}
+ \E_{\nu_1}[\langle\tilde u_x,H\tilde u_x\rangle\mid B]
+ \le \frac8{\tau^2}\left(L\tr\omega H+
+          k^{-1/4}(1+\log2-\log\nu_1(B))\right).
+\end{equation}
+Indeed apply \eqref{eq:deffect} to $C_0 H C_0$, using
+$C_0\sigma C_0\preceq L\omega$ and the preceding bound for the event
+intersected with the retained set.
+
+\hdr{Copies of the program}
+Let $n=\lceil M^{5\alpha}\rceil$ and $\Psi_x=\psi_x^{\otimes n}$.
+On the signal and $n$ program registers put
+\[
+ B_n=\frac1n\sum_{i=1}^n J_{0i},\qquad
+ \mathcal C=C_0\otimes I,\qquad
+ G=\one_{[1/n,1]}(\mathcal C B_n\mathcal C),
+\]
+where $J_{0i}$ acts on the signal and the $i$th program. Acting on
+$a_x\otimes\Psi_x$, each summand of the average has component
+$g_x\otimes\Psi_x$ in the line of program inputs. Its remaining
+component has norm at most one and is perpendicular to $\psi_x$
+in slot $i$ only. These errors are orthogonal for distinct slots.
+Consequently
+\[
+       \|B_n(a_x\otimes\Psi_x)-g_x\otimes\Psi_x\|\le n^{-1/2}.
+\]
+Since $B_n^2\preceq B_n$, we have
+$\|(I-G)\mathcal C B_n\|\le n^{-1/2}$. The failure amplitude of $G$
+on $\tilde u_x\otimes\Psi_x$ is at most $4/(\tau\sqrt n)\le1/2$.
+On the other hand, for each retained $z$ the compression $G_z$ of
+$G$ to $\Psi_z$ satisfies
+\[
+    \tr\omega G_z\le n\tr(C_0\omega C_0 H_z)
+                        \le n M^{-1/2},
+\]
+by $G\preceq n\mathcal C B_n\mathcal C$ and \eqref{eq:c0}.
+
+Set $\gamma=1/(64D')$. For each such $z$, the probability under
+$\nu_1$ that $\langle\tilde u_x,G_z\tilde u_x\rangle>M^{-\gamma}$
+is at most $\exp(-k^{1/8})$. Otherwise \eqref{eq:releffect} on this
+event would bound the conditional mean by
+\[
+             O(M^{15\alpha-1/2}+M^{4\alpha}k^{-1/8})<M^{-\gamma}.
+\]
+Here $(4\alpha+\gamma)D'<1/16$ and $M\ge 2^A$.
+
+\hdr{Contradictory information bounds}
+Use \eqref{eq:grouptelescope} and \eqref{eq:groupmeasure} for
+$\tilde u_x,\Psi_x$ under $\nu_1$ with
+\[
+      p=\lceil k^D\rceil,\quad b=mn,\quad
+      J_0=\left\lfloor\frac{\log k}{32\log(2b)}\right\rfloor,\quad
+      \epsilon=M^{-\gamma}.
+\]
+As $\log(2b)\le(5\alpha+2/A)\log M$ and $\log M\le D'\log k$,
+we have $J_0\ge\log k/(64\log(2b))\ge2$. At every scale
+$N=(2b)^i$ with $0\le i<J_0$, the probability bound just obtained
+is at most $\epsilon^N$, because $N\le k^{1/32}$. Thus $I_{N,N}/N$
+is at least $(3/4)\gamma\log M-2\log2$ at every scale. At one of them
+it is at most
+\[
+       5\log p/J_0\le320(D+1)(5\alpha+2/A)\log M
+                                         <(\gamma/4)\log M .
+\]
+This contradicts $\log M\ge A\log2$ and proves \eqref{eq:relrare}.
+
+\hdr{Logarithmic moments}
+
+Return to $Y$ from the statement of the lemma. Its second moment is the squared norm in \eqref{eq:rellog}. The negative tail satisfies $\Pr(Y<-t)\le e^{-t}$ by summing $\lambda_i\le e^{-t}\mu_j$ against the squared overlaps. For $(2m)^A\le M\le k^{D'}$, the projection onto the positive part of $R-MZ$ has reference probability at most $1/M$, hence $\tr(R-MZ)_+\le M^{-\alpha}$. Put $B=MZ+(R-MZ)_+$, and write $\sqrt R=\sqrt B\,U$, where
+$U=B^{-1/2}\sqrt R$ is a contraction since $R\preceq B$.
+By \eqref{eq:sqrt},
+\[
+ \|\sqrt R-\sqrt{M Z}\,U\|_F^2
+       \le\|\sqrt B-\sqrt{MZ}\|_F^2
+       \le \tr(B-MZ)\le M^{-\alpha}.
+\] On $\lambda_i>M^2\mu_j$, the corresponding entries of $\sqrt{M Z}\,U$ have summed squared absolute value at most $M^{-1}\sum_i\lambda_i\|Ue_i\|^2\le M^{-1}$. Consequently $\Pr(Y>2\log M)\le2M^{-\alpha}+2M^{-1}$.
+
+For the far tail one does not need a lower eigenvalue bound on $\omega$. By Cauchy--Schwarz,
+\[
+ \E e^{Y/2}
+  =\tr R^{3/2}(\omega^{-1/2}\otimes\xi^{-1/2})
+  \le\|R^{1/2}(\omega^{-1/2}\otimes I)\|_F
+          \|R(I\otimes\xi^{-1/2})\|_F
+  \le\sqrt d .
+\]
+Indeed $R\preceq I\otimes\xi$ by separability, so $R(I\otimes\xi^{-1})R\preceq R$. Integrate these bounds for $\E Y^2$, using the trivial bound up to $2A\log(2m)$, the intermediate estimate up to $2D'\log k$, and $\sqrt d\,e^{-t/2}\le e^{-t/4}$ above the latter threshold. This proves \eqref{eq:logtails} and \eqref{eq:rellog}, increasing $A_0$ by a polynomial in $D$. Indeed $a_0$ can be taken to be $\alpha/4$, shifting the threshold by at most $O(1/\alpha)$. All comparisons with negative powers of $k$ above require
+only the indicated polynomial threshold.
+\end{proof}
+
+\begin{cor}\label{c:states}
+Use $K$ as the base and $0<e<1$, $D\ge1$. Suppose the dimension bounds are $K^D$ and $K^{Dm}$ for the first and second signals. Assume that $a$ has scalar concentration at rate $e$. Put $U=2+D/e$. For unit signals, with the notation of Lemma~\ref{l:rel},
+\begin{equation}\label{eq:infomoment}
+                 \tr R^{1+b}Z^{-b}\le (2m)^{U^C}
+                    \qquad\text{for some }0<b<1/4,\quad 1/b\le U^C .
+\end{equation}
+For $0<\delta<1/4$ and every effect $J$,
+\begin{equation}\label{eq:rare}
+   \tr ZJ\le 1/T\quad\Longrightarrow\quad \tr RJ\le\delta ,
+             \qquad T=(2m/\delta)^{U^C} .
+\end{equation}
+The second assertion also holds for $a$ of norm at most one with scalar and linear concentration. It suffices that $\log K$ exceed a polynomial in $U+\log(2m/\delta)$, omitting $\delta$ in the first assertion.
+\end{cor}
+
+\begin{proof}
+For the unit signals apply the lemma with $k=K^e$ and dimension
+exponent $D/e$. In the nonunit case below the normalization of
+\eqref{eq:relconc} may reduce $k$ by a constant factor. There we
+can use $k=K^{e/2}$ and exponent $4(D+1)/e$. For \eqref{eq:infomoment} integrate the positive tail of $Y$ with $b=\min(1/8,a_0/2)$, using $\tr R^{1+b}Z^{-b}=\E e^{bY}$. For \eqref{eq:rare} use \eqref{eq:relrare} at $M=T$, which lies in its allowed interval after increasing the threshold on $\log K$. For a nonunit first signal use
+$\widehat a=(a/2,\sqrt{1-\|a\|^2/4})$.
+Every scalar test of this vector is a fixed sum of bounded linear and quadratic tests of $a$ and their products with a bounded Lipschitz function of $\|a\|^2$. Deviations from the expression evaluated at the test means are therefore bounded by a constant times the sum of the deviations of those tests. Recenter by integration, obtaining \eqref{eq:relconc} with absolute constants. Extend the effect by zero on the extra coordinate. Both traces are
+then divided by four. Apply the unit estimate at $\delta/4$, increasing
+$C$ in $T$ to absorb the factor four in its argument.
+\end{proof}

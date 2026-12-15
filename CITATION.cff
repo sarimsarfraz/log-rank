@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: >-
+  Cite this version for the Lean development. For the mathematical argument,
+  cite the accompanying article of the same title. Specify the commit used.
+type: software
+title: "Breaking the Polynomial Barrier for the Log-Rank Conjecture"
+authors:
+  - family-names: Sarfraz
+    given-names: Sarim
+  - name: "GPT-6.3 Astra"
+license: "Apache-2.0"
+version: "1.0.0"
+abstract: >-
+  Lean 4 proofs of a stretched-exponential upper bound in log rank for
+  deterministic communication on finite Boolean matrices and of the
+  associated monochromatic rectangle bound for arbitrary joint laws.
+  The full polylogarithmic conjecture remains open. The byline credits
+  Sarim Sarfraz and GPT-6.3 Astra. The latter is the autonomous AI reasoning
+  system that discovered the argument. A separate Astra session read the
+  discovery drafts and formalized the proof. Sarim Sarfraz initiated and
+  coordinated the work. Antigravity and Codex assisted with specification
+  checking. Codex also assisted with editing and supplementary proofs.
+keywords:
+  - log-rank conjecture
+  - communication complexity
+  - monochromatic rectangles
+  - Lean 4
+  - formal verification

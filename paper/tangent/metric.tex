@@ -1,0 +1,139 @@
+\section{A physical metric and a persistent gain}\label{sec:metric}
+
+Take $\mathsf S,\Theta,M,\eta$ as in \eqref{asq:1}, with $b_0$ given by Corollary~\ref{c:square}. We consider a second finite law with labels $x$, probabilities $\nu_x$, and real coefficient arrays $X_x$ of degrees through $n$. The columns are indexed by the coordinates of $s$, called the physical coordinates. Put
+\[
+ \begin{aligned}
+    A&=\E X_x, & V&=\operatorname{stack}_x\sqrt{\nu_x}X_x,&
+        E&=\operatorname{stack}_x\sqrt{\nu_x}(X_x-A),\\
+    &&L&=\|V\sqrt\Theta\|_*,& l_E&=\|E\sqrt\Theta\|_* .
+ \end{aligned}
+\]
+Thus $\|A\sqrt\Theta\|_*\ge L-l_E$ by the triangle inequality since the constant stack is an isometry. We use $\|V\|_F\le H$, $L\ge l$ with $l=1/2$ and $H\ge1$. In particular $L\le2H$ by Schatten Cauchy--Schwarz.
+
+\subsection{A relative amount of variation}
+
+If $l_E\le L/2$, Corollary~\ref{c:square} gives
+\[
+               \|Q(A)\mathsf S^\top\|_*\ge b L^2,\qquad b=b_0/4,
+\]
+provided $\eta H^2\le b l^2$. Indeed the constant stack has nuclear
+pairing at least $L/2$ and $\|A\|_F\le H$ by Jensen's inequality.
+We also have
+
+\begin{equation}\label{eq:qscenter}
+  \|(\E Q(X_x)-Q(A))\mathsf S^\top\|_*
+                         \le c_n\sqrt M\,l_E^2+c_n H^2\eta .
+\end{equation}
+Use $\mathsf S_0=Y(\sqrt\Theta\otimes\sqrt\Theta)$ from \eqref{asq:7}. The difference of squares after expectation equals the mean square of $X_x-A$. Replacing $\mathsf S$ by $\mathsf S_0$ thus costs at most $c_n\eta\,\E\|X_x-A\|_F^2$ by Frobenius Cauchy--Schwarz. For the remaining term decompose $E\sqrt\Theta=\sum_i t_i u_i v_i^\top$ with unit singular vectors and $\sum t_i=l_E$. The product of centered arrays uses the tensor square of this decomposition followed by contraction of the two label indices, then polynomial multiplication and right multiplication by $Y^\top$. On each $u_i\otimes u_j$ the contraction has Hilbert norm at most one by Cauchy--Schwarz on their label slices. Thus the corresponding nuclear norm is bounded by $c_n\sqrt M\,t_i t_j$. This proves \eqref{eq:qscenter} without an operator norm bound for contracting arbitrary entangled label indices.
+
+Use $\xi$ from \eqref{eq:squarecost}. We obtain the implication
+\begin{equation}\label{eq:qtiny}
+  \|\E Q(X_x)\mathsf S^\top\|_*\le \xi l^2,\qquad
+                            H^2\eta\le \xi l^2
+\end{equation}
+\begin{equation}\label{eq:largevariation}
+               \Longrightarrow\qquad l_E>\xi L,\qquad \delta=\xi/8 .
+\end{equation}
+Indeed $c_n,\sqrt M\le 2^{2s_n}$. If $l_E\le\xi L$ then
+$l_E\le L/2$ and the upper bound for $\|Q(A)\mathsf S^\top\|_*$
+is at most $[(1+c_n)\xi+c_n\sqrt M\,\xi^2]L^2<bL^2$,
+contradicting the lower bound. Neither $\xi$ nor $\delta$ depends
+on $H$ or $l$.
+
+\subsection{Changing the metric}
+
+Put $Q_0=V^\top V$. The fidelity of two positive matrices $B,C$ here means $\|\sqrt B\sqrt C\|_*$. It equals $\|B_1 C_1^*\|_*$ whenever $B_1^* B_1=B$ and $C_1^* C_1=C$, by polar decomposition. In particular $L$ is the fidelity of $Q_0,\Theta$.
+
+\begin{lemma}[Bounded change of metric]\label{l:metric}
+If $\tr\Theta\le4$ and $L\ge1/2$, there are a number $p$, a real
+matrix $A_*$ and a state $\Omega$ on the physical space with
+\begin{equation}\label{eq:metric}
+  L\le p\le2L,\qquad \|A_*\|\le8,\qquad
+     A_*^\top Q_0 A_*\preceq\Omega,\qquad p^2 A_*\Omega A_*^\top=\Theta .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In physical dimension $d$, form a positive definite matrix by adding
+a correction to the first Gram matrix only. Set
+\[
+   D=Q_0+\frac{\Theta}{256}+\frac{I}{256(d+1)},\qquad
+   C=D^{-1/2}(D^{1/2}\Theta D^{1/2})^{1/2}D^{-1/2}.
+\]
+Then $CDC=\Theta$. Since $\Theta\preceq256D$, monotonicity of the
+square root gives $0\preceq C\preceq16I$. The number
+$p=\tr(CD)$ equals $\|\sqrt D\sqrt\Theta\|_*$. To compare $p$ with
+$L$, use the stack of $V$ and $\sqrt{D-Q_0}$ as a factor of $D$.
+Projecting onto the first rows shows $p\ge L$. Conversely
+\[
+ p-L\le \|\sqrt{D-Q_0}\sqrt\Theta\|_*
+       \le\sqrt{\tr(D-Q_0)\tr\Theta}\le 1/2\le L .
+\]
+Take $A_*=\sqrt C/\sqrt p$ and $\Omega=A_*^\top D A_*$. Then
+$\tr\Omega=1$, and $A_* A_*^\top=C/p$ gives the last identity
+in \eqref{eq:metric}. The construction permits singular $\Theta$ and $C$.
+\end{proof}
+
+Define
+\begin{equation}\label{eq:weightedfield}
+                Y_x=X_x A_*,\qquad \E Y_x^\top Y_x\preceq\Omega .
+\end{equation}
+Every matrix $U$ on the same physical columns satisfies
+$\|U\sqrt\Theta\|_*=p\|U A_*\sqrt\Omega\|_*$, since the two products
+have equal row Gram matrices after scaling. Applying this to $E$ and
+using $\|\sqrt\Omega\|_F=1$ gives
+\begin{equation}\label{eq:varweighted}
+             \E\|Y_x-\E Y_x\|_F^2=\|E A_*\|_F^2
+                       \ge(l_E/p)^2>16\delta^2 .
+\end{equation}
+
+\subsection{Clipping a common test}
+
+Suppose $Z_x^0$ is a test of Frobenius norm at most one on the same physical columns as $Y$, with any additional row indices. We call it a common test when the same field is used for every step of a block. On its preparation law let $A_0=\E (Z_x^0)^\top Z_x^0$. For $R_0\ge1$ let $B=(\Omega+A_0/R_0)^{1/2}$ and
+\[
+                    C'= B^{-1}(B\Omega B)^{1/2}B^{-1}
+\]
+on the support of $B$, extended by the identity on its kernel. As in \eqref{eq:c0},
+\begin{equation}\label{eq:clipseed}
+     0\preceq C'\preceq I,\qquad
+               C' A_0 C'\preceq R_0\Omega,\qquad
+                   \tr\Omega (I-C')^2\le1/R_0 .
+\end{equation}
+Indeed $C'$ satisfies $C' B^2 C'=\Omega$.
+As $\Omega\preceq B^2$ we have $C'\preceq I$, and
+$\tr\Omega(I-C')^2\le\tr B^2(I-C'^2)=(\tr A_0)/R_0\le1/R_0$. Set $Z_x=Z_x^0 C'$. On any law where the moment $A_0$ has moved by trace norm at most $\epsilon$, we have
+\[
+              \E Z_x^\top Z_x\preceq R_0\Omega+\Delta_Z,\qquad
+                        \Delta_Z\succeq0,\quad\tr\Delta_Z\le\epsilon .
+\]
+Use the positive part of the compressed change. On a trial law where $\E Y_x^\top Y_x\preceq\Omega$ up to a positive trace error $\epsilon$, we have $\|Y(I-C')\|_2^2\le1/R_0+\epsilon$. By Proposition~\ref{p:grow}, if $Y/2$ is unit-bounded and named, the expected pairing against $W Y$ changes under this clipping by at most $G_0\sqrt{1/R_0+\epsilon}+2\epsilon$ using that growth tolerance. Indeed move the fixed right multiplication to $Y$ through $W$. The two moment comparisons may use different starting laws.
+
+\subsection{Reading the gain on a final law}
+
+For $1\le i\le T$ let $W_i$ now denote whole tangent operations, with the same mark dimension, performed on possibly different laws. Their values are subsequently restricted to a common final law on the retained labels. Use $D_{i,x}=(W_i Y)_x$ with the original $Y$ of \eqref{eq:weightedfield}, and suppose that on this final law
+\begin{equation}\label{eq:finaldata}
+ \begin{aligned}
+       T^{-1}\sum_i \E\langle Z_x,D_{i,x}\rangle_F&\ge w,\qquad
+               T^{-1}\sum_i \E\|D_{i,x}\|_F^2\le G^2,\\
+         \E Z_x^\top Z_x&\preceq R_0\Omega+\Delta_Z,\qquad
+                       \Delta_Z\succeq0,\quad\tr\Delta_Z\le\epsilon .
+ \end{aligned}
+\end{equation}
+Stack $D_{i,x}$ and $Z_x$ with weights $\sqrt{\nu_x^{\rm end}/T}$ to get $D_*,Z_*$. Factor $Z_*$ through the vertical stack of $\sqrt{R_0\Omega}$ and $\sqrt{\Delta_Z}$ by a contraction as in \eqref{asq:7}. By trace duality,
+\[
+              \|D_*\sqrt\Omega\|_*\ge(w-G\sqrt\epsilon)/\sqrt{R_0}.
+\]
+Let $V_*$ stack $(W_iX)_x$ with the same weights. Right multiplication
+by $A_*$ commutes with each $W_i$ on its original law. Restricting the
+resulting identities to the terminal support therefore gives $D_*=V_*A_*$.
+By \eqref{eq:metric} we have the exact identity
+$\|V_*\sqrt\Theta\|_*=p\|D_*\sqrt\Omega\|_*$. In particular, if
+\begin{equation}\label{eq:ridgerequire}
+                              G\sqrt\epsilon\le w/2 ,
+\end{equation}
+then
+\begin{equation}\label{eq:newgain}
+                     \|V_*\sqrt\Theta\|_*\ge Lw/(2\sqrt{R_0}).
+\end{equation}
+
+Only the common test needs its moment upper bound on the final law. The possibly different tangent outputs need the norm and pairing estimates in \eqref{eq:finaldata}, which we shall enforce pointwise.
