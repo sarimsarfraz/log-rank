@@ -42,6 +42,15 @@ jobs:
           python3 scripts/check_sources.py
           df -h .
 
+      - name: Reserve disk space for Lean and Mathlib on the temporary runner
+        if: runner.environment == 'github-hosted'
+        run: |
+          # Neither job uses Android. Free the preinstalled SDK only on disposable hosted VMs.
+          if [[ "${ANDROID_HOME:-}" == /usr/local/lib/android/sdk && -d /usr/local/lib/android/sdk ]]; then
+            sudo rm -rf -- /usr/local/lib/android/sdk
+          fi
+          df -h .
+
       - name: Check Linux namespace support for the stock Comparator
         if: matrix.check == 'comparator'
         run: |
