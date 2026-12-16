@@ -4,23 +4,38 @@
 
 [Read the paper (PDF)](paper/tangent-log-rank.pdf) · [See the theorem in Lean 4](SpecAudit.lean#L47-L54) · [Verify the proof](#verify-the-proof)
 
-Alice and Bob share a table of zeros and ones. Alice is given a row, Bob a column. How many bits must they exchange for both to learn the entry at the intersection?
+**We prove that $r^{o(1)}$ bits of deterministic communication suffice for every finite Boolean matrix of real rank $r$.** This improves the recent cube-root bounds of $r^{1/3+o(1)}$ bits.
 
-If the table has rank $r$ over the real numbers, they can agree in advance on $r$ columns that determine the rest of each row. Alice sends those $r$ bits from her row. Bob works out the entry in his column and sends one bit back. That takes $r+1$ bits.
+## The log-rank conjecture
 
-**We prove that the number of bits needed grows more slowly than any fixed positive power of the rank.** Even $r^{1/100}$ bits suffice for all sufficiently large $r$, regardless of the size of the table.
+For a Boolean matrix $M$ of real rank $r$, one party knows a row index and the other knows a column index. The deterministic communication complexity $D(M)$ is the minimum worst-case number of bits they must exchange for both to learn the entry.
 
-## The result
+A protocol that uses at most $d$ bits partitions $M$ into at most $2^d$ rectangles on which the answer is constant. Each contributes a matrix of rank at most one. Summing these matrices gives $r \le 2^{D(M)}$, or equivalently $\log_2 r \le D(M)$ for $r \ge 1$.
 
-For a finite Boolean matrix $M$ of real rank $r$, let $D(M)$ be the fewest bits Alice and Bob need to guarantee a correct answer on every input using a deterministic strategy. We prove
+In 1988, [Lovász and Saks](https://doi.org/10.1109/SFCS.1988.21924) asked whether this lower bound is tight up to a polynomial. In other words, does $D(M) \le (\log(2+r))^{O(1)}$ always hold? **This remains open.**
+
+## Our result
+
+For every finite Boolean matrix $M$ of real rank $r$, we prove
 
 $$
 D(M) \le \exp\left(C(\log(2+r))^{1-c}\right) = r^{o(1)}
 $$
 
-for universal constants $C$ and $c$, with $C$ positive and $c$ strictly between zero and one. The bound also holds if we replace zero and one with any two distinct real numbers and take the rank of the resulting matrix.
+for absolute constants $C>0$ and $0<c<1$. For every fixed $\varepsilon>0$, this bound eventually falls below $r^{\varepsilon}$. It still grows faster than every fixed power of $\log r$.
 
-The Lovász–Saks log-rank conjecture asks whether a fixed power of $\log(2+r)$ always suffices. **That question remains open.**
+### How the general bounds compare
+
+| Work | Upper bound on $D(M)$ |
+| --- | --- |
+| [Lovett](https://arxiv.org/abs/1306.1877) | $O(\sqrt{r}\log(2r))$ |
+| [Sudakov and Tomon](https://arxiv.org/abs/2311.18524) | $O(\sqrt{r})$ |
+| [Cogentic, Google Research](https://github.com/google-research/google-research/blob/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/logrank_conjecture/paper.pdf) | $O(r^{0.499995})$ |
+| [Song and Zhang](https://hexagonmath.org/pdf/2612.01226v1) | $O(r^{1/3}\log^7(2r))$ |
+| [Wu and Peng](https://github.com/zxcipo753/log-rank-trace-norm-sub-one-third/blob/ccc8e70802444f18611a96e798713cd194929229/main.tex#L36-L48) | $O(r^{1/3}\log^{13/3}(2r))$ |
+| **This work** | $\exp(C(\log(2+r))^{1-c}) = r^{o(1)}$ |
+
+All bounds are asymptotic. See the [source notes](docs/CITATION_AUDIT.md) for the versions of the recent manuscripts used here.
 
 ## Verify the proof
 
@@ -39,7 +54,7 @@ It builds the entire proof, rechecks it in a fresh Lean process and checks six r
 <details>
 <summary>What exactly does Lean prove?</summary>
 
-[SpecAudit.lean](SpecAudit.lean#L13-L54) defines the questions Alice and Bob can ask and states the bound in Lean. The [paper-to-Lean guide](docs/PAPER_TO_LEAN.md) links each section of the paper to the corresponding proofs.
+[SpecAudit.lean](SpecAudit.lean#L13-L54) states the bound for zero-one matrices using ordinary real rank. The theorem also holds for any two distinct real output values, with rank measured in that encoding. The [paper-to-Lean guide](docs/PAPER_TO_LEAN.md) links each section of the paper to the corresponding proofs.
 
 The [reproduction guide](docs/REPRODUCE.md) lists the individual checks and the separate sandboxed Linux Comparator run in CI. The [verification notes](docs/VERIFICATION.md) explain what each check establishes.
 
