@@ -62,7 +62,8 @@ jobs:
           bwrap --ro-bind / / --dev /dev --proc /proc --unshare-all \
             --die-with-parent --new-session -- /usr/bin/true
 
-      - name: Install the pinned Lean toolchain
+      - name: Install the pinned Lean toolchain for the Comparator
+        if: matrix.check == 'comparator'
         run: |
           cd "$RUNNER_TEMP"
           curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
@@ -75,45 +76,9 @@ jobs:
           "$HOME/.elan/bin/lean" --version | grep -F '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9'
           "$HOME/.elan/bin/lake" --version
 
-      - name: Obtain pinned dependencies and the required Mathlib cache
+      - name: Run the full proof command from the README
         if: matrix.check == 'proof'
-        run: |
-          source scripts/env.sh
-          # The cache mode invokes lake exe cache get on the actual Mathlib import list.
-          python3 scripts/verify.py --cache
-          python3 scripts/check_sources.py --packages
-          git diff --exit-code -- lake-manifest.json lakefile.toml lean-toolchain
-          df -h .
-
-      - name: Build all proof roots, verify the declarations and replay Solution
-        if: matrix.check == 'proof'
-        run: |
-          source scripts/env.sh
-          lake build Solution SpecAudit SpecAudit.FiniteOutputs
-          python3 scripts/verify.py
-          lake env lean SpecAudit.lean
-          python3 scripts/check_paper.py --replay-exact
-
-      - name: Check the independent specifications and compiled terms
-        if: matrix.check == 'proof'
-        env:
-          LEAN_NUM_THREADS: "1"
-        run: |
-          source scripts/env.sh
-          lake env lean scripts/PrintStatements.lean
-          lake env lean scripts/ProtocolEquivalence.lean
-          lake env lean scripts/DeclarationInventory.lean
-
-      - name: Replay each root in a fresh process
-        if: matrix.check == 'proof'
-        env:
-          LEAN_NUM_THREADS: "1"
-        run: |
-          source scripts/env.sh
-          lake env leanchecker --fresh -v Solution
-          lake env leanchecker --fresh -v SpecAudit
-          lake env leanchecker --fresh -v SpecAudit.FiniteOutputs
-          python3 scripts/check_sources.py --packages
+        run: bash verify.sh
 
       - name: Generate a separate statement tree and verify every Lean source
         if: matrix.check == 'comparator'

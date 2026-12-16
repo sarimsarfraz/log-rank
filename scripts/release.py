@@ -20,7 +20,7 @@ PDF = "paper/tangent-log-rank.pdf"
 DOCS = {".md", ".tex", ".tsv", ".sha256"}
 EXTRA = {".github/workflows/verify.yml", ".gitignore", "CITATION.cff", "LICENSE",
          "comparator.json", "formalization.yaml", "scripts/second-kernel.sh", "verification.json",
-         "scripts/env.sh", "scripts/check_sources.py", "scripts/check_paper.py",
+         "verify.sh", "scripts/env.sh", "scripts/check_sources.py", "scripts/check_paper.py",
          "scripts/check_comparison.py", "scripts/prepare_palomar.py", "scripts/release.py",
          "scripts/DeclarationInventory.lean", "scripts/PrintStatements.lean", "scripts/ExactCommunication.lean",
          "scripts/ProtocolEquivalence.lean", "docs/expanded-statements.txt",
