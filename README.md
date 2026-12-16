@@ -15,10 +15,10 @@ If the table has rank $r$ over the real numbers, they can agree in advance on $r
 For a finite Boolean matrix $M$ of real rank $r$, let $D(M)$ be the fewest bits Alice and Bob need to guarantee a correct answer on every input using a deterministic strategy. We prove
 
 $$
-D(M) \le \exp\!\left(C(\log(2+r))^{1-c}\right) = r^{o(1)}
+D(M) \le \exp\left(C(\log(2+r))^{1-c}\right) = r^{o(1)}
 $$
 
-for absolute constants $C>0$ and $0<c<1$. The bound also holds if we replace zero and one with any two distinct real numbers and take the rank of the resulting matrix.
+for universal constants $C$ and $c$, with $C$ positive and $c$ strictly between zero and one. The bound also holds if we replace zero and one with any two distinct real numbers and take the rank of the resulting matrix.
 
 The Lovász–Saks log-rank conjecture asks whether a fixed power of $\log(2+r)$ always suffices. **That question remains open.**
 
