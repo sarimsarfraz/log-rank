@@ -22,7 +22,7 @@ $$
 D(M) \le \exp\left(C(\log(2+r))^{1-c}\right) = r^{o(1)}
 $$
 
-for absolute constants $C>0$ and $0<c<1$. For every fixed $\varepsilon>0$, this bound eventually falls below $r^{\varepsilon}$. It still grows faster than every fixed power of $\log r$.
+for absolute constants $C$ and $c$, with $C$ positive and $c$ strictly between zero and one. The bound eventually falls below $r^{\varepsilon}$ for every fixed positive $\varepsilon$. It still grows faster than every fixed power of $\log r$.
 
 ### How the general bounds compare
 
